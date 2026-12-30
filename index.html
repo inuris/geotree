@@ -182,7 +182,6 @@
     .mini-btn.danger { color: var(--rose); border-color: #fecaca; background: var(--rose-light); }
     .mini-btn.danger:hover { background: #fee2e2; }
     .mini-btn.amber { background: var(--amber); color: #fff; border-color: var(--amber); }
-    .mini-btn.emerald { background: var(--emerald); color: #fff; border-color: var(--emerald); }
 
     textarea.problem-input {
       width: 100%;
@@ -274,6 +273,7 @@
     .obj-tag.seg { background: #ede9fe; color: #6d28d9; }
     .obj-tag.tan { background: #dcfce7; color: #047857; }
     .obj-tag.pt { background: #f1f5f9; color: #334155; }
+    .obj-tag.tri { background: #fef3c7; color: #b45309; }
 
     .obj-label {
       font-weight: 600;
@@ -391,7 +391,7 @@
       touch-action: none;
     }
 
-    /* FLOATING POPOVERS (NAMING & ANGLE/SEG MARKING) */
+    /* FLOATING POPOVERS */
     .float-popover {
       position: absolute;
       z-index: 25;
@@ -400,14 +400,15 @@
       border-radius: 10px;
       padding: 9px 10px;
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
-      min-width: 225px;
-      max-width: 290px;
+      min-width: 235px;
+      max-width: 300px;
       display: none;
       flex-direction: column;
       gap: 7px;
     }
     .float-popover.visible { display: flex; }
     .float-popover.amber-border { border-color: var(--amber); }
+    .float-popover.emerald-border { border-color: var(--emerald); }
 
     .pop-head {
       display: flex;
@@ -453,9 +454,9 @@
     .pop-letter-btn:hover { background: var(--indigo); color: #fff; border-color: var(--indigo); }
     .pop-letter-btn.used-hint { opacity: 0.5; background: #f1f5f9; border-color: #cbd5e1; color: #64748b; }
 
-    .pop-custom-row { display: flex; gap: 5px; align-items: center; }
+    .pop-custom-row { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
     .pop-custom-row input {
-      width: 72px;
+      width: 68px;
       height: 27px;
       border: 1px solid var(--border);
       border-radius: 6px;
@@ -489,6 +490,21 @@
     .mark-btn.g2 { border-color: #fcd34d; background: #fffbeb; color: #b45309; }
     .mark-btn.g3 { border-color: #d8b4fe; background: #faf5ff; color: #7e22ce; }
     .mark-btn.clear-m { border-color: #cbd5e1; background: #fff; color: #64748b; }
+
+    .tri-swatch-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .tri-swatch-btn {
+      padding: 6px 5px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+    }
+    .tri-swatch-btn:hover { filter: brightness(0.95); }
 
     /* FLOATING HUD OVERLAYS */
     .layout-hud {
@@ -538,7 +554,7 @@
       display: none;
       flex-direction: column;
       gap: 7px;
-      min-width: 410px;
+      min-width: 420px;
       max-width: 92%;
     }
     .craft-dock.visible { display: flex; }
@@ -725,11 +741,11 @@
   <header class="topbar">
     <div class="brand">
       <span>GeoTree 9</span>
-      <span class="brand-badge">v5.2 | Góc &amp; Tiếp Tuyến</span>
+      <span class="brand-badge">v5.3 | Đoạn Nhỏ, Tam Giác &amp; Thẳng Hàng</span>
     </div>
 
     <div class="toolbar-group">
-      <button class="tbtn active" id="btnToolDraw" title="Click buông = chấm điểm. Kéo buông = đoạn thẳng (tự snap tiếp tuyến từ điểm ngoài đường tròn, giữ Alt để bỏ snap) (P)">
+      <button class="tbtn active" id="btnToolDraw" title="Click buông = chấm điểm. Kéo buông = đoạn thẳng (tự snap tiếp tuyến &amp; thẳng hàng, giữ Alt để bỏ snap) (P)">
         Điểm / Đoạn <kbd>P</kbd>
       </button>
       <button class="tbtn" id="btnToolCircle" title="Click tâm -> kéo bán kính -> buông để chốt (O)">
@@ -738,7 +754,7 @@
       <button class="tbtn" id="btnToolMove" title="Chỉ di chuyển điểm hoặc đổi bán kính đường tròn khi bật công cụ này (V)">
         Di chuyển (Move) <kbd>V</kbd>
       </button>
-      <button class="tbtn" id="btnToolCraft" title="Suy luận: hover gần đỉnh chọn/kéo gộp góc để đánh dấu, sát điểm để chọn điểm, click đoạn để ghép/đánh dấu (C)">
+      <button class="tbtn" id="btnToolCraft" title="Suy luận: chọn điểm, kéo 3 điểm chọn tam giác, chọn đoạn nhỏ / kéo qua 2 đoạn chọn đoạn dài, hover/kéo chọn góc (C)">
         Suy luận &amp; Đánh dấu <kbd>C</kbd>
       </button>
       <button class="tbtn" id="btnToolPan" title="Kéo trang giấy (hoặc giữ Space / chuột giữa)">
@@ -779,7 +795,7 @@
           <button class="mini-btn danger" id="btnClearCanvas">Xóa hết</button>
         </div>
 
-        <!-- DRAWN OBJECTS LIST WITH DELETE & REMOVE TANGENT -->
+        <!-- DRAWN OBJECTS LIST -->
         <div class="card-box">
           <div class="card-title">
             <span>Đối tượng đã vẽ</span>
@@ -817,14 +833,14 @@
     <main class="paper-viewport crosshair" id="paperViewport">
       <div class="layout-hud" id="layoutHud">
         <span class="hud-pill info" id="hudToolPill">Điểm / Đoạn</span>
-        <span class="hud-text" id="hudStatusMsg">Click buông = chấm điểm; kéo từ điểm ngoài (O) gần tiếp điểm sẽ tự snap tiếp tuyến.</span>
+        <span class="hud-text" id="hudStatusMsg">Click buông = chấm điểm; kéo ra gần thẳng hàng tự snap thẳng hàng; gần tiếp điểm tự snap tiếp tuyến.</span>
       </div>
 
-      <!-- FLOATING NAMING POPOVER -->
+      <!-- FLOATING NAMING POPOVER (WITH "KHONG DAT TEN") -->
       <div class="float-popover" id="namePopover">
         <div class="pop-head">
           <span id="popTitle">Đặt tên điểm</span>
-          <button class="mini-btn" id="btnPopSkip" style="padding:2px 6px;">Bỏ qua</button>
+          <button class="mini-btn" id="btnPopNoName" title="Giữ điểm giao nhưng không hiển thị tên">Không đặt tên</button>
         </div>
         <div class="pop-tangent-banner" id="popTangentBanner">
           <span id="popTangentLabel">Tiếp tuyến (O)</span>
@@ -834,11 +850,12 @@
         <div class="pop-custom-row">
           <input type="text" id="popCustomInput" maxlength="3" placeholder="Tên khác" />
           <button class="mini-btn primary" id="btnPopCustomOk">Đặt tên</button>
+          <button class="mini-btn" id="btnPopSkip">Bỏ qua</button>
           <button class="mini-btn danger" id="btnPopDelete" title="Xóa điểm này">Xóa</button>
         </div>
       </div>
 
-      <!-- FLOATING ANGLE MARKING POPOVER (ONLY IN SUY LUAN MODE) -->
+      <!-- FLOATING ANGLE MARKING POPOVER -->
       <div class="float-popover amber-border" id="angleMarkPopover">
         <div class="pop-head" style="color:#b45309;">
           <span id="anglePopTitle">Đánh dấu góc ∠ABC</span>
@@ -850,6 +867,23 @@
           <button class="mark-btn g2" data-ang-mark="eq2">Bằng nhau - Nhóm 2</button>
           <button class="mark-btn g3" data-ang-mark="eq3">Bằng nhau - Nhóm 3</button>
           <button class="mark-btn clear-m" data-ang-mark="clear">Xóa ký hiệu</button>
+        </div>
+      </div>
+
+      <!-- FLOATING TRIANGLE COLORING POPOVER (DRAG ACROSS 3 POINTS) -->
+      <div class="float-popover emerald-border" id="triMarkPopover">
+        <div class="pop-head" style="color:#047857;">
+          <span id="triPopTitle">Tam giác ΔABC</span>
+          <button class="mini-btn" id="btnTriPopClose" style="padding:2px 6px;">Đóng</button>
+        </div>
+        <div style="font-size:11px; color:var(--text-muted);">Chọn màu nhạt tô tam giác để dễ quan sát:</div>
+        <div class="tri-swatch-row">
+          <button class="tri-swatch-btn" data-tri-color="blue" style="background:rgba(59,130,246,0.22); border-color:#60a5fa; color:#1d4ed8;">Xanh dương</button>
+          <button class="tri-swatch-btn" data-tri-color="amber" style="background:rgba(245,158,11,0.24); border-color:#fbbf24; color:#b45309;">Vàng cam</button>
+          <button class="tri-swatch-btn" data-tri-color="green" style="background:rgba(16,185,129,0.22); border-color:#34d399; color:#047857;">Xanh lá</button>
+          <button class="tri-swatch-btn" data-tri-color="purple" style="background:rgba(139,92,246,0.22); border-color:#a78bfa; color:#6d28d9;">Tím nhạt</button>
+          <button class="tri-swatch-btn" data-tri-color="rose" style="background:rgba(244,63,94,0.20); border-color:#fda4af; color:#be123c;">Hồng nhạt</button>
+          <button class="tri-swatch-btn" data-tri-color="clear" style="background:#fff; border-color:#cbd5e1; color:#475569;">Bỏ tô màu</button>
         </div>
       </div>
 
@@ -866,7 +900,7 @@
             </pattern>
           </defs>
 
-          <!-- PAPER BASE & 28px STUDENT NOTEBOOK GRID -->
+          <!-- PAPER BASE & 28px GRID -->
           <rect x="0" y="0" width="760" height="1040" fill="#fffef9" />
           <rect x="0" y="84" width="760" height="956" fill="url(#gridMajor)" />
           <rect x="0" y="0" width="760" height="84" fill="#fffef9" />
@@ -886,6 +920,7 @@
           <g id="layerMarginList"></g>
 
           <!-- DYNAMIC GEOMETRY LAYERS -->
+          <g id="layerTriangles"></g>
           <g id="layerAngleHover"></g>
           <g id="layerMarks"></g>
           <g id="layerCircles"></g>
@@ -899,7 +934,7 @@
         </svg>
       </div>
 
-      <!-- FLOATING CRAFTING & SEGMENT-MARKING DOCK (SUY LUAN MODE) -->
+      <!-- FLOATING CRAFTING & SEGMENT-MARKING DOCK -->
       <div class="craft-dock" id="craftDock">
         <div class="craft-slots-row">
           <div class="craft-slot" id="craftSlot0">Ô 1: Click hình / dữ kiện</div>
@@ -908,9 +943,8 @@
           <button class="mini-btn" id="btnClearCraft">Xóa</button>
         </div>
 
-        <!-- MANUAL SEGMENT MARKING STRIP (WHEN A SEGMENT IS CLICKED) -->
         <div class="seg-mark-strip" id="segMarkStrip">
-          <b id="segMarkLabel" style="color:var(--indigo-dark);">Đánh dấu đoạn AB:</b>
+          <b id="segMarkLabel" style="color:var(--indigo-dark);">Đánh dấu đoạn:</b>
           <button class="mini-btn" data-seg-mark="tick1">1 gạch (=)</button>
           <button class="mini-btn" data-seg-mark="tick2">2 gạch (=)</button>
           <button class="mini-btn" data-seg-mark="tick3">3 gạch (=)</button>
@@ -920,7 +954,7 @@
         </div>
 
         <div id="craftFeedbackLine" style="font-size:11.5px; color:var(--text-muted); text-align:center;">
-          Sát điểm = chọn điểm | Quanh đỉnh (15-54px) = sáng vòng cung góc (kéo băng qua tia để gộp góc) | Giữa đoạn = chọn &amp; đánh dấu đoạn.
+          Click đoạn nhỏ | Kéo dọc qua 2 đoạn = chọn đoạn dài | Kéo qua 3 điểm = chọn &amp; tô màu tam giác | Quanh đỉnh = chọn góc.
         </div>
         <div class="craft-popup" id="craftPopup" style="display:none;">
           <div class="craft-popup-title" id="craftPopupTitle">Chọn kết luận đúng:</div>
@@ -946,12 +980,12 @@
       </div>
       <div class="panel-body">
         <div class="card-box" style="background:#fffbeb; border-color:#fde68a; font-size:11.5px; color:#92400e;">
-          <b>Thao tác trong chế độ Suy luận (C):</b>
+          <b>Thao tác mới (v5.3):</b>
           <ul style="padding-left:16px; margin-top:4px;">
-            <li><b>Không di chuyển điểm</b> khi đang suy luận.</li>
-            <li><b>Chọn điểm:</b> Rê sát tâm điểm (&lt;=15px) -> sáng điểm, không sáng góc.</li>
-            <li><b>Chọn góc:</b> Rê quanh đỉnh (15-54px) -> sáng vòng cung góc. Kéo băng qua góc kề để gộp góc lớn hơn, buông ra để gắn dấu <b>90° / bằng nhau</b>.</li>
-            <li><b>Tự đánh dấu:</b> Ký hiệu bạn gắn trên góc/đoạn sẽ tự sinh dữ kiện vào Kho bên dưới.</li>
+            <li><b>Không đặt tên:</b> Chọn nút này khi điểm giao không có trong đề để ẩn dấu <i>?</i>.</li>
+            <li><b>Snap thẳng hàng:</b> Kéo nối dài đoạn thẳng gần thẳng hàng -> tự hút thẳng hàng (giữ <b>Alt</b> để tắt).</li>
+            <li><b>Đoạn nhỏ vs Đoạn dài (C):</b> Click 1 đoạn bị cắt -> chọn đoạn nhỏ; kéo dọc qua 2 đoạn con -> chọn đoạn dài.</li>
+            <li><b>Tô màu tam giác (C):</b> Kéo chuột đi qua 3 điểm -> chọn màu nhạt tô tam giác.</li>
           </ul>
         </div>
 
@@ -993,13 +1027,23 @@
       "use strict";
 
       /* =========================================================
-         1. CONSTANTS, SAMPLES & RECIPES (NO AUTO-MARKING)
+         1. CONSTANTS, SAMPLES & RECIPES
       ========================================================= */
       const GRID = 28;
       const DUP_TOL = 4;
-      const PT_SELECT_RADIUS = 15;   // <= 15px: select Point (never Angle)
-      const ANG_SELECT_RADIUS = 54;  // 15px < d <= 54px: hover/sweep Angle
-      const TANGENT_SNAP_DIST = 18;  // px snap radius for tangent points T1, T2
+      const PT_SELECT_RADIUS = 15;
+      const ANG_SELECT_RADIUS = 54;
+      const TANGENT_SNAP_DIST = 18;
+      const COLLINEAR_ANGLE_RAD = (7 * Math.PI) / 180; // ~7 degrees
+      const COLLINEAR_PERP_PX = 13;
+
+      const TRI_COLORS = {
+        blue:   { fill: "rgba(59, 130, 246, 0.16)", stroke: "#3b82f6", label: "Xanh dương" },
+        amber:  { fill: "rgba(245, 158, 11, 0.18)", stroke: "#d97706", label: "Vàng cam" },
+        green:  { fill: "rgba(16, 185, 129, 0.16)", stroke: "#10b981", label: "Xanh lá" },
+        purple: { fill: "rgba(139, 92, 246, 0.16)", stroke: "#8b5cf6", label: "Tím nhạt" },
+        rose:   { fill: "rgba(244, 63, 94, 0.15)",  stroke: "#f43f5e", label: "Hồng nhạt" }
+      };
 
       const PAPER = {
         w: 760, h: 1040, marginX: 136, headerY: 84,
@@ -1032,7 +1076,6 @@
         "fact:AD_val": { label: "AD = R√19" }
       };
 
-      // Note: No auto-marks on recipes; student manually marks angles/segments on paper!
       const RECIPES = {
         R_ROOT_1: {
           id: "R_ROOT_1", inputs: ["seg:AB", "seg:AC"],
@@ -1067,7 +1110,7 @@
         R_B1_1: {
           id: "R_B1_1", inputs: ["seg:BD", "pt:C"],
           prompt: "Điểm C nằm trên (O) có đường kính BD suy ra:",
-          goalText: "Click đường kính BD + điểm C",
+          goalText: "Kéo chọn đường kính BD + click điểm C",
           options: [
             { text: "ΔBCD vuông tại C => ∠BCD = 90°", correct: true },
             { text: "CB = CD", correct: false }
@@ -1107,7 +1150,7 @@
         R_C1_1: {
           id: "R_C1_1", inputs: ["seg:BD", "seg:CD"],
           prompt: "Trong ΔBCD vuông tại C với BD = 2R, CD = R/2 tính BC:",
-          goalText: "Click đoạn BD + đoạn CD",
+          goalText: "Chọn đoạn BD + đoạn CD",
           options: [
             { text: "BC = √((2R)² - (R/2)²) = (R√15)/2", correct: true },
             { text: "BC = 3R/2", correct: false }
@@ -1137,9 +1180,9 @@
       };
 
       const NODES = {
-        ROOT: { id: "ROOT", level: 0, parents: [], shortTitle: "Gốc: AB = AC", question: "Vẽ (O), điểm A, kẻ tiếp tuyến AB, AC (tự snap tiếp tuyến). Sang Suy luận (C) tự đánh dấu hoặc ghép định lý.", recipeIds: ["R_ROOT_1"], proof: ["AB = AC (tính chất 2 tiếp tuyến cắt nhau)."] },
+        ROOT: { id: "ROOT", level: 0, parents: [], shortTitle: "Gốc: AB = AC", question: "Vẽ (O), điểm A, kẻ tiếp tuyến AB, AC. Sang Suy luận (C) tự đánh dấu hoặc ghép định lý.", recipeIds: ["R_ROOT_1"], proof: ["AB = AC (tính chất 2 tiếp tuyến cắt nhau)."] },
         N1_A: { id: "N1_A", level: 1, parents: ["ROOT"], shortTitle: "Ý a: OA ⊥ BC tại H", question: "Nối OB, OC rồi đánh dấu / ghép định lý chứng minh OA ⊥ BC tại H.", recipeIds: ["R_A1", "R_A2"], proof: ["OB = OC = R và AB = AC => OA ⊥ BC tại trung điểm H."] },
-        N2_B1: { id: "N2_B1", level: 2, parents: ["N1_A"], shortTitle: "Ý b: ΔAHB ~ ΔBCD", question: "Kẻ đường kính BD, nối CD. Rê quanh đỉnh B, C, D để tự đánh dấu góc vuông / góc bằng nhau.", recipeIds: ["R_B1_1", "R_B1_2", "R_B1_3", "R_B1_4"], proof: ["∠BCD = 90°, ∠ABD = 90° => ∠ABH = ∠BDC => ΔAHB ~ ΔBCD (g.g)."] },
+        N2_B1: { id: "N2_B1", level: 2, parents: ["N1_A"], shortTitle: "Ý b: ΔAHB ~ ΔBCD", question: "Kéo nối dài BO qua O (tự snap thẳng hàng) để dựng đường kính BD. Kéo 3 điểm để tô màu ΔAHB, ΔBCD.", recipeIds: ["R_B1_1", "R_B1_2", "R_B1_3", "R_B1_4"], proof: ["∠BCD = 90°, ∠ABD = 90° => ∠ABH = ∠BDC => ΔAHB ~ ΔBCD (g.g)."] },
         N3_C1: { id: "N3_C1", level: 3, parents: ["N2_B1"], shortTitle: "Ý c: Tính AD theo R", question: "Nối AD rồi dùng Pythagore tính BC, AB, AD.", recipeIds: ["R_C1_1", "R_C1_2", "R_C1_3"], proof: ["BC = (R√15)/2 => AB = R√15 => AD = R√19."] }
       };
 
@@ -1154,36 +1197,39 @@
         gridSnap: true,
         view: { scale: 0.78, tx: 0, ty: 0 },
 
-        // Freehand geometric objects
-        // points: { id, x, y, name, kind: "free"|"inter"|"tangent", interRef?, tangentRef?: { fromPtId, circleId, side } }
+        // points: { id, x, y, name, noName?: bool, kind: "free"|"inter"|"tangent", interRef?, tangentRef? }
         points: [],
         // segments: { id, p1Id, p2Id, isTangent?, tangentCircleId? }
         segments: [],
         // circles: { id, centerId, r }
         circles: [],
-        // Manual marks placed by student (NO auto-marking!)
-        // angleMarks: { id, vertexId, p1Id, p2Id, kind: "right"|"eq1"|"eq2"|"eq3" }
+        // angleMarks: { id, vertexId, p1Id, p2Id, kind }
         angleMarks: [],
-        // segMarks: { id, segId, kind: "tick1"|"tick2"|"tick3"|"par1"|"par2" }
+        // segMarks: { id, p1Id, p2Id, kind }  <-- keyed by endpoint IDs so BOTH small sub-segments & long segments can be marked!
         segMarks: [],
+        // triangleMarks: { id, p1Id, p2Id, p3Id, color }
+        triangleMarks: [],
 
         history: [],
         unnamedInters: [],
         hoverObj: null,
 
-        // Drafts
+        // Draw / Circle drafts
         drawDraft: null,
         circleDraft: null,
         connectStartId: null,
         hoverGridPt: null,
 
-        // Suy luan (Craft + Angle Hover/Sweep) states
-        craftHoverPointId: null,   // prioritized when d <= PT_SELECT_RADIUS
-        craftHoverSegId: null,     // when hovering middle of segment
-        craftHoverAngle: null,     // { vertexId, p1Id, p2Id, a1, a2, sweepDir }
-        angleSweep: null,          // active drag-sweep across adjacent sectors
-        activeAnglePopover: null,  // { vertexId, p1Id, p2Id }
-        lastClickedSegId: null,    // for manual segment marking strip
+        // Suy luan (Craft) states
+        craftHoverPointId: null,
+        craftHoverSubSeg: null,     // { p1Id, p2Id, lineP1, lineP2, chainPts }
+        craftHoverAngle: null,
+        angleSweep: null,
+        segSweep: null,             // dragging across 2+ collinear sub-segments to select long segment
+        triSweep: null,             // dragging across 3 points to select triangle
+        activeAnglePopover: null,
+        activeTriPopover: null,     // { p1Id, p2Id, p3Id }
+        lastSelectedSubSeg: null,   // { p1Id, p2Id }
 
         namingQueue: [],
 
@@ -1208,6 +1254,7 @@
       const paperViewport = document.getElementById("paperViewport");
       const paperStage = document.getElementById("paperStage");
       const layerMarginList = document.getElementById("layerMarginList");
+      const layerTriangles = document.getElementById("layerTriangles");
       const layerAngleHover = document.getElementById("layerAngleHover");
       const layerMarks = document.getElementById("layerMarks");
       const layerCircles = document.getElementById("layerCircles");
@@ -1245,6 +1292,9 @@
       const angleMarkPopover = document.getElementById("angleMarkPopover");
       const anglePopTitle = document.getElementById("anglePopTitle");
 
+      const triMarkPopover = document.getElementById("triMarkPopover");
+      const triPopTitle = document.getElementById("triPopTitle");
+
       const craftDock = document.getElementById("craftDock");
       const craftSlot0 = document.getElementById("craftSlot0");
       const craftSlot1 = document.getElementById("craftSlot1");
@@ -1275,7 +1325,8 @@
           segments: state.segments,
           circles: state.circles,
           angleMarks: state.angleMarks,
-          segMarks: state.segMarks
+          segMarks: state.segMarks,
+          triangleMarks: state.triangleMarks
         }));
         if (state.history.length > 40) state.history.shift();
       }
@@ -1288,18 +1339,21 @@
         state.circles = snap.circles;
         state.angleMarks = snap.angleMarks || [];
         state.segMarks = snap.segMarks || [];
+        state.triangleMarks = snap.triangleMarks || [];
         state.namingQueue = [];
         state.activeAnglePopover = null;
+        state.activeTriPopover = null;
         state.connectStartId = null;
         state.hoverObj = null;
         renderAll();
         renderNamingPopover();
         renderAnglePopover();
+        renderTriPopover();
         showToast("Đã hoàn tác 1 bước.");
       }
 
       /* =========================================================
-         4. GEOMETRY LOOKUPS, TANGENT MATH, DUPLICATE CHECK & DELETE
+         4. GEOMETRY LOOKUPS, COLLINEAR & TANGENT MATH
       ========================================================= */
       function getPoint(id) { return state.points.find(p => p.id === id) || null; }
       function getPointByName(name) { return state.points.find(p => p.name === name) || null; }
@@ -1311,22 +1365,17 @@
           return cp && cp.name === name;
         }) || null;
       }
-      function hasNamedSegment(n1, n2) {
-        return state.segments.some(s => {
-          const p1 = getPoint(s.p1Id), p2 = getPoint(s.p2Id);
-          if (!p1 || !p2) return false;
-          return (p1.name === n1 && p2.name === n2) || (p1.name === n2 && p2.name === n1);
-        });
+
+      function pairDisplayLabel(p1Id, p2Id) {
+        const p1 = getPoint(p1Id), p2 = getPoint(p2Id);
+        return ((p1 && p1.name) ? p1.name : "·") + ((p2 && p2.name) ? p2.name : "·");
       }
-      function getSegmentName(seg) {
-        const p1 = getPoint(seg.p1Id), p2 = getPoint(seg.p2Id);
+      function pairCanonicalName(p1Id, p2Id) {
+        const p1 = getPoint(p1Id), p2 = getPoint(p2Id);
         if (!p1 || !p2 || !p1.name || !p2.name) return "";
         return [p1.name, p2.name].sort().join("");
       }
-      function getSegmentDisplayLabel(seg) {
-        const p1 = getPoint(seg.p1Id), p2 = getPoint(seg.p2Id);
-        return ((p1 && p1.name) ? p1.name : "?") + ((p2 && p2.name) ? p2.name : "?");
-      }
+      function getSegmentDisplayLabel(seg) { return pairDisplayLabel(seg.p1Id, seg.p2Id); }
       function getCircleDisplayLabel(circ) {
         const cp = getPoint(circ.centerId);
         const cname = (cp && cp.name) ? cp.name : "?";
@@ -1335,10 +1384,194 @@
       }
       function getAngleDisplayLabel(vertexId, p1Id, p2Id) {
         const v = getPoint(vertexId), a = getPoint(p1Id), b = getPoint(p2Id);
-        const na = (a && a.name) ? a.name : "?";
-        const nv = (v && v.name) ? v.name : "?";
-        const nb = (b && b.name) ? b.name : "?";
-        return `∠${na}${nv}${nb}`;
+        return `∠${(a && a.name) || "?"}${(v && v.name) || "?"}${(b && b.name) || "?"}`;
+      }
+      function getTriDisplayLabel(p1Id, p2Id, p3Id) {
+        const a = getPoint(p1Id), b = getPoint(p2Id), c = getPoint(p3Id);
+        return `Δ${(a && a.name) || "?"}${(b && b.name) || "?"}${(c && c.name) || "?"}`;
+      }
+
+      // Check if two named points are connected by a single segment OR collinear chain of segments
+      function hasNamedSegment(n1, n2) {
+        const p1 = getPointByName(n1), p2 = getPointByName(n2);
+        if (!p1 || !p2) return false;
+        // Direct segment
+        if (state.segments.some(s => (s.p1Id === p1.id && s.p2Id === p2.id) || (s.p1Id === p2.id && s.p2Id === p1.id))) return true;
+        // Collinear chain (e.g. B-O and O-D form BD)
+        const chains = buildCollinearChains();
+        return chains.some(ch => ch.pts.some(p => p.id === p1.id) && ch.pts.some(p => p.id === p2.id));
+      }
+
+      function distToSegment(px, py, x1, y1, x2, y2) {
+        const dx = x2 - x1, dy = y2 - y1;
+        const len2 = dx * dx + dy * dy;
+        if (len2 < 1e-6) return Math.hypot(px - x1, py - y1);
+        let t = ((px - x1) * dx + (py - y1) * dy) / len2;
+        t = Math.max(0, Math.min(1, t));
+        return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+      }
+
+      function distPointToLine(px, py, x1, y1, x2, y2) {
+        const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+        if (len < 1e-6) return Math.hypot(px - x1, py - y1);
+        return Math.abs(dy * px - dx * py + x2 * y1 - y2 * x1) / len;
+      }
+
+      // Build maximal collinear chains of segments & all points lying on them!
+      // Each chain: { origin, ux, uy, pts: [ordered Point objects along line], subSegs: [{ p1Id, p2Id, t1, t2 }] }
+      function buildCollinearChains() {
+        const visitedSegs = new Set();
+        const chains = [];
+
+        for (let i = 0; i < state.segments.length; i++) {
+          const s0 = state.segments[i];
+          if (visitedSegs.has(s0.id)) continue;
+          const a0 = getPoint(s0.p1Id), b0 = getPoint(s0.p2Id);
+          if (!a0 || !b0) continue;
+          const len0 = Math.hypot(b0.x - a0.x, b0.y - a0.y);
+          if (len0 < 2) continue;
+          const ux = (b0.x - a0.x) / len0, uy = (b0.y - a0.y) / len0;
+
+          // Gather all segments collinear with s0 that form a connected component
+          const groupSegs = [s0];
+          visitedSegs.add(s0.id);
+          let expanded = true;
+          while (expanded) {
+            expanded = false;
+            for (const s of state.segments) {
+              if (visitedSegs.has(s.id)) continue;
+              const p1 = getPoint(s.p1Id), p2 = getPoint(s.p2Id);
+              if (!p1 || !p2) continue;
+              if (distPointToLine(p1.x, p1.y, a0.x, a0.y, b0.x, b0.y) < 3.5 &&
+                  distPointToLine(p2.x, p2.y, a0.x, a0.y, b0.x, b0.y) < 3.5) {
+                // Check overlap or shared endpoint with any segment in groupSegs
+                const touches = groupSegs.some(gs =>
+                  gs.p1Id === s.p1Id || gs.p1Id === s.p2Id || gs.p2Id === s.p1Id || gs.p2Id === s.p2Id
+                );
+                if (touches) {
+                  groupSegs.push(s);
+                  visitedSegs.add(s.id);
+                  expanded = true;
+                }
+              }
+            }
+          }
+
+          // Compute scalar range [minT, maxT] covered by groupSegs
+          const proj = (p) => (p.x - a0.x) * ux + (p.y - a0.y) * uy;
+          let minT = Infinity, maxT = -Infinity;
+          groupSegs.forEach(gs => {
+            const p1 = getPoint(gs.p1Id), p2 = getPoint(gs.p2Id);
+            const t1 = proj(p1), t2 = proj(p2);
+            if (t1 < minT) minT = t1; if (t1 > maxT) maxT = t1;
+            if (t2 < minT) minT = t2; if (t2 > maxT) maxT = t2;
+          });
+
+          // Find all points in state.points lying on this chain within [minT - 2, maxT + 2]
+          const onLine = [];
+          state.points.forEach(p => {
+            const d = distPointToLine(p.x, p.y, a0.x, a0.y, b0.x, b0.y);
+            if (d <= 4.0) {
+              const t = proj(p);
+              if (t >= minT - 2 && t <= maxT + 2) {
+                onLine.push({ pt: p, t });
+              }
+            }
+          });
+          onLine.sort((x, y) => x.t - y.t);
+
+          // Deduplicate very close points
+          const ordered = [];
+          onLine.forEach(item => {
+            if (ordered.length === 0 || Math.abs(item.t - ordered[ordered.length - 1].t) > 4) {
+              ordered.push(item);
+            }
+          });
+
+          const subSegs = [];
+          for (let k = 0; k < ordered.length - 1; k++) {
+            subSegs.push({
+              p1Id: ordered[k].pt.id,
+              p2Id: ordered[k + 1].pt.id,
+              t1: ordered[k].t,
+              t2: ordered[k + 1].t,
+              idx: k
+            });
+          }
+          if (subSegs.length > 0) {
+            chains.push({
+              origin: a0, ux, uy,
+              pts: ordered.map(x => x.pt),
+              ts: ordered.map(x => x.t),
+              subSegs
+            });
+          }
+        }
+        return chains;
+      }
+
+      // Collinear snap when dragging a new segment outward from an existing point P1
+      function findCollinearSnap(startPtId, startX, startY, rawX, rawY, altKey) {
+        if (altKey || !startPtId) return null;
+        const dx = rawX - startX, dy = rawY - startY;
+        const dragLen = Math.hypot(dx, dy);
+        if (dragLen < 18) return null;
+
+        // Collect all neighbor points connected to startPtId (or collinearly on a segment through startPtId)
+        const refPts = [];
+        const seen = new Set();
+        state.segments.forEach(s => {
+          let otherId = null;
+          if (s.p1Id === startPtId) otherId = s.p2Id;
+          else if (s.p2Id === startPtId) otherId = s.p1Id;
+          if (otherId && !seen.has(otherId)) {
+            const op = getPoint(otherId);
+            if (op && Math.hypot(op.x - startX, op.y - startY) > 6) {
+              seen.add(otherId);
+              refPts.push(op);
+            }
+          }
+        });
+        if (refPts.length === 0) return null;
+
+        let best = null, bestPerp = COLLINEAR_PERP_PX;
+        for (const q of refPts) {
+          const lx = startX - q.x, ly = startY - q.y;
+          const llen = Math.hypot(lx, ly);
+          if (llen < 4) continue;
+          const ux = lx / llen, uy = ly / llen; // unit vector Q -> P1
+          const proj = dx * ux + dy * uy;
+          const perp = Math.abs(dx * (-uy) + dy * ux);
+          const angDiff = Math.atan2(perp, Math.abs(proj));
+          if (perp <= bestPerp && angDiff <= COLLINEAR_ANGLE_RAD) {
+            bestPerp = perp;
+            let px = startX + proj * ux;
+            let py = startY + proj * uy;
+            let hitCircle = false;
+
+            // If this collinear ray intersects any circle near the cursor, snap right onto the circle!
+            for (const circ of state.circles) {
+              const cp = getPoint(circ.centerId);
+              if (!cp) continue;
+              const endFar = { x: startX + (proj >= 0 ? 1 : -1) * 900 * ux, y: startY + (proj >= 0 ? 1 : -1) * 900 * uy };
+              const hits = intersectCircleSeg(cp.x, cp.y, circ.r, { x: startX, y: startY }, endFar);
+              for (const h of hits) {
+                if (Math.hypot(h.x - px, h.y - py) <= 18 && Math.hypot(h.x - startX, h.y - startY) > 10) {
+                  px = h.x; py = h.y; hitCircle = true; break;
+                }
+              }
+              if (hitCircle) break;
+            }
+
+            best = {
+              x: px, y: py,
+              refPt: q,
+              hitCircle,
+              label: `Thẳng hàng với ${q.name || "?"}-${(getPoint(startPtId) && getPoint(startPtId).name) || "?"}`
+            };
+          }
+        }
+        return best;
       }
 
       // Compute exact tangent points from external point (ax, ay) to circle (cx, cy, r)
@@ -1354,7 +1587,6 @@
         ];
       }
 
-      // Find tangent snap target while dragging from (startX, startY) toward (rawX, rawY)
       function findTangentSnap(startX, startY, rawX, rawY, altKey) {
         if (altKey) return null;
         let best = null, bestD = TANGENT_SNAP_DIST;
@@ -1366,20 +1598,13 @@
             const dist = Math.hypot(rawX - tp.x, rawY - tp.y);
             if (dist < bestD) {
               bestD = dist;
-              best = {
-                x: tp.x,
-                y: tp.y,
-                circleId: circ.id,
-                circleName: cp.name || "?",
-                side: tp.side
-              };
+              best = { x: tp.x, y: tp.y, circleId: circ.id, circleName: cp.name || "?", side: tp.side };
             }
           }
         }
         return best;
       }
 
-      // Remove tangent property from a segment (and its tangent endpoint constraint)
       function removeTangentProperty(segId) {
         const seg = getSegment(segId);
         if (!seg || !seg.isTangent) return;
@@ -1388,13 +1613,10 @@
         seg.tangentCircleId = null;
         [seg.p1Id, seg.p2Id].forEach(pid => {
           const p = getPoint(pid);
-          if (p && p.kind === "tangent") {
-            p.kind = "free";
-            delete p.tangentRef;
-          }
+          if (p && p.kind === "tangent") { p.kind = "free"; delete p.tangentRef; }
         });
         popTangentBanner.classList.remove("visible");
-        showToast("Đã bỏ thuộc tính tiếp tuyến (đoạn thẳng vẫn được giữ nguyên).");
+        showToast("Đã bỏ thuộc tính tiếp tuyến.");
         renderAll();
       }
 
@@ -1421,6 +1643,13 @@
 
       function deleteObjectByType(type, id) {
         saveHistory();
+        if (type === "triangle") {
+          state.triangleMarks = state.triangleMarks.filter(t => t.id !== id);
+          state.hoverObj = null;
+          renderAll();
+          showToast("Đã xóa tô màu tam giác.");
+          return;
+        }
         const delPts = new Set(), delSegs = new Set(), delCirs = new Set();
         if (type === "point") delPts.add(id);
         else if (type === "segment") delSegs.add(id);
@@ -1429,12 +1658,8 @@
         let changed = true;
         while (changed) {
           changed = false;
-          state.circles.forEach(c => {
-            if (!delCirs.has(c.id) && delPts.has(c.centerId)) { delCirs.add(c.id); changed = true; }
-          });
-          state.segments.forEach(s => {
-            if (!delSegs.has(s.id) && (delPts.has(s.p1Id) || delPts.has(s.p2Id))) { delSegs.add(s.id); changed = true; }
-          });
+          state.circles.forEach(c => { if (!delCirs.has(c.id) && delPts.has(c.centerId)) { delCirs.add(c.id); changed = true; } });
+          state.segments.forEach(s => { if (!delSegs.has(s.id) && (delPts.has(s.p1Id) || delPts.has(s.p2Id))) { delSegs.add(s.id); changed = true; } });
           state.points.forEach(p => {
             if (delPts.has(p.id)) return;
             if (p.kind === "inter" && p.interRef) {
@@ -1444,9 +1669,7 @@
                 delPts.add(p.id); changed = true;
               }
             } else if (p.kind === "tangent" && p.tangentRef) {
-              if (delCirs.has(p.tangentRef.circleId) || delPts.has(p.tangentRef.fromPtId)) {
-                p.kind = "free"; delete p.tangentRef;
-              }
+              if (delCirs.has(p.tangentRef.circleId) || delPts.has(p.tangentRef.fromPtId)) { p.kind = "free"; delete p.tangentRef; }
             }
           });
         }
@@ -1455,22 +1678,22 @@
         state.segments = state.segments.filter(s => !delSegs.has(s.id));
         state.circles = state.circles.filter(c => !delCirs.has(c.id));
         state.angleMarks = state.angleMarks.filter(m => !delPts.has(m.vertexId) && !delPts.has(m.p1Id) && !delPts.has(m.p2Id));
-        state.segMarks = state.segMarks.filter(m => !delSegs.has(m.segId));
+        state.segMarks = state.segMarks.filter(m => !delPts.has(m.p1Id) && !delPts.has(m.p2Id));
+        state.triangleMarks = state.triangleMarks.filter(t => !delPts.has(t.p1Id) && !delPts.has(t.p2Id) && !delPts.has(t.p3Id));
 
         if (state.connectStartId && delPts.has(state.connectStartId)) state.connectStartId = null;
-        if (state.lastClickedSegId && delSegs.has(state.lastClickedSegId)) state.lastClickedSegId = null;
+        state.lastSelectedSubSeg = null;
         state.namingQueue = state.namingQueue.filter(it => !(it.kind === "point" && delPts.has(it.pointId)));
         state.activeAnglePopover = null;
+        state.activeTriPopover = null;
         state.hoverObj = null;
 
-        renderAll();
-        renderNamingPopover();
-        renderAnglePopover();
+        renderAll(); renderNamingPopover(); renderAnglePopover(); renderTriPopover();
         showToast("Đã xóa " + (type === "circle" ? "đường tròn" : type === "segment" ? "đoạn thẳng" : "điểm") + ".");
       }
 
       /* =========================================================
-         5. INTERSECTIONS & DEPENDENT POINTS SYNC
+         5. INTERSECTIONS & DEPENDENT SYNC
       ========================================================= */
       function intersectSegSeg(p1, p2, p3, p4) {
         const d = (p1.x - p2.x) * (p3.y - p4.y) - (p1.y - p2.y) * (p3.x - p4.x);
@@ -1495,41 +1718,27 @@
         const distLine = Math.abs(dx * fy - dy * fx) / Math.sqrt(a);
         if (disc < 0 && Math.abs(distLine - r) <= 3.5) {
           const t = -b / (2 * a);
-          if (t >= -0.02 && t <= 1.02) {
-            const tt = Math.max(0, Math.min(1, t));
-            pts.push({ x: p1.x + tt * dx, y: p1.y + tt * dy });
-          }
+          if (t >= -0.02 && t <= 1.02) { const tt = Math.max(0, Math.min(1, t)); pts.push({ x: p1.x + tt * dx, y: p1.y + tt * dy }); }
           return pts;
         }
         if (disc < 0) return [];
         const sqrtD = Math.sqrt(disc);
         const t1 = (-b - sqrtD) / (2 * a), t2 = (-b + sqrtD) / (2 * a);
-        if (t1 >= -0.01 && t1 <= 1.01) {
-          const tt = Math.max(0, Math.min(1, t1));
-          pts.push({ x: p1.x + tt * dx, y: p1.y + tt * dy });
-        }
-        if (t2 >= -0.01 && t2 <= 1.01 && Math.abs(t2 - t1) > 0.03) {
-          const tt = Math.max(0, Math.min(1, t2));
-          pts.push({ x: p1.x + tt * dx, y: p1.y + tt * dy });
-        }
+        if (t1 >= -0.01 && t1 <= 1.01) { const tt = Math.max(0, Math.min(1, t1)); pts.push({ x: p1.x + tt * dx, y: p1.y + tt * dy }); }
+        if (t2 >= -0.01 && t2 <= 1.01 && Math.abs(t2 - t1) > 0.03) { const tt = Math.max(0, Math.min(1, t2)); pts.push({ x: p1.x + tt * dx, y: p1.y + tt * dy }); }
         return pts;
       }
 
       function syncDependentPoints() {
-        // 1. Tangent points first
         state.points.forEach(pt => {
           if (pt.kind !== "tangent" || !pt.tangentRef) return;
-          const fromPt = getPoint(pt.tangentRef.fromPtId);
-          const circ = getCircle(pt.tangentRef.circleId);
+          const fromPt = getPoint(pt.tangentRef.fromPtId), circ = getCircle(pt.tangentRef.circleId);
           if (!fromPt || !circ) return;
           const cp = getPoint(circ.centerId);
           if (!cp) return;
-          const tps = computeTangentPoints(fromPt.x, fromPt.y, cp.x, cp.y, circ.r);
-          const match = tps.find(t => t.side === pt.tangentRef.side);
+          const match = computeTangentPoints(fromPt.x, fromPt.y, cp.x, cp.y, circ.r).find(t => t.side === pt.tangentRef.side);
           if (match) { pt.x = match.x; pt.y = match.y; }
         });
-
-        // 2. Intersection points
         state.points.forEach(pt => {
           if (pt.kind !== "inter" || !pt.interRef) return;
           const ref = pt.interRef;
@@ -1562,15 +1771,9 @@
           state.segments.forEach(seg => {
             const p1 = getPoint(seg.p1Id), p2 = getPoint(seg.p2Id);
             if (!p1 || !p2) return;
-            const hits = intersectCircleSeg(cp.x, cp.y, circ.r, p1, p2);
-            hits.forEach((h, idx) => {
+            intersectCircleSeg(cp.x, cp.y, circ.r, p1, p2).forEach((h, idx) => {
               if (!hasPointNear(h.x, h.y) && !hasInterNear(h.x, h.y)) {
-                list.push({
-                  interKey: `cs_${circ.id}_${seg.id}_${idx}`,
-                  x: h.x, y: h.y,
-                  interRef: { type: "cs", aId: circ.id, bId: seg.id, idx },
-                  title: "Giao điểm đường tròn & đoạn thẳng"
-                });
+                list.push({ interKey: `cs_${circ.id}_${seg.id}_${idx}`, x: h.x, y: h.y, interRef: { type: "cs", aId: circ.id, bId: seg.id, idx }, title: "Giao điểm đường tròn & đoạn thẳng" });
               }
             });
           });
@@ -1584,12 +1787,7 @@
             if (!a1 || !a2 || !b1 || !b2) continue;
             const hit = intersectSegSeg(a1, a2, b1, b2);
             if (hit && !hasPointNear(hit.x, hit.y) && !hasInterNear(hit.x, hit.y)) {
-              list.push({
-                interKey: `ss_${s1.id}_${s2.id}`,
-                x: hit.x, y: hit.y,
-                interRef: { type: "ss", aId: s1.id, bId: s2.id, idx: 0 },
-                title: "Giao điểm hai đoạn thẳng"
-              });
+              list.push({ interKey: `ss_${s1.id}_${s2.id}`, x: hit.x, y: hit.y, interRef: { type: "ss", aId: s1.id, bId: s2.id, idx: 0 }, title: "Giao điểm hai đoạn thẳng" });
             }
           }
         }
@@ -1598,113 +1796,88 @@
       }
 
       /* =========================================================
-         6. ANGLE SECTOR DETECTION & SWEEP-TO-MERGE (IN SUY LUAN MODE)
+         6. SUY LUAN HIT-TEST: POINT > ANGLE > ATOMIC SUB-SEGMENT
       ========================================================= */
-      function normAngle(a) {
-        let r = a % (2 * Math.PI);
-        if (r < 0) r += 2 * Math.PI;
-        return r;
-      }
+      function normAngle(a) { let r = a % (2 * Math.PI); return r < 0 ? r + 2 * Math.PI : r; }
 
       function getIncidentRays(vertexId) {
         const v = getPoint(vertexId);
         if (!v) return [];
-        const rays = [];
-        const seen = new Set();
-
-        // Direct segment connections
+        const rays = [], seen = new Set();
         state.segments.forEach(seg => {
           let otherId = null;
           if (seg.p1Id === vertexId) otherId = seg.p2Id;
           else if (seg.p2Id === vertexId) otherId = seg.p1Id;
           if (otherId && !seen.has(otherId)) {
             const op = getPoint(otherId);
-            if (op && Math.hypot(op.x - v.x, op.y - v.y) > 4) {
-              seen.add(otherId);
-              rays.push({ ptId: otherId, angle: normAngle(Math.atan2(op.y - v.y, op.x - v.x)) });
-            }
+            if (op && Math.hypot(op.x - v.x, op.y - v.y) > 4) { seen.add(otherId); rays.push({ ptId: otherId, angle: normAngle(Math.atan2(op.y - v.y, op.x - v.x)) }); }
           }
-          // Also if vertex is an interior intersection point lying on segment p1-p2, add both rays p1 and p2!
           if (!otherId) {
             const p1 = getPoint(seg.p1Id), p2 = getPoint(seg.p2Id);
-            if (p1 && p2) {
-              const dist = distToSegment(v.x, v.y, p1.x, p1.y, p2.x, p2.y);
-              if (dist < 4 && Math.hypot(v.x - p1.x, v.y - p1.y) > 8 && Math.hypot(v.x - p2.x, v.y - p2.y) > 8) {
-                [p1, p2].forEach(ep => {
-                  if (!seen.has(ep.id)) {
-                    seen.add(ep.id);
-                    rays.push({ ptId: ep.id, angle: normAngle(Math.atan2(ep.y - v.y, ep.x - v.x)) });
-                  }
-                });
-              }
+            if (p1 && p2 && distToSegment(v.x, v.y, p1.x, p1.y, p2.x, p2.y) < 4 && Math.hypot(v.x - p1.x, v.y - p1.y) > 8 && Math.hypot(v.x - p2.x, v.y - p2.y) > 8) {
+              [p1, p2].forEach(ep => { if (!seen.has(ep.id)) { seen.add(ep.id); rays.push({ ptId: ep.id, angle: normAngle(Math.atan2(ep.y - v.y, ep.x - v.x)) }); } });
             }
           }
         });
-
         rays.sort((a, b) => a.angle - b.angle);
-        // Deduplicate collinear overlapping rays (within 0.04 rad)
         const dedup = [];
-        rays.forEach(r => {
-          if (dedup.length === 0 || Math.abs(r.angle - dedup[dedup.length - 1].angle) > 0.04) dedup.push(r);
-        });
+        rays.forEach(r => { if (dedup.length === 0 || Math.abs(r.angle - dedup[dedup.length - 1].angle) > 0.04) dedup.push(r); });
         return dedup;
       }
 
-      function distToSegment(px, py, x1, y1, x2, y2) {
-        const dx = x2 - x1, dy = y2 - y1;
-        const len2 = dx * dx + dy * dy;
-        if (len2 < 1e-6) return Math.hypot(px - x1, py - y1);
-        let t = ((px - x1) * dx + (py - y1) * dy) / len2;
-        t = Math.max(0, Math.min(1, t));
-        return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
-      }
-
-      // Compute sector containing cursor angle `phi` among sorted `rays`
       function findSectorAtAngle(rays, phi) {
         const n = rays.length;
         if (n < 2) return null;
         for (let i = 0; i < n; i++) {
-          const r1 = rays[i];
-          const r2 = rays[(i + 1) % n];
+          const r1 = rays[i], r2 = rays[(i + 1) % n];
           const span = normAngle(r2.angle - r1.angle);
-          const rel = normAngle(phi - r1.angle);
-          if (rel <= span + 1e-6) {
-            if (span >= Math.PI - 0.03) return null; // ignore reflex >= 180 deg
+          if (normAngle(phi - r1.angle) <= span + 1e-6) {
+            if (span >= Math.PI - 0.03) return null;
             return { idx1: i, idx2: (i + 1) % n, p1Id: r1.ptId, p2Id: r2.ptId, a1: r1.angle, span };
           }
         }
         return null;
       }
 
-      // Priority Hit-Test in Suy luan (Craft) Mode:
-      // 1) Point (d <= PT_SELECT_RADIUS = 15px) -> highlights Point, NOT angle
-      // 2) Angle (15px < d <= ANG_SELECT_RADIUS = 54px) -> highlights Angle arc/sector
-      // 3) Segment (dist <= 10px) -> highlights Segment
+      // Hit-test atomic sub-segment (small piece first!)
+      function findSubSegmentAt(rawX, rawY) {
+        const chains = buildCollinearChains();
+        let best = null, bestD = 11;
+        for (const ch of chains) {
+          for (const sub of ch.subSegs) {
+            const p1 = getPoint(sub.p1Id), p2 = getPoint(sub.p2Id);
+            if (!p1 || !p2) continue;
+            const d = distToSegment(rawX, rawY, p1.x, p1.y, p2.x, p2.y);
+            if (d <= bestD) {
+              bestD = d;
+              best = { p1Id: sub.p1Id, p2Id: sub.p2Id, subIdx: sub.idx, chain: ch };
+            }
+          }
+        }
+        return best;
+      }
+
       function updateCraftHover(rawX, rawY) {
         state.craftHoverPointId = null;
         state.craftHoverAngle = null;
-        state.craftHoverSegId = null;
+        state.craftHoverSubSeg = null;
 
-        // 1. Check Point first (closer radius takes strict priority over angle!)
+        // 1. Point (<= 15px) strictly beats Angle
         let nearPt = null, bestPtD = PT_SELECT_RADIUS;
         state.points.forEach(p => {
           const d = Math.hypot(rawX - p.x, rawY - p.y);
           if (d <= bestPtD) { bestPtD = d; nearPt = p; }
         });
-        if (nearPt) {
-          state.craftHoverPointId = nearPt.id;
-          return;
-        }
+        if (nearPt) { state.craftHoverPointId = nearPt.id; return; }
 
-        // 2. Check Angle around nearest vertex within (PT_SELECT_RADIUS, ANG_SELECT_RADIUS]
+        // 2. Angle (15px < d <= 54px)
         let bestAng = null, bestVertD = ANG_SELECT_RADIUS;
         state.points.forEach(v => {
           const d = Math.hypot(rawX - v.x, rawY - v.y);
           if (d > PT_SELECT_RADIUS && d <= bestVertD) {
             const rays = getIncidentRays(v.id);
             if (rays.length >= 2) {
-              const phi = normAngle(Math.atan2(rawY - v.y, rawX - v.x));
-              const sec = findSectorAtAngle(rays, phi);
+              const sec = findSectorAtAngle(rays, normAngle(Math.atan2(rawY - v.y, rawX - v.x)));
               if (sec) {
                 bestVertD = d;
                 bestAng = { vertexId: v.id, p1Id: sec.p1Id, p2Id: sec.p2Id, a1: sec.a1, span: sec.span, rays, startIdx1: sec.idx1, startIdx2: sec.idx2 };
@@ -1712,98 +1885,78 @@
             }
           }
         });
-        if (bestAng) {
-          state.craftHoverAngle = bestAng;
-          return;
-        }
+        if (bestAng) { state.craftHoverAngle = bestAng; return; }
 
-        // 3. Check Segment
-        let bestSeg = null, bestSegD = 10;
-        state.segments.forEach(s => {
-          const p1 = getPoint(s.p1Id), p2 = getPoint(s.p2Id);
-          if (!p1 || !p2) return;
-          const d = distToSegment(rawX, rawY, p1.x, p1.y, p2.x, p2.y);
-          if (d <= bestSegD) { bestSegD = d; bestSeg = s; }
-        });
-        if (bestSeg) {
-          state.craftHoverSegId = bestSeg.id;
-        }
+        // 3. Atomic Sub-Segment (small segment first!)
+        const sub = findSubSegmentAt(rawX, rawY);
+        if (sub) state.craftHoverSubSeg = sub;
       }
 
       /* =========================================================
-         7. MANUAL MARKING & DERIVED FACTS IN INVENTORY
+         7. MANUAL MARKS (ANGLE, SUB-SEGMENT, TRIANGLE) & FACTS
       ========================================================= */
       function setAngleMark(vertexId, p1Id, p2Id, kind) {
         saveHistory();
-        const matchFn = m => m.vertexId === vertexId && ((m.p1Id === p1Id && m.p2Id === p2Id) || (m.p1Id === p2Id && m.p2Id === p1Id));
-        state.angleMarks = state.angleMarks.filter(m => !matchFn(m));
+        state.angleMarks = state.angleMarks.filter(m => !(m.vertexId === vertexId && ((m.p1Id === p1Id && m.p2Id === p2Id) || (m.p1Id === p2Id && m.p2Id === p1Id))));
         if (kind !== "clear") {
           state.angleMarks.push({ id: genId("am"), vertexId, p1Id, p2Id, kind });
           showToast("Đã đánh dấu " + getAngleDisplayLabel(vertexId, p1Id, p2Id));
-        } else {
-          showToast("Đã xóa ký hiệu góc.");
-        }
+        } else showToast("Đã xóa ký hiệu góc.");
         state.activeAnglePopover = null;
         renderAnglePopover();
         renderAll();
       }
 
-      function setSegmentMark(segId, kind) {
-        if (!segId) return;
+      function setSubSegmentMark(p1Id, p2Id, kind) {
+        if (!p1Id || !p2Id) return;
         saveHistory();
-        state.segMarks = state.segMarks.filter(m => m.segId !== segId);
+        state.segMarks = state.segMarks.filter(m => !((m.p1Id === p1Id && m.p2Id === p2Id) || (m.p1Id === p2Id && m.p2Id === p1Id)));
         if (kind !== "clear") {
-          state.segMarks.push({ id: genId("sm"), segId, kind });
-          const s = getSegment(segId);
-          showToast("Đã đánh dấu đoạn " + (s ? getSegmentDisplayLabel(s) : ""));
-        } else {
-          showToast("Đã bỏ ký hiệu đoạn thẳng.");
-        }
+          state.segMarks.push({ id: genId("sm"), p1Id, p2Id, kind });
+          showToast("Đã đánh dấu đoạn " + pairDisplayLabel(p1Id, p2Id));
+        } else showToast("Đã bỏ ký hiệu đoạn thẳng.");
         renderAll();
       }
 
-      // Build human-readable facts derived from student's MANUAL marks
+      function setTriangleMark(p1Id, p2Id, p3Id, colorKey) {
+        saveHistory();
+        const keySet = [p1Id, p2Id, p3Id].sort().join("|");
+        state.triangleMarks = state.triangleMarks.filter(t => [t.p1Id, t.p2Id, t.p3Id].sort().join("|") !== keySet);
+        if (colorKey !== "clear" && TRI_COLORS[colorKey]) {
+          state.triangleMarks.push({ id: genId("tri"), p1Id, p2Id, p3Id, color: colorKey });
+          showToast("Đã tô màu " + getTriDisplayLabel(p1Id, p2Id, p3Id));
+        } else showToast("Đã bỏ tô màu tam giác.");
+        state.activeTriPopover = null;
+        renderTriPopover();
+        renderAll();
+      }
+
       function getManualMarkFacts() {
         const out = [];
-        // 1. Right angles
         state.angleMarks.filter(m => m.kind === "right").forEach(m => {
           out.push({ id: "mfact:ang_" + m.id, label: getAngleDisplayLabel(m.vertexId, m.p1Id, m.p2Id) + " = 90°" });
         });
-        // 2. Equal angle groups (eq1, eq2, eq3)
         ["eq1", "eq2", "eq3"].forEach(grp => {
           const list = state.angleMarks.filter(m => m.kind === grp);
-          if (list.length >= 2) {
-            out.push({
-              id: "mfact:grp_" + grp,
-              label: list.map(m => getAngleDisplayLabel(m.vertexId, m.p1Id, m.p2Id)).join(" = ")
-            });
-          }
+          if (list.length >= 2) out.push({ id: "mfact:grp_" + grp, label: list.map(m => getAngleDisplayLabel(m.vertexId, m.p1Id, m.p2Id)).join(" = ") });
         });
-        // 3. Equal segments (tick1, tick2, tick3)
         ["tick1", "tick2", "tick3"].forEach(tk => {
-          const list = state.segMarks.filter(m => m.kind === tk).map(m => getSegment(m.segId)).filter(Boolean);
-          if (list.length >= 2) {
-            out.push({ id: "mfact:seg_" + tk, label: list.map(getSegmentDisplayLabel).join(" = ") });
-          }
+          const list = state.segMarks.filter(m => m.kind === tk);
+          if (list.length >= 2) out.push({ id: "mfact:seg_" + tk, label: list.map(m => pairDisplayLabel(m.p1Id, m.p2Id)).join(" = ") });
         });
-        // 4. Parallel segments (par1, par2)
         ["par1", "par2"].forEach(pk => {
-          const list = state.segMarks.filter(m => m.kind === pk).map(m => getSegment(m.segId)).filter(Boolean);
-          if (list.length >= 2) {
-            out.push({ id: "mfact:par_" + pk, label: list.map(getSegmentDisplayLabel).join(" // ") });
-          }
+          const list = state.segMarks.filter(m => m.kind === pk);
+          if (list.length >= 2) out.push({ id: "mfact:par_" + pk, label: list.map(m => pairDisplayLabel(m.p1Id, m.p2Id)).join(" // ") });
         });
-        // 5. Tangent segments drawn by student
         state.segments.filter(s => s.isTangent).forEach(s => {
-          const circ = getCircle(s.tangentCircleId);
-          const cp = circ ? getPoint(circ.centerId) : null;
+          const circ = getCircle(s.tangentCircleId), cp = circ ? getPoint(circ.centerId) : null;
           out.push({ id: "mfact:tan_" + s.id, label: getSegmentDisplayLabel(s) + " tiếp tuyến (" + (cp && cp.name ? cp.name : "?") + ")" });
         });
         return out;
       }
 
       /* =========================================================
-         8. GENERIC PROBLEM PARSER & POPOVERS
+         8. PROBLEM PARSER & POPOVERS
       ========================================================= */
       function parseProblemText(text) {
         state.problemText = text;
@@ -1854,37 +2007,28 @@
       }
 
       function renderNamingPopover() {
-        if (state.namingQueue.length === 0) {
-          namePopover.classList.remove("visible");
-          return;
-        }
+        if (state.namingQueue.length === 0) { namePopover.classList.remove("visible"); return; }
         const item = state.namingQueue[0];
         let x = 0, y = 0;
         if (item.kind === "point") {
           const p = getPoint(item.pointId);
           if (!p) { state.namingQueue.shift(); renderNamingPopover(); return; }
-          x = p.x; y = p.y;
-          btnPopDelete.style.display = "inline-block";
+          x = p.x; y = p.y; btnPopDelete.style.display = "inline-block";
         } else {
-          x = item.x; y = item.y;
-          btnPopDelete.style.display = "none";
+          x = item.x; y = item.y; btnPopDelete.style.display = "none";
         }
 
-        // Tangent banner if this point came from a tangent snap
         const tanSeg = item.tangentSegId ? getSegment(item.tangentSegId) : null;
         if (tanSeg && tanSeg.isTangent) {
-          const circ = getCircle(tanSeg.tangentCircleId);
-          const cp = circ ? getPoint(circ.centerId) : null;
+          const circ = getCircle(tanSeg.tangentCircleId), cp = circ ? getPoint(circ.centerId) : null;
           popTangentLabel.textContent = `Snap: Tiếp tuyến (${cp && cp.name ? cp.name : "?"})`;
           popTangentBanner.classList.add("visible");
-        } else {
-          popTangentBanner.classList.remove("visible");
-        }
+        } else popTangentBanner.classList.remove("visible");
 
         const vp = paperToViewportPx(x, y);
         const rect = paperViewport.getBoundingClientRect();
-        namePopover.style.left = Math.max(10, Math.min(rect.width - 280, vp.x + 16)) + "px";
-        namePopover.style.top = Math.max(54, Math.min(rect.height - 175, vp.y - 24)) + "px";
+        namePopover.style.left = Math.max(10, Math.min(rect.width - 290, vp.x + 16)) + "px";
+        namePopover.style.top = Math.max(54, Math.min(rect.height - 185, vp.y - 24)) + "px";
         namePopover.classList.add("visible");
 
         const remText = state.namingQueue.length > 1 ? ` (còn ${state.namingQueue.length})` : "";
@@ -1893,9 +2037,7 @@
 
         const usedNames = new Set(state.points.map(p => p.name).filter(Boolean));
         let ordered = state.extractedLetters.slice();
-        if (item.preferCenter) {
-          ordered.sort((a, b) => ((a === "O" || a === "I") ? 0 : 1) - ((b === "O" || b === "I") ? 0 : 1));
-        }
+        if (item.preferCenter) ordered.sort((a, b) => ((a === "O" || a === "I") ? 0 : 1) - ((b === "O" || b === "I") ? 0 : 1));
         const displayList = ordered.filter(l => !usedNames.has(l)).concat(ordered.filter(l => usedNames.has(l)));
         popLetters.innerHTML = "";
         displayList.forEach(ch => {
@@ -1914,21 +2056,34 @@
         saveHistory();
         if (item.kind === "point") {
           const p = getPoint(item.pointId);
-          if (p) p.name = clean;
+          if (p) { p.name = clean; p.noName = false; }
         } else if (item.kind === "inter") {
-          state.points.push({ id: genId("pt"), x: item.x, y: item.y, name: clean, kind: "inter", interRef: item.interRef });
+          state.points.push({ id: genId("pt"), x: item.x, y: item.y, name: clean, noName: false, kind: "inter", interRef: item.interRef });
         }
         showToast("Đã đặt tên điểm " + clean);
         renderAll();
         renderNamingPopover();
       }
 
+      // "Không đặt tên" action: keeps point cleanly without "?" label or pulsing ring
+      function markCurrentPopoverNoName() {
+        if (state.namingQueue.length === 0) return;
+        const item = state.namingQueue.shift();
+        saveHistory();
+        if (item.kind === "point") {
+          const p = getPoint(item.pointId);
+          if (p) { p.name = ""; p.noName = true; }
+        } else if (item.kind === "inter") {
+          state.points.push({ id: genId("pt"), x: item.x, y: item.y, name: "", noName: true, kind: "inter", interRef: item.interRef });
+        }
+        showToast("Đã giữ điểm không đặt tên.");
+        renderAll();
+        renderNamingPopover();
+      }
+
       function renderAnglePopover() {
         const ap = state.activeAnglePopover;
-        if (!ap) {
-          angleMarkPopover.classList.remove("visible");
-          return;
-        }
+        if (!ap) { angleMarkPopover.classList.remove("visible"); return; }
         const v = getPoint(ap.vertexId);
         if (!v) { state.activeAnglePopover = null; angleMarkPopover.classList.remove("visible"); return; }
         const vp = paperToViewportPx(v.x, v.y);
@@ -1937,6 +2092,20 @@
         angleMarkPopover.style.top = Math.max(54, Math.min(rect.height - 165, vp.y - 30)) + "px";
         anglePopTitle.textContent = "Đánh dấu góc " + getAngleDisplayLabel(ap.vertexId, ap.p1Id, ap.p2Id);
         angleMarkPopover.classList.add("visible");
+      }
+
+      function renderTriPopover() {
+        const tp = state.activeTriPopover;
+        if (!tp) { triMarkPopover.classList.remove("visible"); return; }
+        const a = getPoint(tp.p1Id), b = getPoint(tp.p2Id), c = getPoint(tp.p3Id);
+        if (!a || !b || !c) { state.activeTriPopover = null; triMarkPopover.classList.remove("visible"); return; }
+        const cx = (a.x + b.x + c.x) / 3, cy = (a.y + b.y + c.y) / 3;
+        const vp = paperToViewportPx(cx, cy);
+        const rect = paperViewport.getBoundingClientRect();
+        triMarkPopover.style.left = Math.max(10, Math.min(rect.width - 285, vp.x + 12)) + "px";
+        triMarkPopover.style.top = Math.max(54, Math.min(rect.height - 160, vp.y - 24)) + "px";
+        triPopTitle.textContent = "Tô màu " + getTriDisplayLabel(tp.p1Id, tp.p2Id, tp.p3Id);
+        triMarkPopover.classList.add("visible");
       }
 
       /* =========================================================
@@ -1954,19 +2123,13 @@
 
       function findNearestExistingPoint(x, y, maxDist) {
         let best = null, bestD = maxDist || 18;
-        state.points.forEach(p => {
-          const d = Math.hypot(p.x - x, p.y - y);
-          if (d < bestD) { bestD = d; best = p; }
-        });
+        state.points.forEach(p => { const d = Math.hypot(p.x - x, p.y - y); if (d < bestD) { bestD = d; best = p; } });
         return best;
       }
 
       function findNearestUnnamedInter(x, y, maxDist) {
         let best = null, bestD = maxDist || 16;
-        state.unnamedInters.forEach(it => {
-          const d = Math.hypot(it.x - x, it.y - y);
-          if (d < bestD) { bestD = d; best = it; }
-        });
+        state.unnamedInters.forEach(it => { const d = Math.hypot(it.x - x, it.y - y); if (d < bestD) { bestD = d; best = it; } });
         return best;
       }
 
@@ -1994,6 +2157,7 @@
         zoomLabel.textContent = Math.round(state.view.scale * 100) + "%";
         if (state.namingQueue.length > 0) renderNamingPopover();
         if (state.activeAnglePopover) renderAnglePopover();
+        if (state.activeTriPopover) renderTriPopover();
       }
 
       function fitPaperToViewport() {
@@ -2010,8 +2174,7 @@
         const clamped = Math.max(0.4, Math.min(2.6, newScale));
         const rect = paperViewport.getBoundingClientRect();
         const vx = clientX - rect.left, vy = clientY - rect.top;
-        const wx = (vx - state.view.tx) / state.view.scale;
-        const wy = (vy - state.view.ty) / state.view.scale;
+        const wx = (vx - state.view.tx) / state.view.scale, wy = (vy - state.view.ty) / state.view.scale;
         state.view.scale = clamped;
         state.view.tx = vx - wx * clamped;
         state.view.ty = vy - wy * clamped;
@@ -2033,7 +2196,7 @@
       }, { passive: false });
 
       /* =========================================================
-         10. POINTER INTERACTION (TANGENT SNAP + SUY LUAN ANGLE SWEEP)
+         10. POINTER INTERACTION (SUB-SEG SWEEP, 3-PT TRIANGLE, COLLINEAR SNAP)
       ========================================================= */
       let spaceHeld = false;
       window.addEventListener("keydown", e => {
@@ -2042,8 +2205,9 @@
         if (e.code === "Space") { spaceHeld = true; paperViewport.classList.add("pan-mode"); }
         if (e.key === "Escape") {
           state.drawDraft = null; state.circleDraft = null; state.connectStartId = null;
-          state.namingQueue = []; state.activeAnglePopover = null; state.angleSweep = null;
-          renderAll(); renderNamingPopover(); renderAnglePopover();
+          state.namingQueue = []; state.activeAnglePopover = null; state.activeTriPopover = null;
+          state.angleSweep = null; state.segSweep = null; state.triSweep = null;
+          renderAll(); renderNamingPopover(); renderAnglePopover(); renderTriPopover();
         }
         if (e.key === "p" || e.key === "P" || e.key === "l" || e.key === "L") setTool("draw");
         if (e.key === "o" || e.key === "O") setTool("circle");
@@ -2057,7 +2221,7 @@
       paperViewport.addEventListener("pointerdown", function (e) {
         if (e.target.closest && (e.target.closest(".float-popover") || e.target.closest(".craft-dock") || e.target.closest(".zoom-hud") || e.target.closest(".layout-hud"))) return;
 
-        // Margin per-object delete button
+        // Margin delete button
         const delBtn = e.target.closest ? e.target.closest("[data-del-id]") : null;
         if (delBtn) {
           e.stopPropagation();
@@ -2088,39 +2252,30 @@
           }
         }
 
-        // 1. SUY LUAN (CRAFT + MANUAL ANGLE SWEEP / POINT / SEGMENT) - NO POINT MOVING HERE!
+        // 1. SUY LUAN MODE: Point / 3-Point Triangle Sweep / Angle Sweep / Sub-Segment & Long-Segment Sweep
         if (state.tool === "craft") {
-          state.activeAnglePopover = null;
-          renderAnglePopover();
+          state.activeAnglePopover = null; state.activeTriPopover = null;
+          renderAnglePopover(); renderTriPopover();
           updateCraftHover(raw.x, raw.y);
 
-          // Priority 1: Point select (d <= 15px -> selects point, NOT angle)
+          // Priority 1: Point -> start potential 3-point triangle drag-sweep (single click if not dragged!)
           if (state.craftHoverPointId) {
-            const p = getPoint(state.craftHoverPointId);
-            if (p && p.name) {
-              toggleCraftToken("pt:" + p.name);
-            } else if (p) {
-              enqueueNaming([{ kind: "point", pointId: p.id, title: "Đặt tên điểm trước khi suy luận" }]);
-            }
+            state.triSweep = { ptIds: [state.craftHoverPointId], curX: raw.x, curY: raw.y, moved: false };
+            state.drag = { type: "triSweep", startX: raw.x, startY: raw.y };
+            paperViewport.setPointerCapture(e.pointerId);
+            renderAngleHoverLayer();
             return;
           }
 
-          // Priority 2: Angle hover -> start sweep-to-merge (or single click on release)
+          // Priority 2: Angle hover -> angle sweep
           if (state.craftHoverAngle) {
-            const ang = state.craftHoverAngle;
-            const v = getPoint(ang.vertexId);
-            const initPhi = Math.atan2(raw.y - v.y, raw.x - v.x);
+            const ang = state.craftHoverAngle, v = getPoint(ang.vertexId);
             state.angleSweep = {
-              vertexId: ang.vertexId,
-              rays: ang.rays,
-              baseIdx1: ang.startIdx1,
-              baseIdx2: ang.startIdx2,
-              curP1Id: ang.p1Id,
-              curP2Id: ang.p2Id,
-              curA1: ang.a1,
-              curSpan: ang.span,
-              lastPhi: initPhi,
-              cumDelta: 0
+              vertexId: ang.vertexId, rays: ang.rays,
+              baseIdx1: ang.startIdx1, baseIdx2: ang.startIdx2,
+              curP1Id: ang.p1Id, curP2Id: ang.p2Id,
+              curA1: ang.a1, curSpan: ang.span,
+              lastPhi: Math.atan2(raw.y - v.y, raw.x - v.x), cumDelta: 0
             };
             state.drag = { type: "angleSweep" };
             paperViewport.setPointerCapture(e.pointerId);
@@ -2128,26 +2283,29 @@
             return;
           }
 
-          // Priority 3: Segment click -> add to Craft tray + show manual segment mark strip
-          if (state.craftHoverSegId) {
-            const s = getSegment(state.craftHoverSegId);
-            if (s) {
-              state.lastClickedSegId = s.id;
-              const sname = getSegmentName(s);
-              if (sname) toggleCraftToken("seg:" + sname);
-              else renderAll();
-            }
+          // Priority 3: Atomic Sub-Segment -> click = small segment, drag across 2+ sub-segments = long segment!
+          if (state.craftHoverSubSeg) {
+            const sub = state.craftHoverSubSeg;
+            state.segSweep = {
+              chain: sub.chain,
+              minSubIdx: sub.subIdx,
+              maxSubIdx: sub.subIdx,
+              p1Id: sub.p1Id,
+              p2Id: sub.p2Id
+            };
+            state.drag = { type: "segSweep" };
+            paperViewport.setPointerCapture(e.pointerId);
+            renderAngleHoverLayer();
             return;
           }
           return;
         }
 
-        // 2. MOVE MODE (ONLY mode allowed to move points or resize circles)
+        // 2. MOVE MODE
         if (state.tool === "move") {
           const ptEl = e.target.closest ? e.target.closest("[data-move-pt]") : null;
           if (ptEl) {
-            const pid = ptEl.getAttribute("data-move-pt");
-            const p = getPoint(pid);
+            const pid = ptEl.getAttribute("data-move-pt"), p = getPoint(pid);
             if (p && p.kind === "free") {
               saveHistory();
               state.drag = { type: "movePt", pointId: pid, origX: p.x, origY: p.y };
@@ -2157,8 +2315,7 @@
           }
           const rimEl = e.target.closest ? e.target.closest("[data-move-rim]") : null;
           if (rimEl) {
-            const cid = rimEl.getAttribute("data-move-rim");
-            const circ = getCircle(cid);
+            const cid = rimEl.getAttribute("data-move-rim"), circ = getCircle(cid);
             if (circ) {
               saveHistory();
               state.drag = { type: "moveRim", circleId: cid, origR: circ.r };
@@ -2176,9 +2333,8 @@
           saveHistory();
           let centerId = sp.pointId || null, createdCenter = false;
           if (!centerId) {
-            const cp = { id: genId("pt"), x: sp.x, y: sp.y, name: "", kind: "free" };
-            state.points.push(cp);
-            centerId = cp.id; createdCenter = true;
+            const cp = { id: genId("pt"), x: sp.x, y: sp.y, name: "", noName: false, kind: "free" };
+            state.points.push(cp); centerId = cp.id; createdCenter = true;
           }
           const centerPt = getPoint(centerId);
           state.circleDraft = { centerId, cx: centerPt.x, cy: centerPt.y, r: GRID * 3, snapX: centerPt.x + GRID * 3, snapY: centerPt.y, createdCenter };
@@ -2188,7 +2344,7 @@
           return;
         }
 
-        // 4. DRAW TOOL (Point + Segment + Tangent Auto-Snap)
+        // 4. DRAW TOOL
         if (state.tool === "draw") {
           state.namingQueue = []; renderNamingPopover();
           const sp = snapPointOrGrid(raw.x, raw.y);
@@ -2197,7 +2353,7 @@
             startPtId: sp.pointId || null, startInter: sp.inter || null,
             curX: sp.x, curY: sp.y,
             endPtId: null, endInter: null,
-            tangentSnap: null,
+            tangentSnap: null, collinearSnap: null,
             moved: false
           };
           state.drag = { type: "drawDrag" };
@@ -2216,67 +2372,84 @@
           return;
         }
 
-        // Angle Sweep-to-Merge across adjacent sectors
+        // 3-Point Triangle Sweep in Suy luan mode
+        if (state.drag && state.drag.type === "triSweep" && state.triSweep) {
+          const ts = state.triSweep;
+          ts.curX = raw.x; ts.curY = raw.y;
+          if (Math.hypot(raw.x - state.drag.startX, raw.y - state.drag.startY) > 14) ts.moved = true;
+          if (ts.moved && ts.ptIds.length < 3) {
+            const near = findNearestExistingPoint(raw.x, raw.y, 22);
+            if (near && !ts.ptIds.includes(near.id)) {
+              ts.ptIds.push(near.id);
+              if (ts.ptIds.length === 3) {
+                showToast("Đã quét đủ 3 điểm " + getTriDisplayLabel(ts.ptIds[0], ts.ptIds[1], ts.ptIds[2]) + " - buông chuột để chọn màu!");
+              }
+            }
+          }
+          renderAngleHoverLayer();
+          return;
+        }
+
+        // Collinear Sub-Segment Sweep (drag across 2+ small segments -> long segment)
+        if (state.drag && state.drag.type === "segSweep" && state.segSweep) {
+          const ss = state.segSweep, ch = ss.chain;
+          // Project cursor onto chain line
+          const dLine = distPointToLine(raw.x, raw.y, ch.origin.x, ch.origin.y, ch.origin.x + ch.ux * 100, ch.origin.y + ch.uy * 100);
+          if (dLine <= 26) {
+            const tCur = (raw.x - ch.origin.x) * ch.ux + (raw.y - ch.origin.y) * ch.uy;
+            for (const sub of ch.subSegs) {
+              if (tCur >= sub.t1 - 6 && tCur <= sub.t2 + 6) {
+                ss.minSubIdx = Math.min(ss.minSubIdx, sub.idx);
+                ss.maxSubIdx = Math.max(ss.maxSubIdx, sub.idx);
+                break;
+              }
+            }
+            ss.p1Id = ch.pts[ss.minSubIdx].id;
+            ss.p2Id = ch.pts[ss.maxSubIdx + 1].id;
+          }
+          renderAngleHoverLayer();
+          return;
+        }
+
+        // Angle Sweep-to-Merge
         if (state.drag && state.drag.type === "angleSweep" && state.angleSweep) {
-          const sw = state.angleSweep;
-          const v = getPoint(sw.vertexId);
+          const sw = state.angleSweep, v = getPoint(sw.vertexId);
           if (!v) return;
           const phi = Math.atan2(raw.y - v.y, raw.x - v.x);
           let delta = phi - sw.lastPhi;
           while (delta > Math.PI) delta -= 2 * Math.PI;
           while (delta < -Math.PI) delta += 2 * Math.PI;
-          sw.cumDelta += delta;
-          sw.lastPhi = phi;
+          sw.cumDelta += delta; sw.lastPhi = phi;
 
           const rays = sw.rays, n = rays.length;
-          const baseStartAngle = rays[sw.baseIdx1].angle;
-          const baseEndAngle = rays[sw.baseIdx2].angle;
+          const baseStartAngle = rays[sw.baseIdx1].angle, baseEndAngle = rays[sw.baseIdx2].angle;
           const baseSpan = normAngle(baseEndAngle - baseStartAngle);
           const curAngleNorm = normAngle(phi);
 
-          // Determine expanded sector range depending on sweep direction
-          let finalIdx1 = sw.baseIdx1;
-          let finalIdx2 = sw.baseIdx2;
-          let finalSpan = baseSpan;
-
+          let finalIdx1 = sw.baseIdx1, finalIdx2 = sw.baseIdx2, finalSpan = baseSpan;
           if (sw.cumDelta > 0.08) {
-            // Sweeping CCW (increasing angle): keep baseIdx1, expand idx2 forward up to < 180 deg
-            let bestIdx2 = sw.baseIdx2;
-            let curSpan = baseSpan;
+            let bestIdx2 = sw.baseIdx2, curSpan = baseSpan;
             for (let step = 1; step < n; step++) {
               const candIdx = (sw.baseIdx2 + step) % n;
               const candSpan = normAngle(rays[candIdx].angle - baseStartAngle);
               if (candSpan >= Math.PI - 0.03) break;
               const curRel = normAngle(curAngleNorm - baseStartAngle);
-              if (curRel > curSpan && curRel < Math.PI) {
-                bestIdx2 = candIdx;
-                curSpan = candSpan;
-              } else break;
+              if (curRel > curSpan && curRel < Math.PI) { bestIdx2 = candIdx; curSpan = candSpan; } else break;
             }
-            finalIdx2 = bestIdx2;
-            finalSpan = curSpan;
+            finalIdx2 = bestIdx2; finalSpan = curSpan;
           } else if (sw.cumDelta < -0.08) {
-            // Sweeping CW (decreasing angle): keep baseIdx2, expand idx1 backward up to < 180 deg
-            let bestIdx1 = sw.baseIdx1;
-            let curSpan = baseSpan;
+            let bestIdx1 = sw.baseIdx1, curSpan = baseSpan;
             for (let step = 1; step < n; step++) {
               const candIdx = (sw.baseIdx1 - step + n) % n;
               const candSpan = normAngle(baseEndAngle - rays[candIdx].angle);
               if (candSpan >= Math.PI - 0.03) break;
               const curRelBack = normAngle(baseEndAngle - curAngleNorm);
-              if (curRelBack > curSpan && curRelBack < Math.PI) {
-                bestIdx1 = candIdx;
-                curSpan = candSpan;
-              } else break;
+              if (curRelBack > curSpan && curRelBack < Math.PI) { bestIdx1 = candIdx; curSpan = candSpan; } else break;
             }
-            finalIdx1 = bestIdx1;
-            finalSpan = curSpan;
+            finalIdx1 = bestIdx1; finalSpan = curSpan;
           }
-
-          sw.curP1Id = rays[finalIdx1].ptId;
-          sw.curP2Id = rays[finalIdx2].ptId;
-          sw.curA1 = rays[finalIdx1].angle;
-          sw.curSpan = finalSpan;
+          sw.curP1Id = rays[finalIdx1].ptId; sw.curP2Id = rays[finalIdx2].ptId;
+          sw.curA1 = rays[finalIdx1].angle; sw.curSpan = finalSpan;
           renderAngleHoverLayer();
           return;
         }
@@ -2307,25 +2480,33 @@
 
         if (state.drag && state.drag.type === "drawDrag" && state.drawDraft) {
           const dd = state.drawDraft;
-          // Check exact tangent snap first (unless Alt is held)
+          // Priority: Tangent snap -> Collinear snap -> Existing point / Grid snap
           const tanSnap = findTangentSnap(dd.startX, dd.startY, raw.x, raw.y, e.altKey);
           if (tanSnap) {
             dd.curX = tanSnap.x; dd.curY = tanSnap.y;
-            dd.tangentSnap = tanSnap;
+            dd.tangentSnap = tanSnap; dd.collinearSnap = null;
             dd.endPtId = null; dd.endInter = null;
           } else {
-            const sp = snapPointOrGrid(raw.x, raw.y);
-            dd.curX = sp.x; dd.curY = sp.y;
-            dd.tangentSnap = null;
-            dd.endPtId = sp.pointId || null;
-            dd.endInter = sp.inter || null;
+            const colSnap = findCollinearSnap(dd.startPtId, dd.startX, dd.startY, raw.x, raw.y, e.altKey);
+            if (colSnap) {
+              dd.curX = colSnap.x; dd.curY = colSnap.y;
+              dd.collinearSnap = colSnap; dd.tangentSnap = null;
+              const exEnd = findNearestExistingPoint(colSnap.x, colSnap.y, 14);
+              dd.endPtId = exEnd ? exEnd.id : null;
+              dd.endInter = null;
+            } else {
+              const sp = snapPointOrGrid(raw.x, raw.y);
+              dd.curX = sp.x; dd.curY = sp.y;
+              dd.tangentSnap = null; dd.collinearSnap = null;
+              dd.endPtId = sp.pointId || null;
+              dd.endInter = sp.inter || null;
+            }
           }
           if (Math.hypot(dd.curX - dd.startX, dd.curY - dd.startY) > 14) dd.moved = true;
           renderLivePreview();
           return;
         }
 
-        // Hover feedback in Suy luan mode (point vs angle vs segment)
         if (state.tool === "craft" && !state.drag) {
           updateCraftHover(raw.x, raw.y);
           renderAngleHoverLayer();
@@ -2344,7 +2525,46 @@
         state.drag = null;
         paperViewport.classList.remove("panning");
 
-        // Finalize Angle Sweep -> open manual angle mark popover
+        // Finalize 3-Point Triangle Sweep OR Single Point Click
+        if (d.type === "triSweep" && state.triSweep) {
+          const ts = state.triSweep;
+          state.triSweep = null;
+          if (ts.ptIds.length === 3) {
+            // Check non-collinear
+            const a = getPoint(ts.ptIds[0]), b = getPoint(ts.ptIds[1]), c = getPoint(ts.ptIds[2]);
+            const area2 = Math.abs((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
+            if (area2 < 80) {
+              showToast("3 điểm này thẳng hàng, không tạo thành tam giác!");
+            } else {
+              state.activeTriPopover = { p1Id: ts.ptIds[0], p2Id: ts.ptIds[1], p3Id: ts.ptIds[2] };
+              renderTriPopover();
+            }
+          } else if (!ts.moved) {
+            // Normal single point click
+            const p = getPoint(ts.ptIds[0]);
+            if (p && p.name) toggleCraftToken("pt:" + p.name);
+            else if (p) enqueueNaming([{ kind: "point", pointId: p.id, title: "Đặt tên điểm" }]);
+          }
+          renderAngleHoverLayer();
+          return;
+        }
+
+        // Finalize Sub-Segment / Long-Segment Sweep
+        if (d.type === "segSweep" && state.segSweep) {
+          const ss = state.segSweep;
+          state.segSweep = null;
+          state.lastSelectedSubSeg = { p1Id: ss.p1Id, p2Id: ss.p2Id };
+          const cname = pairCanonicalName(ss.p1Id, ss.p2Id);
+          const spanCount = ss.maxSubIdx - ss.minSubIdx + 1;
+          if (spanCount > 1) {
+            showToast("Đã chọn đoạn dài " + pairDisplayLabel(ss.p1Id, ss.p2Id) + " (gộp " + spanCount + " đoạn nhỏ).");
+          }
+          if (cname) toggleCraftToken("seg:" + cname);
+          else renderAll();
+          return;
+        }
+
+        // Finalize Angle Sweep
         if (d.type === "angleSweep" && state.angleSweep) {
           const sw = state.angleSweep;
           state.angleSweep = null;
@@ -2396,7 +2616,7 @@
           renderAll();
           const queue = [];
           const centerPt = getPoint(cd.centerId);
-          if (centerPt && !centerPt.name) queue.push({ kind: "point", pointId: centerPt.id, title: "Đặt tên tâm đường tròn", preferCenter: true });
+          if (centerPt && !centerPt.name && !centerPt.noName) queue.push({ kind: "point", pointId: centerPt.id, title: "Đặt tên tâm đường tròn", preferCenter: true });
           state.unnamedInters.forEach(it => {
             if (!prevInterKeys.has(it.interKey) && it.interRef.type === "cs") {
               queue.push({ kind: "inter", interKey: it.interKey, x: it.x, y: it.y, interRef: it.interRef, title: "Đặt tên giao điểm cắt đoạn thẳng" });
@@ -2414,7 +2634,10 @@
           if (!dd.moved) {
             if (dd.startPtId) {
               const pt = getPoint(dd.startPtId);
-              if (!pt.name) { enqueueNaming([{ kind: "point", pointId: pt.id, title: "Đặt tên điểm" }]); renderAll(); return; }
+              if (!pt.name) {
+                enqueueNaming([{ kind: "point", pointId: pt.id, title: "Đặt tên điểm" }]);
+                renderAll(); return;
+              }
               if (!state.connectStartId) {
                 state.connectStartId = pt.id;
                 showToast("Đã chọn điểm " + pt.name + ". Click 1 điểm đã đặt tên khác để nối.");
@@ -2436,7 +2659,7 @@
             }
             state.connectStartId = null;
             saveHistory();
-            const np = { id: genId("pt"), x: dd.startX, y: dd.startY, name: "", kind: "free" };
+            const np = { id: genId("pt"), x: dd.startX, y: dd.startY, name: "", noName: false, kind: "free" };
             state.points.push(np);
             renderAll();
             enqueueNaming([{ kind: "point", pointId: np.id, title: "Đặt tên điểm vừa chấm" }]);
@@ -2447,30 +2670,21 @@
             let p1Id = dd.startPtId;
             if (!p1Id) {
               const p1 = dd.startInter
-                ? { id: genId("pt"), x: dd.startInter.x, y: dd.startInter.y, name: "", kind: "inter", interRef: dd.startInter.interRef }
-                : { id: genId("pt"), x: dd.startX, y: dd.startY, name: "", kind: "free" };
+                ? { id: genId("pt"), x: dd.startInter.x, y: dd.startInter.y, name: "", noName: false, kind: "inter", interRef: dd.startInter.interRef }
+                : { id: genId("pt"), x: dd.startX, y: dd.startY, name: "", noName: false, kind: "free" };
               state.points.push(p1); p1Id = p1.id;
             }
 
             let p2Id = dd.endPtId;
             let isTan = false, tanCircleId = null;
             if (dd.tangentSnap) {
-              isTan = true;
-              tanCircleId = dd.tangentSnap.circleId;
-              const p2 = {
-                id: genId("pt"),
-                x: dd.tangentSnap.x,
-                y: dd.tangentSnap.y,
-                name: "",
-                kind: "tangent",
-                tangentRef: { fromPtId: p1Id, circleId: tanCircleId, side: dd.tangentSnap.side }
-              };
-              state.points.push(p2);
-              p2Id = p2.id;
+              isTan = true; tanCircleId = dd.tangentSnap.circleId;
+              const p2 = { id: genId("pt"), x: dd.tangentSnap.x, y: dd.tangentSnap.y, name: "", noName: false, kind: "tangent", tangentRef: { fromPtId: p1Id, circleId: tanCircleId, side: dd.tangentSnap.side } };
+              state.points.push(p2); p2Id = p2.id;
             } else if (!p2Id) {
               const p2 = dd.endInter
-                ? { id: genId("pt"), x: dd.endInter.x, y: dd.endInter.y, name: "", kind: "inter", interRef: dd.endInter.interRef }
-                : { id: genId("pt"), x: dd.curX, y: dd.curY, name: "", kind: "free" };
+                ? { id: genId("pt"), x: dd.endInter.x, y: dd.endInter.y, name: "", noName: false, kind: "inter", interRef: dd.endInter.interRef }
+                : { id: genId("pt"), x: dd.curX, y: dd.curY, name: "", noName: false, kind: "free" };
               state.points.push(p2); p2Id = p2.id;
             }
 
@@ -2480,22 +2694,16 @@
 
             const queue = [];
             const pt1 = getPoint(p1Id), pt2 = getPoint(p2Id);
-            if (pt1 && !pt1.name) queue.push({ kind: "point", pointId: pt1.id, title: "Đặt tên đầu đoạn thẳng (1)" });
-            if (pt2 && !pt2.name) {
-              queue.push({
-                kind: "point",
-                pointId: pt2.id,
-                title: isTan ? "Đặt tên tiếp điểm" : "Đặt tên đầu đoạn thẳng (2)",
-                tangentSegId: isTan ? addedSeg.id : null
-              });
+            if (pt1 && !pt1.name && !pt1.noName) queue.push({ kind: "point", pointId: pt1.id, title: "Đặt tên đầu đoạn thẳng (1)" });
+            if (pt2 && !pt2.name && !pt2.noName) {
+              queue.push({ kind: "point", pointId: pt2.id, title: isTan ? "Đặt tên tiếp điểm" : "Đặt tên đầu đoạn thẳng (2)", tangentSegId: isTan ? addedSeg.id : null });
             }
             state.unnamedInters.forEach(it => {
-              if (!prevInterKeys.has(it.interKey)) {
-                queue.push({ kind: "inter", interKey: it.interKey, x: it.x, y: it.y, interRef: it.interRef, title: it.title });
-              }
+              if (!prevInterKeys.has(it.interKey)) queue.push({ kind: "inter", interKey: it.interKey, x: it.x, y: it.y, interRef: it.interRef, title: it.title });
             });
             enqueueNaming(queue);
-            if (isTan) showToast("Đã tự snap tiếp tuyến! Có thể bấm 'Không phải tiếp tuyến' nếu muốn bỏ.");
+            if (isTan) showToast("Đã tự snap tiếp tuyến!");
+            else if (dd.collinearSnap) showToast("Đã nối thẳng hàng (" + dd.collinearSnap.label + ")!");
             return;
           }
         }
@@ -2522,10 +2730,7 @@
         if (tok.startsWith("seg:")) return "Đoạn " + tok.slice(4);
         if (tok.startsWith("pt:")) return "Điểm " + tok.slice(3);
         if (tok.startsWith("fact:")) return (FACT_DEFS[tok] && FACT_DEFS[tok].label) || tok;
-        if (tok.startsWith("mfact:")) {
-          const mf = getManualMarkFacts().find(x => x.id === tok);
-          return mf ? mf.label : tok;
-        }
+        if (tok.startsWith("mfact:")) { const mf = getManualMarkFacts().find(x => x.id === tok); return mf ? mf.label : tok; }
         return tok;
       }
       function normalizeSegToken(tok) {
@@ -2580,22 +2785,18 @@
       }
 
       /* =========================================================
-         12. SVG RENDERING (MANUAL MARKS + ANGLE HOVER/SWEEP LAYER)
+         12. SVG RENDERING
       ========================================================= */
       function buildSectorPath(vx, vy, a1, span, radius) {
         const x1 = vx + radius * Math.cos(a1), y1 = vy + radius * Math.sin(a1);
         const x2 = vx + radius * Math.cos(a1 + span), y2 = vy + radius * Math.sin(a1 + span);
-        const largeArc = span > Math.PI ? 1 : 0;
-        return `M ${vx} ${vy} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArc} 1 ${x2} ${y2} Z`;
+        return `M ${vx} ${vy} L ${x1} ${y1} A ${radius} ${radius} 0 ${span > Math.PI ? 1 : 0} 1 ${x2} ${y2} Z`;
       }
-
       function buildArcPath(vx, vy, a1, span, radius) {
         const x1 = vx + radius * Math.cos(a1), y1 = vy + radius * Math.sin(a1);
         const x2 = vx + radius * Math.cos(a1 + span), y2 = vy + radius * Math.sin(a1 + span);
-        const largeArc = span > Math.PI ? 1 : 0;
-        return `M ${x1} ${y1} A ${radius} ${radius} 0 ${largeArc} 1 ${x2} ${y2}`;
+        return `M ${x1} ${y1} A ${radius} ${radius} 0 ${span > Math.PI ? 1 : 0} 1 ${x2} ${y2}`;
       }
-
       function drawRightAngle(v, p1, p2, size, color) {
         const u1x = p1.x - v.x, u1y = p1.y - v.y, l1 = Math.hypot(u1x, u1y) || 1;
         const u2x = p2.x - v.x, u2y = p2.y - v.y, l2 = Math.hypot(u2x, u2y) || 1;
@@ -2606,7 +2807,6 @@
           fill: "rgba(220,38,38,0.08)", stroke: color || "#dc2626", "stroke-width": "1.7"
         });
       }
-
       function drawTicks(p1, p2, count, color) {
         const g = createSvgEl("g");
         const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
@@ -2619,7 +2819,6 @@
         }
         return g;
       }
-
       function drawParallelMarks(p1, p2, count, color) {
         const g = createSvgEl("g");
         const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
@@ -2640,19 +2839,61 @@
         layerAngleHover.innerHTML = "";
         if (state.tool !== "craft") return;
 
-        // 1. Highlight Point if within PT_SELECT_RADIUS (never highlight angle!)
+        // 1. Active 3-Point Triangle Sweep Preview
+        if (state.triSweep && state.triSweep.moved) {
+          const ts = state.triSweep;
+          const pts = ts.ptIds.map(getPoint).filter(Boolean);
+          if (pts.length === 3) {
+            layerAngleHover.appendChild(createSvgEl("polygon", {
+              points: pts.map(p => `${p.x},${p.y}`).join(" "),
+              fill: "rgba(16, 185, 129, 0.22)", stroke: "#059669", "stroke-width": "2.4", "stroke-dasharray": "5 3"
+            }));
+          } else if (pts.length >= 1) {
+            const pathPts = pts.map(p => `${p.x},${p.y}`).concat([`${ts.curX},${ts.curY}`]).join(" ");
+            layerAngleHover.appendChild(createSvgEl("polyline", {
+              points: pathPts, fill: "none", stroke: "#059669", "stroke-width": "2.4", "stroke-dasharray": "5 4"
+            }));
+          }
+          pts.forEach(p => {
+            layerAngleHover.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: 10, fill: "rgba(16,185,129,0.28)", stroke: "#059669", "stroke-width": "2.2" }));
+          });
+          return;
+        }
+
+        // 2. Active Sub-Segment / Long-Segment Sweep Preview
+        if (state.segSweep) {
+          const ss = state.segSweep;
+          const p1 = getPoint(ss.p1Id), p2 = getPoint(ss.p2Id);
+          if (p1 && p2) {
+            const isMerged = (ss.maxSubIdx - ss.minSubIdx) >= 1;
+            layerAngleHover.appendChild(createSvgEl("line", {
+              x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
+              stroke: isMerged ? "#d97706" : "#4f46e5",
+              "stroke-width": "10", "stroke-linecap": "round", opacity: "0.42"
+            }));
+            const lbl = createSvgEl("text", {
+              x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 - 12,
+              "font-size": "12", "font-weight": "800",
+              fill: isMerged ? "#b45309" : "#3730a3", "text-anchor": "middle"
+            });
+            lbl.textContent = (isMerged ? "Đoạn dài " : "Đoạn nhỏ ") + pairDisplayLabel(ss.p1Id, ss.p2Id);
+            layerAngleHover.appendChild(lbl);
+          }
+          return;
+        }
+
+        // 3. Hover Point (priority <= 15px)
         if (state.craftHoverPointId && !state.angleSweep) {
           const p = getPoint(state.craftHoverPointId);
           if (p) {
             layerAngleHover.appendChild(createSvgEl("circle", {
-              cx: p.x, cy: p.y, r: 12,
-              fill: "rgba(79,70,229,0.22)", stroke: "#4f46e5", "stroke-width": "2.4"
+              cx: p.x, cy: p.y, r: 12, fill: "rgba(79,70,229,0.22)", stroke: "#4f46e5", "stroke-width": "2.4"
             }));
           }
           return;
         }
 
-        // 2. Highlight Angle (either active sweep OR hover sector)
+        // 4. Hover / Sweep Angle
         const angObj = state.angleSweep
           ? { vertexId: state.angleSweep.vertexId, p1Id: state.angleSweep.curP1Id, p2Id: state.angleSweep.curP2Id, a1: state.angleSweep.curA1, span: state.angleSweep.curSpan, sweeping: true }
           : (state.craftHoverAngle ? Object.assign({ sweeping: false }, state.craftHoverAngle) : null);
@@ -2661,40 +2902,24 @@
           const v = getPoint(angObj.vertexId);
           if (!v) return;
           const r = angObj.sweeping ? 38 : 34;
-          layerAngleHover.appendChild(createSvgEl("path", {
-            d: buildSectorPath(v.x, v.y, angObj.a1, angObj.span, r),
-            fill: angObj.sweeping ? "rgba(245,158,11,0.28)" : "rgba(79,70,229,0.16)",
-            stroke: "none", "pointer-events": "none"
-          }));
-          layerAngleHover.appendChild(createSvgEl("path", {
-            d: buildArcPath(v.x, v.y, angObj.a1, angObj.span, r),
-            fill: "none",
-            stroke: angObj.sweeping ? "#d97706" : "#4f46e5",
-            "stroke-width": angObj.sweeping ? "3" : "2.4",
-            "pointer-events": "none"
-          }));
+          layerAngleHover.appendChild(createSvgEl("path", { d: buildSectorPath(v.x, v.y, angObj.a1, angObj.span, r), fill: angObj.sweeping ? "rgba(245,158,11,0.28)" : "rgba(79,70,229,0.16)", "pointer-events": "none" }));
+          layerAngleHover.appendChild(createSvgEl("path", { d: buildArcPath(v.x, v.y, angObj.a1, angObj.span, r), fill: "none", stroke: angObj.sweeping ? "#d97706" : "#4f46e5", "stroke-width": angObj.sweeping ? "3" : "2.4", "pointer-events": "none" }));
           const midA = angObj.a1 + angObj.span / 2;
-          const lx = v.x + (r + 16) * Math.cos(midA), ly = v.y + (r + 16) * Math.sin(midA);
-          const lbl = createSvgEl("text", {
-            x: lx, y: ly + 4, "font-size": "11.5", "font-weight": "800",
-            fill: angObj.sweeping ? "#b45309" : "#3730a3", "text-anchor": "middle", "pointer-events": "none"
-          });
+          const lbl = createSvgEl("text", { x: v.x + (r + 16) * Math.cos(midA), y: v.y + (r + 16) * Math.sin(midA) + 4, "font-size": "11.5", "font-weight": "800", fill: angObj.sweeping ? "#b45309" : "#3730a3", "text-anchor": "middle", "pointer-events": "none" });
           lbl.textContent = getAngleDisplayLabel(angObj.vertexId, angObj.p1Id, angObj.p2Id);
           layerAngleHover.appendChild(lbl);
           return;
         }
 
-        // 3. Highlight Segment if hovering middle of segment
-        if (state.craftHoverSegId) {
-          const s = getSegment(state.craftHoverSegId);
-          if (s) {
-            const p1 = getPoint(s.p1Id), p2 = getPoint(s.p2Id);
-            if (p1 && p2) {
-              layerAngleHover.appendChild(createSvgEl("line", {
-                x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
-                stroke: "#4f46e5", "stroke-width": "8", "stroke-linecap": "round", opacity: "0.28"
-              }));
-            }
+        // 5. Hover Atomic Sub-Segment
+        if (state.craftHoverSubSeg) {
+          const sub = state.craftHoverSubSeg;
+          const p1 = getPoint(sub.p1Id), p2 = getPoint(sub.p2Id);
+          if (p1 && p2) {
+            layerAngleHover.appendChild(createSvgEl("line", {
+              x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
+              stroke: "#4f46e5", "stroke-width": "9", "stroke-linecap": "round", opacity: "0.32"
+            }));
           }
         }
       }
@@ -2703,6 +2928,7 @@
         syncDependentPoints();
         computeUnnamedIntersections();
 
+        layerTriangles.innerHTML = "";
         layerMarks.innerHTML = "";
         layerCircles.innerHTML = "";
         layerSegments.innerHTML = "";
@@ -2712,14 +2938,28 @@
         layerLabels.innerHTML = "";
         layerMarginList.innerHTML = "";
 
+        // 0. Shaded Triangles (manual)
+        state.triangleMarks.forEach(tm => {
+          const a = getPoint(tm.p1Id), b = getPoint(tm.p2Id), c = getPoint(tm.p3Id);
+          const col = TRI_COLORS[tm.color] || TRI_COLORS.blue;
+          if (!a || !b || !c) return;
+          const isHover = state.hoverObj && state.hoverObj.type === "triangle" && state.hoverObj.id === tm.id;
+          layerTriangles.appendChild(createSvgEl("polygon", {
+            points: `${a.x},${a.y} ${b.x},${b.y} ${c.x},${c.y}`,
+            fill: col.fill,
+            stroke: isHover ? "#dc2626" : col.stroke,
+            "stroke-width": isHover ? "2.4" : "1.2",
+            "stroke-dasharray": "5 3",
+            "pointer-events": "none"
+          }));
+        });
+
         // 1. Circles
         state.circles.forEach(circ => {
           const cp = getPoint(circ.centerId);
           if (!cp) return;
           const isHover = state.hoverObj && state.hoverObj.type === "circle" && state.hoverObj.id === circ.id;
-          if (isHover) {
-            layerHighlights.appendChild(createSvgEl("circle", { cx: cp.x, cy: cp.y, r: circ.r, fill: "none", stroke: "#ef4444", "stroke-width": "7", opacity: "0.35" }));
-          }
+          if (isHover) layerHighlights.appendChild(createSvgEl("circle", { cx: cp.x, cy: cp.y, r: circ.r, fill: "none", stroke: "#ef4444", "stroke-width": "7", opacity: "0.35" }));
           layerCircles.appendChild(createSvgEl("circle", { cx: cp.x, cy: cp.y, r: circ.r, fill: "none", stroke: isHover ? "#dc2626" : "#1e3a8a", "stroke-width": isHover ? "2.8" : "2" }));
           if (state.tool === "move") {
             layerCircles.appendChild(createSvgEl("circle", { cx: cp.x, cy: cp.y, r: circ.r, fill: "none", stroke: "transparent", "stroke-width": "14", class: "move-rim", "data-move-rim": circ.id }));
@@ -2730,57 +2970,53 @@
         state.segments.forEach(seg => {
           const p1 = getPoint(seg.p1Id), p2 = getPoint(seg.p2Id);
           if (!p1 || !p2) return;
-          const sname = getSegmentName(seg);
-          const tok = sname ? ("seg:" + sname) : "";
-          const isSel = tok && state.craftSlots.includes(tok);
           const isHover = state.hoverObj && state.hoverObj.type === "segment" && state.hoverObj.id === seg.id;
-          if (isSel || isHover) {
-            layerHighlights.appendChild(createSvgEl("line", {
-              x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
-              stroke: isHover ? "#ef4444" : "#f59e0b", "stroke-width": "9", "stroke-linecap": "round", opacity: "0.45"
-            }));
+          if (isHover) {
+            layerHighlights.appendChild(createSvgEl("line", { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: "#ef4444", "stroke-width": "9", "stroke-linecap": "round", opacity: "0.45" }));
           }
           layerSegments.appendChild(createSvgEl("line", {
             x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
-            stroke: isHover ? "#dc2626" : (isSel ? "#d97706" : (seg.isTangent ? "#047857" : "#1e3a8a")),
-            "stroke-width": (isSel || isHover) ? "3.2" : "2",
-            "stroke-linecap": "round", "pointer-events": "none"
+            stroke: isHover ? "#dc2626" : (seg.isTangent ? "#047857" : "#1e3a8a"),
+            "stroke-width": isHover ? "3.2" : "2", "stroke-linecap": "round", "pointer-events": "none"
           }));
+        });
+
+        // Highlight currently selected sub-segment(s) in Craft slots
+        state.craftSlots.forEach(tok => {
+          if (!tok.startsWith("seg:")) return;
+          const nm = tok.slice(4);
+          if (nm.length === 2) {
+            const p1 = getPointByName(nm[0]), p2 = getPointByName(nm[1]);
+            if (p1 && p2) {
+              layerHighlights.appendChild(createSvgEl("line", { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: "#f59e0b", "stroke-width": "8", "stroke-linecap": "round", opacity: "0.48" }));
+            }
+          }
         });
 
         // 3. MANUAL Angle Marks
         state.angleMarks.forEach(m => {
           const v = getPoint(m.vertexId), p1 = getPoint(m.p1Id), p2 = getPoint(m.p2Id);
           if (!v || !p1 || !p2) return;
-          if (m.kind === "right") {
-            layerMarks.appendChild(drawRightAngle(v, p1, p2, 12, "#dc2626"));
-          } else {
-            let a1 = normAngle(Math.atan2(p1.y - v.y, p1.x - v.x));
-            let a2 = normAngle(Math.atan2(p2.y - v.y, p2.x - v.x));
+          if (m.kind === "right") layerMarks.appendChild(drawRightAngle(v, p1, p2, 12, "#dc2626"));
+          else {
+            let a1 = normAngle(Math.atan2(p1.y - v.y, p1.x - v.x)), a2 = normAngle(Math.atan2(p2.y - v.y, p2.x - v.x));
             let span = normAngle(a2 - a1);
-            if (span > Math.PI) { const tmp = a1; a1 = a2; span = 2 * Math.PI - span; }
-            if (m.kind === "eq1") {
-              layerMarks.appendChild(createSvgEl("path", { d: buildArcPath(v.x, v.y, a1, span, 22), fill: "none", stroke: "#2563eb", "stroke-width": "2.2" }));
-            } else if (m.kind === "eq2") {
+            if (span > Math.PI) { a1 = a2; span = 2 * Math.PI - span; }
+            if (m.kind === "eq1") layerMarks.appendChild(createSvgEl("path", { d: buildArcPath(v.x, v.y, a1, span, 22), fill: "none", stroke: "#2563eb", "stroke-width": "2.2" }));
+            else if (m.kind === "eq2") {
               layerMarks.appendChild(createSvgEl("path", { d: buildArcPath(v.x, v.y, a1, span, 20), fill: "none", stroke: "#d97706", "stroke-width": "2" }));
               layerMarks.appendChild(createSvgEl("path", { d: buildArcPath(v.x, v.y, a1, span, 25), fill: "none", stroke: "#d97706", "stroke-width": "2" }));
             } else if (m.kind === "eq3") {
               layerMarks.appendChild(createSvgEl("path", { d: buildArcPath(v.x, v.y, a1, span, 22), fill: "none", stroke: "#7e22ce", "stroke-width": "2.2" }));
               const mid = a1 + span / 2;
-              layerMarks.appendChild(createSvgEl("line", {
-                x1: v.x + 17 * Math.cos(mid), y1: v.y + 17 * Math.sin(mid),
-                x2: v.x + 27 * Math.cos(mid), y2: v.y + 27 * Math.sin(mid),
-                stroke: "#7e22ce", "stroke-width": "2"
-              }));
+              layerMarks.appendChild(createSvgEl("line", { x1: v.x + 17 * Math.cos(mid), y1: v.y + 17 * Math.sin(mid), x2: v.x + 27 * Math.cos(mid), y2: v.y + 27 * Math.sin(mid), stroke: "#7e22ce", "stroke-width": "2" }));
             }
           }
         });
 
-        // 4. MANUAL Segment Marks
+        // 4. MANUAL Sub-Segment Marks
         state.segMarks.forEach(m => {
-          const s = getSegment(m.segId);
-          if (!s) return;
-          const p1 = getPoint(s.p1Id), p2 = getPoint(s.p2Id);
+          const p1 = getPoint(m.p1Id), p2 = getPoint(m.p2Id);
           if (!p1 || !p2) return;
           if (m.kind === "tick1") layerMarks.appendChild(drawTicks(p1, p2, 1, "#2563eb"));
           else if (m.kind === "tick2") layerMarks.appendChild(drawTicks(p1, p2, 2, "#0f766e"));
@@ -2789,7 +3025,7 @@
           else if (m.kind === "par2") layerMarks.appendChild(drawParallelMarks(p1, p2, 2, "#d97706"));
         });
 
-        // 5. Unnamed Intersections
+        // 5. Unnamed Intersections ("?" pulsing markers)
         state.unnamedInters.forEach(it => {
           const g = createSvgEl("g", { class: "clickable-inter", "data-inter-key": it.interKey });
           g.appendChild(createSvgEl("circle", { cx: it.x, cy: it.y, r: 9, fill: "rgba(245,158,11,0.16)", stroke: "#d97706", "stroke-width": "1.6", class: "inter-pulse" }));
@@ -2799,41 +3035,36 @@
           layerIntersections.appendChild(g);
         });
 
-        // 6. Points & Labels
+        // 6. Points & Labels (respects noName = true!)
         state.points.forEach(p => {
           const isConnectStart = state.connectStartId === p.id;
           const tok = p.name ? ("pt:" + p.name) : "";
           const isSelCraft = tok && state.craftSlots.includes(tok);
           const isHover = state.hoverObj && state.hoverObj.type === "point" && state.hoverObj.id === p.id;
-          const fill = isHover ? "#dc2626" : ((isSelCraft || isConnectStart) ? "#d97706" : (p.kind === "tangent" ? "#047857" : (!p.name ? "#6366f1" : "#0f172a")));
+          const fill = isHover ? "#dc2626" : ((isSelCraft || isConnectStart) ? "#d97706" : (p.kind === "tangent" ? "#047857" : (p.noName ? "#64748b" : (!p.name ? "#6366f1" : "#0f172a"))));
 
           if (isConnectStart || isSelCraft || isHover) {
-            layerHighlights.appendChild(createSvgEl("circle", {
-              cx: p.x, cy: p.y, r: 13,
-              fill: isHover ? "rgba(220,38,38,0.22)" : "rgba(245,158,11,0.22)",
-              stroke: isHover ? "#dc2626" : "#d97706", "stroke-width": "2"
-            }));
+            layerHighlights.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: 13, fill: isHover ? "rgba(220,38,38,0.22)" : "rgba(245,158,11,0.22)", stroke: isHover ? "#dc2626" : "#d97706", "stroke-width": "2" }));
           }
-
           if (state.tool === "move" && p.kind === "free") {
             layerPoints.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: 15, fill: "transparent", class: "move-pt", "data-move-pt": p.id }));
           }
 
-          layerPoints.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: 4.5, fill, stroke: "#fff", "stroke-width": "1.3", "pointer-events": "none" }));
-          const lbl = createSvgEl("text", {
-            x: p.x + 9, y: p.y - 8,
-            "font-size": "16", "font-style": "italic", "font-weight": "700",
-            "font-family": "Georgia, serif", fill, "pointer-events": "none"
-          });
-          lbl.textContent = p.name || "?";
-          layerLabels.appendChild(lbl);
+          layerPoints.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: p.noName ? 3.5 : 4.5, fill, stroke: "#fff", "stroke-width": "1.2", "pointer-events": "none" }));
+
+          if (!p.noName) {
+            const lbl = createSvgEl("text", { x: p.x + 9, y: p.y - 8, "font-size": "16", "font-style": "italic", "font-weight": "700", "font-family": "Georgia, serif", fill, "pointer-events": "none" });
+            lbl.textContent = p.name || "?";
+            layerLabels.appendChild(lbl);
+          }
         });
 
         // 7. Margin List with Delete X
         const marginItems = [];
         state.circles.forEach(c => marginItems.push({ type: "circle", id: c.id, label: "○ " + getCircleDisplayLabel(c) }));
         state.segments.forEach(s => marginItems.push({ type: "segment", id: s.id, label: (s.isTangent ? "T " : "/ ") + getSegmentDisplayLabel(s) }));
-        state.points.forEach(p => marginItems.push({ type: "point", id: p.id, label: "• Điểm " + (p.name || "?") }));
+        state.triangleMarks.forEach(tm => marginItems.push({ type: "triangle", id: tm.id, label: getTriDisplayLabel(tm.p1Id, tm.p2Id, tm.p3Id) }));
+        state.points.forEach(p => marginItems.push({ type: "point", id: p.id, label: "• " + (p.name ? "Điểm " + p.name : (p.noName ? "(Không tên)" : "Điểm ?")) }));
 
         marginItems.slice(0, 30).forEach((item, idx) => {
           const y = 104 + idx * 27;
@@ -2860,15 +3091,10 @@
         layerGridCursor.innerHTML = "";
 
         if (state.circleDraft) {
-          const cd = state.circleDraft;
-          const finalR = Math.max(GRID, cd.r);
+          const cd = state.circleDraft, finalR = Math.max(GRID, cd.r);
           const isDup = Boolean(findDuplicateCircle(cd.cx, cd.cy, finalR, null));
           const col = isDup ? "#dc2626" : "#4f46e5";
-          layerLivePreview.appendChild(createSvgEl("circle", {
-            cx: cd.cx, cy: cd.cy, r: cd.r,
-            fill: isDup ? "rgba(220,38,38,0.08)" : "rgba(79,70,229,0.06)",
-            stroke: col, "stroke-width": isDup ? "2.4" : "2", "stroke-dasharray": "6 4"
-          }));
+          layerLivePreview.appendChild(createSvgEl("circle", { cx: cd.cx, cy: cd.cy, r: cd.r, fill: isDup ? "rgba(220,38,38,0.08)" : "rgba(79,70,229,0.06)", stroke: col, "stroke-width": isDup ? "2.4" : "2", "stroke-dasharray": "6 4" }));
           layerLivePreview.appendChild(createSvgEl("line", { x1: cd.cx, y1: cd.cy, x2: cd.snapX, y2: cd.snapY, stroke: col, "stroke-width": "1.5", "stroke-dasharray": "4 3" }));
           const rCells = (cd.r / GRID).toFixed(1).replace(/\.0$/, "");
           const t = createSvgEl("text", { x: (cd.cx + cd.snapX) / 2, y: (cd.cy + cd.snapY) / 2 - 10, "font-size": "12", "font-weight": "700", fill: col, "text-anchor": "middle" });
@@ -2879,17 +3105,33 @@
         if (state.drawDraft && state.drawDraft.moved) {
           const dd = state.drawDraft;
           const isTan = Boolean(dd.tangentSnap);
-          const col = isTan ? "#059669" : "#4f46e5";
+          const isCol = Boolean(dd.collinearSnap);
+          const col = isTan ? "#059669" : (isCol ? "#0284c7" : "#4f46e5");
+
+          // Collinear guide extension line from reference point through start point
+          if (isCol) {
+            const rq = dd.collinearSnap.refPt;
+            layerLivePreview.appendChild(createSvgEl("line", {
+              x1: rq.x, y1: rq.y, x2: dd.curX, y2: dd.curY,
+              stroke: "#38bdf8", "stroke-width": "5", opacity: "0.3", "stroke-linecap": "round"
+            }));
+          }
+
           layerLivePreview.appendChild(createSvgEl("line", {
             x1: dd.startX, y1: dd.startY, x2: dd.curX, y2: dd.curY,
-            stroke: col, "stroke-width": isTan ? "2.6" : "2.2",
-            "stroke-dasharray": isTan ? "none" : "6 4"
+            stroke: col, "stroke-width": (isTan || isCol) ? "2.6" : "2.2",
+            "stroke-dasharray": (isTan || isCol) ? "none" : "6 4"
           }));
           layerLivePreview.appendChild(createSvgEl("circle", { cx: dd.startX, cy: dd.startY, r: 5, fill: "#4f46e5" }));
-          layerLivePreview.appendChild(createSvgEl("circle", { cx: dd.curX, cy: dd.curY, r: isTan ? 7 : 5, fill: col }));
+          layerLivePreview.appendChild(createSvgEl("circle", { cx: dd.curX, cy: dd.curY, r: (isTan || isCol) ? 7 : 5, fill: col }));
+
           if (isTan) {
             const t = createSvgEl("text", { x: dd.curX, y: dd.curY - 14, "font-size": "11.5", "font-weight": "800", fill: "#047857", "text-anchor": "middle" });
             t.textContent = `Snap: Tiếp tuyến (${dd.tangentSnap.circleName})`;
+            layerLivePreview.appendChild(t);
+          } else if (isCol) {
+            const t = createSvgEl("text", { x: dd.curX, y: dd.curY - 14, "font-size": "11.5", "font-weight": "800", fill: "#0369a1", "text-anchor": "middle" });
+            t.textContent = dd.collinearSnap.label + (dd.collinearSnap.hitCircle ? " (cắt đường tròn)" : "");
             layerLivePreview.appendChild(t);
           }
         }
@@ -2900,15 +3142,14 @@
             layerGridCursor.appendChild(createSvgEl("circle", {
               cx: hp.x, cy: hp.y, r: hp.snappedType === "point" ? 9 : 5.5,
               fill: hp.snappedType === "point" ? "rgba(5,150,105,0.22)" : "rgba(79,70,229,0.18)",
-              stroke: hp.snappedType === "point" ? "#059669" : "#4f46e5",
-              "stroke-width": "1.6", "pointer-events": "none"
+              stroke: hp.snappedType === "point" ? "#059669" : "#4f46e5", "stroke-width": "1.6", "pointer-events": "none"
             }));
           }
         }
       }
 
       function renderLeftPanel() {
-        const totalObjs = state.circles.length + state.segments.length + state.points.length;
+        const totalObjs = state.circles.length + state.segments.length + state.points.length + state.triangleMarks.length;
         drawnObjCount.textContent = totalObjs + " đối tượng";
         drawnObjList.innerHTML = "";
         if (totalObjs === 0) {
@@ -2919,24 +3160,17 @@
             row.className = "obj-row";
             row.onmouseenter = () => { state.hoverObj = { type, id }; renderPaper(); };
             row.onmouseleave = () => { state.hoverObj = null; renderPaper(); };
-
             const left = document.createElement("div");
             left.className = "obj-row-left";
             left.innerHTML = `<span class="obj-tag ${tagCls}">${tagTxt}</span><span class="obj-label">${label}</span>`;
-
             const acts = document.createElement("div");
             acts.className = "obj-row-actions";
             if (extraBtn) acts.appendChild(extraBtn);
-
             const del = document.createElement("button");
-            del.className = "obj-del-btn";
-            del.title = "Xóa " + label;
-            del.textContent = "×";
+            del.className = "obj-del-btn"; del.title = "Xóa " + label; del.textContent = "×";
             del.onclick = (e) => { e.stopPropagation(); deleteObjectByType(type, id); };
             acts.appendChild(del);
-
-            row.appendChild(left);
-            row.appendChild(acts);
+            row.appendChild(left); row.appendChild(acts);
             drawnObjList.appendChild(row);
           };
 
@@ -2945,16 +3179,14 @@
             let untanBtn = null;
             if (s.isTangent) {
               untanBtn = document.createElement("button");
-              untanBtn.className = "mini-btn";
-              untanBtn.style.padding = "1px 5px";
-              untanBtn.style.fontSize = "10px";
-              untanBtn.title = "Bỏ thuộc tính tiếp tuyến";
-              untanBtn.textContent = "Bỏ TT";
+              untanBtn.className = "mini-btn"; untanBtn.style.padding = "1px 5px"; untanBtn.style.fontSize = "10px";
+              untanBtn.textContent = "Bỏ TT"; untanBtn.title = "Bỏ thuộc tính tiếp tuyến";
               untanBtn.onclick = (e) => { e.stopPropagation(); removeTangentProperty(s.id); };
             }
             addObjRow("segment", s.id, s.isTangent ? "tan" : "seg", s.isTangent ? "TT" : "Đoạn", "Đoạn " + getSegmentDisplayLabel(s), untanBtn);
           });
-          state.points.forEach(p => addObjRow("point", p.id, "pt", "Điểm", "Điểm " + (p.name || "(chưa đặt tên)"), null));
+          state.triangleMarks.forEach(tm => addObjRow("triangle", tm.id, "tri", "Δ", getTriDisplayLabel(tm.p1Id, tm.p2Id, tm.p3Id) + " (" + (TRI_COLORS[tm.color] ? TRI_COLORS[tm.color].label : "") + ")", null));
+          state.points.forEach(p => addObjRow("point", p.id, "pt", "Điểm", p.name ? ("Điểm " + p.name) : (p.noName ? "Điểm (không tên)" : "Điểm ?"), null));
         }
 
         const used = new Set(state.points.map(p => p.name).filter(Boolean));
@@ -2963,8 +3195,7 @@
         state.extractedLetters.forEach(ch => {
           const sp = document.createElement("span");
           sp.className = "letter-pill" + (used.has(ch) ? " used" : "");
-          sp.textContent = ch;
-          pointPoolLetters.appendChild(sp);
+          sp.textContent = ch; pointPoolLetters.appendChild(sp);
         });
 
         liveClauseBox.innerHTML = "";
@@ -2990,8 +3221,7 @@
         container.innerHTML = "";
         [0, 1, 2, 3].forEach(lvl => {
           const list = Object.values(NODES).filter(n => n.level === lvl);
-          const row = document.createElement("div");
-          row.className = "tree-level";
+          const row = document.createElement("div"); row.className = "tree-level";
           list.forEach(n => {
             const unlocked = n.parents.length === 0 || n.parents.every(pid => state.solvedNodes.has(pid));
             const solved = state.solvedNodes.has(n.id), active = state.activeNodeId === n.id;
@@ -3024,7 +3254,6 @@
           document.getElementById("proofList").innerHTML = node.proof.map(p => `<li>${p}</li>`).join("");
         } else proofSec.style.display = "none";
 
-        // Combined Inventory: Manual Marks + Crafted Facts
         const invList = document.getElementById("inventoryList");
         const manualFacts = getManualMarkFacts();
         if (state.unlockedFacts.length === 0 && manualFacts.length === 0) {
@@ -3034,15 +3263,13 @@
           manualFacts.forEach(mf => {
             const btn = document.createElement("button");
             btn.className = "inv-chip manual-mark" + (state.craftSlots.includes(mf.id) ? " selected" : "");
-            btn.textContent = mf.label;
-            btn.onclick = () => toggleCraftToken(mf.id);
+            btn.textContent = mf.label; btn.onclick = () => toggleCraftToken(mf.id);
             invList.appendChild(btn);
           });
           state.unlockedFacts.forEach(fid => {
             const btn = document.createElement("button");
             btn.className = "inv-chip" + (state.craftSlots.includes(fid) ? " selected" : "");
-            btn.textContent = FACT_DEFS[fid].label;
-            btn.onclick = () => toggleCraftToken(fid);
+            btn.textContent = FACT_DEFS[fid].label; btn.onclick = () => toggleCraftToken(fid);
             invList.appendChild(btn);
           });
         }
@@ -3056,13 +3283,10 @@
           craftSlot1.textContent = s1 ? tokenDisplayName(s1) : "Ô 2: Click yếu tố thứ 2";
           craftSlot1.classList.toggle("filled", Boolean(s1));
 
-          const lastSeg = state.lastClickedSegId ? getSegment(state.lastClickedSegId) : null;
-          if (lastSeg) {
-            segMarkLabel.textContent = "Đánh dấu đoạn " + getSegmentDisplayLabel(lastSeg) + ":";
+          if (state.lastSelectedSubSeg && getPoint(state.lastSelectedSubSeg.p1Id) && getPoint(state.lastSelectedSubSeg.p2Id)) {
+            segMarkLabel.textContent = "Đánh dấu đoạn " + pairDisplayLabel(state.lastSelectedSubSeg.p1Id, state.lastSelectedSubSeg.p2Id) + ":";
             segMarkStrip.classList.add("visible");
-          } else {
-            segMarkStrip.classList.remove("visible");
-          }
+          } else segMarkStrip.classList.remove("visible");
 
           if (state.matchedRecipeId) {
             const rec = RECIPES[state.matchedRecipeId];
@@ -3071,8 +3295,7 @@
             craftOptionsBox.innerHTML = "";
             rec.options.forEach(opt => {
               const b = document.createElement("button");
-              b.className = "theorem-btn";
-              b.textContent = opt.text;
+              b.className = "theorem-btn"; b.textContent = opt.text;
               b.onclick = () => applyRecipeOption(rec, opt, b);
               craftOptionsBox.appendChild(b);
             });
@@ -3082,10 +3305,10 @@
 
       function renderHud() {
         const meta = {
-          draw: ["Điểm / Đoạn (P)", "info", "Click buông = chấm điểm; kéo từ điểm ngoài (O) gần tiếp điểm sẽ tự snap tiếp tuyến (giữ Alt để tắt snap)."],
+          draw: ["Điểm / Đoạn (P)", "info", "Click buông = chấm điểm | Kéo nối dài gần thẳng hàng tự snap thẳng hàng | Gần tiếp điểm tự snap tiếp tuyến (giữ Alt để tắt)."],
           circle: ["Đường tròn (O)", "info", "Click tâm -> kéo bán kính -> buông để chốt (tự chặn trùng tâm & bán kính)."],
           move: ["Di chuyển (V)", "ok", "Chế độ Move đang bật: kéo điểm tự do hoặc kéo viền đường tròn (tiếp tuyến & giao điểm tự chạy theo)."],
-          craft: ["Suy luận & Đánh dấu (C)", "warn", "Khóa Move | Sát điểm (<=15px) = chọn điểm | Quanh đỉnh = sáng góc (kéo băng qua tia để gộp góc) | Click đoạn = đánh dấu / ghép."],
+          craft: ["Suy luận & Đánh dấu (C)", "warn", "Click đoạn nhỏ | Kéo qua 2 đoạn = đoạn dài | Kéo qua 3 điểm = tô màu tam giác | Quanh đỉnh = chọn/gộp góc."],
           pan: ["Kéo trang", "info", "Kéo để dời trang vở, cuộn chuột để phóng to / thu nhỏ."]
         }[state.tool];
         hudToolPill.className = "hud-pill " + meta[1];
@@ -3105,15 +3328,11 @@
       ========================================================= */
       function setTool(t) {
         state.tool = t;
-        state.drawDraft = null;
-        state.circleDraft = null;
-        state.connectStartId = null;
-        state.angleSweep = null;
-        state.activeAnglePopover = null;
-        state.craftHoverPointId = null;
-        state.craftHoverAngle = null;
-        state.craftHoverSegId = null;
-        renderAnglePopover();
+        state.drawDraft = null; state.circleDraft = null; state.connectStartId = null;
+        state.angleSweep = null; state.segSweep = null; state.triSweep = null;
+        state.activeAnglePopover = null; state.activeTriPopover = null;
+        state.craftHoverPointId = null; state.craftHoverAngle = null; state.craftHoverSubSeg = null;
+        renderAnglePopover(); renderTriPopover();
 
         document.getElementById("btnToolDraw").classList.toggle("active", t === "draw");
         document.getElementById("btnToolCircle").classList.toggle("active", t === "circle");
@@ -3147,24 +3366,22 @@
       document.getElementById("btnZoom100").onclick = () => { const r = paperViewport.getBoundingClientRect(); setZoomAtPoint(1.0, r.left + r.width / 2, r.top + r.height / 2); };
 
       document.querySelectorAll("[data-sample]").forEach(btn => {
-        btn.onclick = () => {
-          const k = btn.getAttribute("data-sample");
-          problemTextarea.value = SAMPLES[k];
-          parseProblemText(SAMPLES[k]);
-        };
+        btn.onclick = () => { const k = btn.getAttribute("data-sample"); problemTextarea.value = SAMPLES[k]; parseProblemText(SAMPLES[k]); };
       });
 
       document.getElementById("btnApplyProblem").onclick = () => parseProblemText(problemTextarea.value);
       document.getElementById("btnClearCanvas").onclick = () => {
         saveHistory();
         state.points = []; state.segments = []; state.circles = [];
-        state.angleMarks = []; state.segMarks = [];
-        state.namingQueue = []; state.activeAnglePopover = null; state.connectStartId = null; state.lastClickedSegId = null;
-        renderAll(); renderNamingPopover(); renderAnglePopover();
+        state.angleMarks = []; state.segMarks = []; state.triangleMarks = [];
+        state.namingQueue = []; state.activeAnglePopover = null; state.activeTriPopover = null;
+        state.connectStartId = null; state.lastSelectedSubSeg = null;
+        renderAll(); renderNamingPopover(); renderAnglePopover(); renderTriPopover();
         showToast("Đã xóa trắng trang vở.");
       };
 
       // Naming Popover actions
+      document.getElementById("btnPopNoName").onclick = markCurrentPopoverNoName;
       document.getElementById("btnPopSkip").onclick = () => { state.namingQueue.shift(); renderNamingPopover(); };
       document.getElementById("btnPopCustomOk").onclick = () => { const v = popCustomInput.value.trim(); if (v) assignNameToCurrentPopover(v); };
       popCustomInput.addEventListener("keydown", e => { if (e.key === "Enter") { const v = popCustomInput.value.trim(); if (v) assignNameToCurrentPopover(v); } });
@@ -3182,7 +3399,7 @@
         }
       };
 
-      // Angle Mark Popover actions
+      // Angle Mark Popover
       document.getElementById("btnAnglePopClose").onclick = () => { state.activeAnglePopover = null; renderAnglePopover(); };
       document.querySelectorAll("[data-ang-mark]").forEach(btn => {
         btn.onclick = () => {
@@ -3192,15 +3409,27 @@
         };
       });
 
-      // Segment Mark Strip actions
-      document.querySelectorAll("[data-seg-mark]").forEach(btn => {
+      // Triangle Mark Popover
+      document.getElementById("btnTriPopClose").onclick = () => { state.activeTriPopover = null; renderTriPopover(); };
+      document.querySelectorAll("[data-tri-color]").forEach(btn => {
         btn.onclick = () => {
-          if (state.lastClickedSegId) setSegmentMark(state.lastClickedSegId, btn.getAttribute("data-seg-mark"));
+          if (!state.activeTriPopover) return;
+          const tp = state.activeTriPopover;
+          setTriangleMark(tp.p1Id, tp.p2Id, tp.p3Id, btn.getAttribute("data-tri-color"));
         };
       });
 
-      // Craft dock actions
-      document.getElementById("btnClearCraft").onclick = () => { state.craftSlots = []; state.matchedRecipeId = null; state.lastClickedSegId = null; renderAll(); };
+      // Sub-Segment Mark Strip
+      document.querySelectorAll("[data-seg-mark]").forEach(btn => {
+        btn.onclick = () => {
+          if (state.lastSelectedSubSeg) {
+            setSubSegmentMark(state.lastSelectedSubSeg.p1Id, state.lastSelectedSubSeg.p2Id, btn.getAttribute("data-seg-mark"));
+          }
+        };
+      });
+
+      // Craft dock
+      document.getElementById("btnClearCraft").onclick = () => { state.craftSlots = []; state.matchedRecipeId = null; state.lastSelectedSubSeg = null; renderAll(); };
       craftSlot0.onclick = () => { if (state.craftSlots[0]) { state.craftSlots.splice(0, 1); state.matchedRecipeId = null; renderAll(); } };
       craftSlot1.onclick = () => { if (state.craftSlots[1]) { state.craftSlots.splice(1, 1); state.matchedRecipeId = null; renderAll(); } };
       document.getElementById("btnResetCraft").onclick = () => {

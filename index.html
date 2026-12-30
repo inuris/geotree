@@ -121,7 +121,7 @@
 
     /* SIDE PANELS */
     .side-panel {
-      width: 335px;
+      width: 340px;
       background: var(--panel-bg);
       border-right: 1px solid var(--border);
       display: flex;
@@ -180,11 +180,12 @@
     .mini-btn.primary { background: var(--indigo); color: #fff; border-color: var(--indigo); }
     .mini-btn.primary:hover { background: var(--indigo-dark); }
     .mini-btn.danger { color: var(--rose); border-color: #fecaca; background: var(--rose-light); }
+    .mini-btn.danger:hover { background: #fee2e2; }
     .mini-btn.amber { background: var(--amber); color: #fff; border-color: var(--amber); }
 
     textarea.problem-input {
       width: 100%;
-      min-height: 98px;
+      min-height: 90px;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px;
@@ -233,6 +234,80 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
+    }
+
+    /* DRAWN OBJECTS LIST WITH INDIVIDUAL DELETE */
+    .obj-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 195px;
+      overflow-y: auto;
+    }
+
+    .obj-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 7px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      font-size: 11.5px;
+      transition: all 0.1s;
+    }
+    .obj-row:hover {
+      border-color: var(--indigo);
+      background: var(--indigo-light);
+    }
+
+    .obj-row-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .obj-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .obj-tag.cir { background: #dbeafe; color: #1d4ed8; }
+    .obj-tag.seg { background: #ede9fe; color: #6d28d9; }
+    .obj-tag.pt { background: #dcfce7; color: #047857; }
+
+    .obj-label {
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .obj-del-btn {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #dc2626;
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .obj-del-btn:hover {
+      background: #dc2626;
+      color: #fff;
+      border-color: #dc2626;
     }
 
     /* LIVE CLAUSE HIGHLIGHTING BOX */
@@ -361,11 +436,7 @@
       color: var(--indigo-dark);
     }
 
-    .pop-letters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
+    .pop-letters { display: flex; flex-wrap: wrap; gap: 5px; }
 
     .pop-letter-btn {
       min-width: 30px;
@@ -385,11 +456,7 @@
     .pop-letter-btn:hover { background: var(--indigo); color: #fff; border-color: var(--indigo); }
     .pop-letter-btn.used-hint { opacity: 0.5; background: #f1f5f9; border-color: #cbd5e1; color: #64748b; }
 
-    .pop-custom-row {
-      display: flex;
-      gap: 5px;
-      align-items: center;
-    }
+    .pop-custom-row { display: flex; gap: 5px; align-items: center; }
     .pop-custom-row input {
       width: 72px;
       height: 27px;
@@ -606,6 +673,9 @@
     .move-rim { cursor: nwse-resize; }
     .clickable-inter { cursor: pointer; }
     .craft-clickable { cursor: pointer; }
+    .svg-del-btn { cursor: pointer; }
+    .svg-del-btn:hover rect { fill: #dc2626; }
+    .svg-del-btn:hover text { fill: #ffffff; }
 
     @keyframes pulseRing {
       0%, 100% { r: 9; opacity: 0.95; }
@@ -620,11 +690,11 @@
   <header class="topbar">
     <div class="brand">
       <span>GeoTree 9</span>
-      <span class="brand-badge">v5.0 | Vẽ Tự Do</span>
+      <span class="brand-badge">v5.1 | Vẽ Tự Do</span>
     </div>
 
     <div class="toolbar-group">
-      <button class="tbtn active" id="btnToolDraw" title="Click buông = chấm điểm. Click kéo buông = đoạn thẳng. Click điểm đã đặt tên để nối với nhau (P)">
+      <button class="tbtn active" id="btnToolDraw" title="Click buông = chấm điểm. Click kéo buông = đoạn thẳng. Click 2 điểm đã đặt tên để nối (P)">
         Điểm / Đoạn <kbd>P</kbd>
       </button>
       <button class="tbtn" id="btnToolCircle" title="Click = đặt tâm, kéo = mở bán kính, buông = chốt đường tròn &amp; đặt tên tâm (O)">
@@ -645,7 +715,7 @@
       <button class="tbtn snap-on" id="btnToggleGridSnap" title="Hút vào giao điểm ô ly 28px">
         Snap ô ly: Bật
       </button>
-      <button class="tbtn" id="btnUndo" title="Hoàn tác bước vẽ gần nhất (Ctrl+Z)">Hoàn tác</button>
+      <button class="tbtn" id="btnUndo" title="Hoàn tác bước gần nhất (Ctrl+Z)">Hoàn tác</button>
       <button class="tbtn" id="btnToggleLeft">Đề bài</button>
       <button class="tbtn" id="btnToggleRight">Suy luận</button>
     </div>
@@ -654,24 +724,35 @@
   <!-- MAIN WORKSPACE -->
   <div class="workspace">
 
-    <!-- LEFT PANEL: ANY PROBLEM TEXT + AUTO POINT POOL + LIVE CLAUSES -->
+    <!-- LEFT PANEL -->
     <aside class="side-panel" id="leftPanel">
       <div class="panel-header">
-        <span>1. Đề bài &amp; Tên điểm gợi ý</span>
+        <span>1. Đề bài &amp; Quản lý đối tượng</span>
         <button class="mini-btn" id="btnCloseLeft">Ẩn</button>
       </div>
       <div class="panel-body">
         <div class="sample-row">
           <button class="chip-btn" data-sample="cau6">Mẫu 1: 2 tiếp tuyến</button>
           <button class="chip-btn" data-sample="tamgiac">Mẫu 2: Tam giác nội tiếp</button>
-          <button class="chip-btn" data-sample="blank">Đề trắng (Tự do)</button>
+          <button class="chip-btn" data-sample="blank">Đề trắng</button>
         </div>
 
-        <textarea class="problem-input" id="problemTextarea" placeholder="Dán bất kỳ đề bài hình học nào vào đây... Hệ thống tự lấy danh sách tên điểm gợi ý và tô xanh từng đoạn khi bạn vẽ đủ."></textarea>
+        <textarea class="problem-input" id="problemTextarea" placeholder="Dán bất kỳ đề bài hình học nào vào đây..."></textarea>
 
         <div style="display:flex; gap:6px;">
           <button class="mini-btn primary" id="btnApplyProblem" style="flex:1; padding:7px;">Cập nhật đề bài</button>
-          <button class="mini-btn danger" id="btnClearCanvas">Xóa giấy</button>
+          <button class="mini-btn danger" id="btnClearCanvas">Xóa hết</button>
+        </div>
+
+        <!-- DRAWN OBJECTS LIST WITH PER-OBJECT DELETE -->
+        <div class="card-box">
+          <div class="card-title">
+            <span>Đối tượng đã vẽ (Xóa từng cái)</span>
+            <span id="drawnObjCount" style="color:var(--indigo);">0</span>
+          </div>
+          <div class="obj-list" id="drawnObjList">
+            <span style="font-size:11.5px; color:var(--text-light);">Chưa có đối tượng nào trên giấy.</span>
+          </div>
         </div>
 
         <!-- EXTRACTED POINT LETTERS -->
@@ -693,9 +774,6 @@
           <div class="progress-bar-wrap">
             <div class="progress-bar-fill" id="clauseProgressBar"></div>
           </div>
-          <p style="margin-top:6px; font-size:11px; color:var(--text-muted);">
-            Mỗi câu/đoạn sẽ tự <b style="color:#059669;">xanh lá</b> khi trên giấy đã có đủ đường tròn, điểm và đoạn thẳng đúng tên.
-          </p>
         </div>
       </div>
     </aside>
@@ -704,7 +782,7 @@
     <main class="paper-viewport crosshair" id="paperViewport">
       <div class="layout-hud" id="layoutHud">
         <span class="hud-pill info" id="hudToolPill">Điểm / Đoạn</span>
-        <span class="hud-text" id="hudStatusMsg">Click buông để chấm điểm; kéo buông để vẽ đoạn thẳng. Điểm sau khi đặt sẽ cố định (chọn Move để dời).</span>
+        <span class="hud-text" id="hudStatusMsg">Click buông để chấm điểm; kéo buông để vẽ đoạn thẳng. Điểm sau khi đặt sẽ cố định.</span>
       </div>
 
       <!-- FLOATING NAMING POPOVER -->
@@ -745,12 +823,12 @@
           <text x="742" y="34" font-size="11.5" fill="#64748b" text-anchor="end" id="paperMetricText">0 điểm | 0 đoạn | 0 đường tròn</text>
           <text x="742" y="62" font-size="11" fill="#059669" font-weight="700" text-anchor="end" id="paperClauseMini">Đề bài: 0/0 câu xanh</text>
 
-          <!-- LEFT MARGIN -->
+          <!-- LEFT MARGIN: INTERACTIVE PER-OBJECT LIST WITH DELETE X -->
           <rect x="0" y="85" width="136" height="955" fill="rgba(254, 242, 242, 0.25)" />
           <line x1="135" y1="0" x2="135" y2="1040" stroke="#f87171" stroke-width="1.4" />
           <line x1="138" y1="0" x2="138" y2="1040" stroke="#fca5a5" stroke-width="0.7" />
           <text x="68" y="42" font-size="11" font-weight="800" fill="#b91c1c" text-anchor="middle">LỀ VỞ</text>
-          <text x="68" y="60" font-size="10" font-weight="600" fill="#64748b" text-anchor="middle">Đối tượng đã vẽ</text>
+          <text x="68" y="60" font-size="10" font-weight="600" fill="#64748b" text-anchor="middle">Bấm × để xóa</text>
           <g id="layerMarginList"></g>
 
           <!-- DYNAMIC GEOMETRY LAYERS -->
@@ -802,11 +880,11 @@
       </div>
       <div class="panel-body">
         <div class="card-box" style="background:#fffbeb; border-color:#fde68a; font-size:11.5px; color:#92400e;">
-          <b>Mẹo vẽ nhanh:</b>
+          <b>Quy tắc vẽ:</b>
           <ul style="padding-left:16px; margin-top:4px;">
-            <li><b>Điểm / Đoạn (P):</b> Click buông = chấm điểm; kéo buông = vẽ đoạn thẳng; click 2 điểm đã đặt tên để nối.</li>
-            <li><b>Đường tròn (O):</b> Click = tâm, kéo = bán kính, buông = chốt &amp; gợi ý tên tâm. Giao điểm với đoạn thẳng sẽ tự hiện vòng cam để đặt tên.</li>
-            <li><b>Cố định mặc định:</b> Mọi điểm/đường tròn sau khi vẽ sẽ đứng yên. Chỉ chọn <b>Di chuyển (V)</b> khi cần dời.</li>
+            <li><b>Điểm / Đoạn (P):</b> Click buông = chấm điểm; kéo buông = đoạn thẳng; click 2 điểm đã đặt tên để nối.</li>
+            <li><b>Đường tròn (O):</b> Click tâm -> kéo bán kính -> buông để chốt (tự chặn nếu trùng tâm và bán kính đường tròn đã vẽ).</li>
+            <li><b>Xóa từng đối tượng:</b> Bấm nút <b>×</b> ngay bên lề vở hoặc trong danh sách <i>Đối tượng đã vẽ</i> ở khung trái.</li>
           </ul>
         </div>
 
@@ -849,6 +927,7 @@
          1. CONSTANTS, SAMPLES & OPTIONAL SKILL-TREE RECIPES
       ========================================================= */
       const GRID = 28;
+      const DUP_TOL = 4; // px tolerance for duplicate circle center & radius check
       const PAPER = {
         w: 760, h: 1040, marginX: 136, headerY: 84,
         safe: { left: 140, right: 742, top: 88, bottom: 1018 }
@@ -1011,35 +1090,25 @@
         gridSnap: true,
         view: { scale: 0.78, tx: 0, ty: 0 },
 
-        // Freehand geometric objects
-        // points: { id, x, y, name, kind: "free"|"inter", interRef?: { type, aId, bId, idx } }
         points: [],
-        // segments: { id, p1Id, p2Id }
         segments: [],
-        // circles: { id, centerId, r }
         circles: [],
-        // history stack for Undo
         history: [],
 
-        // Auto-detected unnamed intersections (circle-segment & segment-segment)
         unnamedInters: [],
+        hoverObj: null, // { type: "circle"|"segment"|"point", id }
 
-        // Interactive drafts
-        drawDraft: null,      // { startX, startY, startPtId, curX, curY, snapPtId, moved }
-        circleDraft: null,    // { centerId, cx, cy, r, snapX, snapY, createdCenter }
-        connectStartId: null, // for click-click connecting already-named points
+        drawDraft: null,
+        circleDraft: null,
+        connectStartId: null,
         hoverGridPt: null,
 
-        // Naming Popover Queue
-        // item: { kind: "point", pointId, title, preferCenter?: bool } OR { kind: "inter", interKey, x, y, interRef, title }
         namingQueue: [],
 
-        // Problem & Clauses
         problemText: SAMPLES.cau6,
         extractedLetters: [],
         clauses: [],
 
-        // Crafting & Skill Tree
         activeNodeId: "ROOT",
         solvedNodes: new Set(),
         completedRecipes: new Set(),
@@ -1069,6 +1138,8 @@
       const layerGridCursor = document.getElementById("layerGridCursor");
 
       const problemTextarea = document.getElementById("problemTextarea");
+      const drawnObjList = document.getElementById("drawnObjList");
+      const drawnObjCount = document.getElementById("drawnObjCount");
       const pointPoolLetters = document.getElementById("pointPoolLetters");
       const pointPoolCount = document.getElementById("pointPoolCount");
       const liveClauseBox = document.getElementById("liveClauseBox");
@@ -1106,7 +1177,7 @@
         toastEl.textContent = msg;
         toastEl.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
       }
 
       function saveHistory() {
@@ -1126,12 +1197,14 @@
         state.circles = snap.circles;
         state.namingQueue = [];
         state.connectStartId = null;
+        state.hoverObj = null;
         renderAll();
+        renderNamingPopover();
         showToast("Đã hoàn tác 1 bước.");
       }
 
       /* =========================================================
-         4. GEOMETRY LOOKUPS & INTERSECTION MATH
+         4. GEOMETRY LOOKUPS, DUPLICATE CIRCLE CHECK & DELETE CASCADE
       ========================================================= */
       function getPoint(id) { return state.points.find(p => p.id === id) || null; }
       function getPointByName(name) { return state.points.find(p => p.name === name) || null; }
@@ -1153,6 +1226,32 @@
         if (!p1 || !p2 || !p1.name || !p2.name) return "";
         return [p1.name, p2.name].sort().join("");
       }
+      function getSegmentDisplayLabel(seg) {
+        const p1 = getPoint(seg.p1Id), p2 = getPoint(seg.p2Id);
+        const n1 = (p1 && p1.name) ? p1.name : "?";
+        const n2 = (p2 && p2.name) ? p2.name : "?";
+        return n1 + n2;
+      }
+      function getCircleDisplayLabel(circ) {
+        const cp = getPoint(circ.centerId);
+        const cname = (cp && cp.name) ? cp.name : "?";
+        const rCells = (circ.r / GRID).toFixed(1).replace(/\.0$/, "");
+        return `(${cname}; ${rCells} ô)`;
+      }
+
+      // Check duplicate circle (same center coordinates & same radius within DUP_TOL)
+      function findDuplicateCircle(cx, cy, r, excludeCircleId) {
+        for (const c of state.circles) {
+          if (excludeCircleId && c.id === excludeCircleId) continue;
+          const cp = getPoint(c.centerId);
+          if (!cp) continue;
+          const dCenter = Math.hypot(cp.x - cx, cp.y - cy);
+          const dRad = Math.abs(c.r - r);
+          if (dCenter <= DUP_TOL && dRad <= DUP_TOL) return c;
+        }
+        return null;
+      }
+
       function addSegmentUnique(p1Id, p2Id) {
         if (!p1Id || !p2Id || p1Id === p2Id) return null;
         const exists = state.segments.some(s =>
@@ -1162,6 +1261,62 @@
         const seg = { id: genId("seg"), p1Id, p2Id };
         state.segments.push(seg);
         return seg;
+      }
+
+      // Cascade delete to prevent dangling references
+      function deleteObjectByType(type, id) {
+        saveHistory();
+        const delPts = new Set();
+        const delSegs = new Set();
+        const delCirs = new Set();
+
+        if (type === "point") delPts.add(id);
+        else if (type === "segment") delSegs.add(id);
+        else if (type === "circle") delCirs.add(id);
+
+        let changed = true;
+        while (changed) {
+          changed = false;
+          // Any circle whose center is deleted -> delete circle
+          state.circles.forEach(c => {
+            if (!delCirs.has(c.id) && delPts.has(c.centerId)) {
+              delCirs.add(c.id);
+              changed = true;
+            }
+          });
+          // Any segment whose endpoint is deleted -> delete segment
+          state.segments.forEach(s => {
+            if (!delSegs.has(s.id) && (delPts.has(s.p1Id) || delPts.has(s.p2Id))) {
+              delSegs.add(s.id);
+              changed = true;
+            }
+          });
+          // Any dependent intersection point whose parent circle/segment is deleted -> delete point
+          state.points.forEach(p => {
+            if (delPts.has(p.id) || p.kind !== "inter" || !p.interRef) return;
+            const ref = p.interRef;
+            if (ref.type === "cs" && (delCirs.has(ref.aId) || delSegs.has(ref.bId))) {
+              delPts.add(p.id);
+              changed = true;
+            } else if (ref.type === "ss" && (delSegs.has(ref.aId) || delSegs.has(ref.bId))) {
+              delPts.add(p.id);
+              changed = true;
+            }
+          });
+        }
+
+        state.points = state.points.filter(p => !delPts.has(p.id));
+        state.segments = state.segments.filter(s => !delSegs.has(s.id));
+        state.circles = state.circles.filter(c => !delCirs.has(c.id));
+
+        if (state.connectStartId && delPts.has(state.connectStartId)) state.connectStartId = null;
+        state.namingQueue = state.namingQueue.filter(it => !(it.kind === "point" && delPts.has(it.pointId)));
+        state.hoverObj = null;
+
+        renderAll();
+        renderNamingPopover();
+        const typeLabel = type === "circle" ? "đường tròn" : type === "segment" ? "đoạn thẳng" : "điểm";
+        showToast("Đã xóa " + typeLabel + ".");
       }
 
       // Segment - Segment intersection
@@ -1176,7 +1331,7 @@
         return null;
       }
 
-      // Circle - Segment intersection (including near-tangent touch)
+      // Circle - Segment intersection
       function intersectCircleSeg(cx, cy, r, p1, p2) {
         const dx = p2.x - p1.x, dy = p2.y - p1.y;
         const fx = p1.x - cx, fy = p1.y - cy;
@@ -1184,9 +1339,8 @@
         if (a < 1e-6) return [];
         const b = 2 * (fx * dx + fy * dy);
         const c = fx * fx + fy * fy - r * r;
-        let disc = b * b - 4 * a * c;
+        const disc = b * b - 4 * a * c;
         const pts = [];
-        // Allow small tangent tolerance (~3.5px)
         const distLine = Math.abs(dx * fy - dy * fx) / Math.sqrt(a);
         if (disc < 0 && Math.abs(distLine - r) <= 3.5) {
           const t = -b / (2 * a);
@@ -1211,7 +1365,6 @@
         return pts;
       }
 
-      // Keep dependent named intersection points synced when user drags in Move mode
       function syncDependentIntersections() {
         state.points.forEach(pt => {
           if (pt.kind !== "inter" || !pt.interRef) return;
@@ -1236,13 +1389,11 @@
         });
       }
 
-      // Recompute all unnamed intersections (Circle x Segment and Segment x Segment)
       function computeUnnamedIntersections() {
         const list = [];
         const hasPointNear = (x, y) => state.points.some(p => Math.hypot(p.x - x, p.y - y) < 11);
         const hasInterNear = (x, y) => list.some(p => Math.hypot(p.x - x, p.y - y) < 11);
 
-        // 1. Circle x Segment intersections (high priority per user request)
         state.circles.forEach(circ => {
           const cp = getPoint(circ.centerId);
           if (!cp) return;
@@ -1263,7 +1414,6 @@
           });
         });
 
-        // 2. Segment x Segment intersections
         for (let i = 0; i < state.segments.length; i++) {
           for (let j = i + 1; j < state.segments.length; j++) {
             const s1 = state.segments[i], s2 = state.segments[j];
@@ -1286,85 +1436,47 @@
       }
 
       /* =========================================================
-         5. GENERIC PROBLEM PARSER (EXTRACTS LETTERS & CLAUSES)
+         5. GENERIC PROBLEM PARSER
       ========================================================= */
       function parseProblemText(text) {
         state.problemText = text;
-
-        // Extract point letters (standalone uppercase A-Z or pairs like AB, BC, ΔAHB)
         const letters = [];
         const addL = (ch) => {
           if (!/^[A-Z]$/.test(ch)) return;
           if (!letters.includes(ch)) letters.push(ch);
         };
 
-        // Strip common non-point R usages like "(O; R)", "theo R", "R/2", "2R"
         const cleanedForR = text
           .replace(/\(O\s*;\s*R\)/g, "(O)")
           .replace(/theo\s+R\b/gi, "")
           .replace(/\b\d*R(\/\d+)?\b/g, "");
 
-        // 1. Center letters like (O), (I)
-        const centerMatches = cleanedForR.matchAll(/\(([A-Z])\)/g);
-        for (const m of centerMatches) addL(m[1]);
-
-        // 2. Standalone uppercase letters and geometric 2-4 letter tokens (AB, BC, AHB, BHCD)
+        for (const m of cleanedForR.matchAll(/\(([A-Z])\)/g)) addL(m[1]);
         const tokens = cleanedForR.match(/\b[A-Z]{1,4}\b/g) || [];
-        tokens.forEach(tok => {
-          // Skip Vietnamese sentence-starting words if they are all-caps abbreviations? Usually only 1-4 geometric caps
-          for (const ch of tok) addL(ch);
-        });
+        tokens.forEach(tok => { for (const ch of tok) addL(ch); });
 
-        // Fallback default letters if text is empty
-        if (letters.length === 0) {
-          ["O", "A", "B", "C", "D", "H", "M"].forEach(addL);
-        }
+        if (letters.length === 0) ["O", "A", "B", "C", "D", "H", "M"].forEach(addL);
         state.extractedLetters = letters;
 
-        // Split into clauses by sentence/line boundaries
-        const rawClauses = text
-          .split(/(?<=[.?!;\n])\s*/)
-          .map(s => s.trim())
-          .filter(Boolean);
-
+        const rawClauses = text.split(/(?<=[.?!;\n])\s*/).map(s => s.trim()).filter(Boolean);
         state.clauses = rawClauses.map((ctext, idx) => {
-          const reqCircles = [];
-          const reqPts = [];
-          const reqSegs = [];
-
-          // Detect circles like (O) or (O; R)
+          const reqCircles = [], reqPts = [], reqSegs = [];
           for (const m of ctext.matchAll(/\(([A-Z])(?:\s*;\s*[A-Za-z0-9]+)?\)/g)) {
             if (!reqCircles.includes(m[1])) reqCircles.push(m[1]);
           }
-          // Detect 2-letter segments like AB, AC, OA, BC, BD, CD, AD, BE, CF
           const cleaned = ctext.replace(/\(O\s*;\s*R\)/g, "").replace(/\b\d*R(\/\d+)?\b/g, "");
           for (const m of cleaned.matchAll(/\b([A-Z])([A-Z])\b/g)) {
             const pair = [m[1], m[2]].sort().join("");
             if (!reqSegs.includes(pair)) reqSegs.push(pair);
           }
-          // Detect triangles like ABC, AHB, BCD -> require their vertices
           for (const m of cleaned.matchAll(/\b([A-Z]{3,4})\b/g)) {
-            for (const ch of m[1]) {
-              if (!reqPts.includes(ch)) reqPts.push(ch);
-            }
+            for (const ch of m[1]) if (!reqPts.includes(ch)) reqPts.push(ch);
           }
-          // Detect single points like "điểm A", "tại H", "của M"
           for (const m of cleaned.matchAll(/(?:điểm|tại|tâm|cắt|và|qua)\s+([A-Z])\b/gi)) {
             const ch = m[1].toUpperCase();
             if (!reqPts.includes(ch)) reqPts.push(ch);
           }
-
-          const isProveOnly = /chứng\s*minh|tính\s*độ\s*dài/i.test(ctext) && !/kẻ|vẽ|lấy|gọi|cho\s+đường\s*tròn/i.test(ctext);
-
-          return {
-            id: "cl_" + idx,
-            text: ctext,
-            reqCircles,
-            reqPts,
-            reqSegs,
-            isProveOnly,
-            br: ctext.endsWith(".") || idx === rawClauses.length - 1
-          };
+          return { id: "cl_" + idx, text: ctext, reqCircles, reqPts, reqSegs, br: ctext.endsWith(".") || idx === rawClauses.length - 1 };
         });
 
         renderAll();
@@ -1372,18 +1484,9 @@
 
       function evaluateClause(cl) {
         let total = 0, met = 0;
-        cl.reqCircles.forEach(cn => {
-          total++;
-          if (getCircleByCenterName(cn)) met++;
-        });
-        cl.reqSegs.forEach(pair => {
-          total++;
-          if (hasNamedSegment(pair[0], pair[1])) met++;
-        });
-        cl.reqPts.forEach(pn => {
-          total++;
-          if (getPointByName(pn)) met++;
-        });
+        cl.reqCircles.forEach(cn => { total++; if (getCircleByCenterName(cn)) met++; });
+        cl.reqSegs.forEach(pair => { total++; if (hasNamedSegment(pair[0], pair[1])) met++; });
+        cl.reqPts.forEach(pn => { total++; if (getPointByName(pn)) met++; });
         if (total === 0) return { done: false, partial: false };
         return { done: met === total, partial: met > 0 && met < total };
       }
@@ -1392,10 +1495,7 @@
          6. NAMING POPOVER QUEUE
       ========================================================= */
       function paperToViewportPx(px, py) {
-        return {
-          x: state.view.tx + px * state.view.scale,
-          y: state.view.ty + py * state.view.scale
-        };
+        return { x: state.view.tx + px * state.view.scale, y: state.view.ty + py * state.view.scale };
       }
 
       function enqueueNaming(items) {
@@ -1423,10 +1523,8 @@
 
         const vp = paperToViewportPx(x, y);
         const rect = paperViewport.getBoundingClientRect();
-        const left = Math.max(10, Math.min(rect.width - 255, vp.x + 16));
-        const top = Math.max(54, Math.min(rect.height - 150, vp.y - 24));
-        namePopover.style.left = left + "px";
-        namePopover.style.top = top + "px";
+        namePopover.style.left = Math.max(10, Math.min(rect.width - 255, vp.x + 16)) + "px";
+        namePopover.style.top = Math.max(54, Math.min(rect.height - 150, vp.y - 24)) + "px";
         namePopover.classList.add("visible");
 
         const remText = state.namingQueue.length > 1 ? ` (còn ${state.namingQueue.length})` : "";
@@ -1436,16 +1534,9 @@
         const usedNames = new Set(state.points.map(p => p.name).filter(Boolean));
         let ordered = state.extractedLetters.slice();
         if (item.preferCenter) {
-          ordered.sort((a, b) => {
-            const pa = (a === "O" || a === "I") ? 0 : 1;
-            const pb = (b === "O" || b === "I") ? 0 : 1;
-            return pa - pb;
-          });
+          ordered.sort((a, b) => ((a === "O" || a === "I") ? 0 : 1) - ((b === "O" || b === "I") ? 0 : 1));
         }
-        // Unused first, then used
-        const unused = ordered.filter(l => !usedNames.has(l));
-        const used = ordered.filter(l => usedNames.has(l));
-        const displayList = unused.concat(used);
+        const displayList = ordered.filter(l => !usedNames.has(l)).concat(ordered.filter(l => usedNames.has(l)));
 
         popLetters.innerHTML = "";
         displayList.forEach(ch => {
@@ -1466,14 +1557,7 @@
           const p = getPoint(item.pointId);
           if (p) p.name = clean;
         } else if (item.kind === "inter") {
-          state.points.push({
-            id: genId("pt"),
-            x: item.x,
-            y: item.y,
-            name: clean,
-            kind: "inter",
-            interRef: item.interRef
-          });
+          state.points.push({ id: genId("pt"), x: item.x, y: item.y, name: clean, kind: "inter", interRef: item.interRef });
         }
         showToast("Đã đặt tên điểm " + clean);
         renderAll();
@@ -1516,7 +1600,6 @@
         if (ex) return { x: ex.x, y: ex.y, pointId: ex.id, snappedType: "point" };
         const inter = findNearestUnnamedInter(rawX, rawY, 15);
         if (inter) return { x: inter.x, y: inter.y, inter, snappedType: "inter" };
-        // Snap gently to circle rim if within 9px
         for (const circ of state.circles) {
           const cp = getPoint(circ.centerId);
           if (!cp) continue;
@@ -1574,14 +1657,14 @@
       }, { passive: false });
 
       /* =========================================================
-         8. POINTER INTERACTION (STRICT MOVE LOCK, FREEHAND DRAW)
+         8. POINTER INTERACTION (DUPLICATE CHECK + MARGIN DELETE)
       ========================================================= */
       let spaceHeld = false;
       window.addEventListener("keydown", e => {
         if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT") return;
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); undoLast(); return; }
         if (e.code === "Space") { spaceHeld = true; paperViewport.classList.add("pan-mode"); }
-        if (e.key === "Escape") { state.drawDraft = null; state.circleDraft = null; state.connectStartId = null; state.namingQueue = []; renderAll(); }
+        if (e.key === "Escape") { state.drawDraft = null; state.circleDraft = null; state.connectStartId = null; state.namingQueue = []; renderAll(); renderNamingPopover(); }
         if (e.key === "p" || e.key === "P" || e.key === "l" || e.key === "L") setTool("draw");
         if (e.key === "o" || e.key === "O") setTool("circle");
         if (e.key === "v" || e.key === "V") setTool("move");
@@ -1593,6 +1676,14 @@
 
       paperViewport.addEventListener("pointerdown", function (e) {
         if (e.target.closest && (e.target.closest(".name-popover") || e.target.closest(".craft-dock") || e.target.closest(".zoom-hud") || e.target.closest(".layout-hud"))) return;
+
+        // Margin per-object delete button click (works in any tool mode)
+        const delBtn = e.target.closest ? e.target.closest("[data-del-id]") : null;
+        if (delBtn) {
+          e.stopPropagation();
+          deleteObjectByType(delBtn.getAttribute("data-del-type"), delBtn.getAttribute("data-del-id"));
+          return;
+        }
 
         // Pan
         if (e.button === 1 || spaceHeld || state.tool === "pan") {
@@ -1624,7 +1715,7 @@
           return;
         }
 
-        // 2. MOVE MODE (ONLY mode allowed to move points or resize circles)
+        // 2. MOVE MODE
         if (state.tool === "move") {
           const ptEl = e.target.closest ? e.target.closest("[data-move-pt]") : null;
           if (ptEl) {
@@ -1632,22 +1723,26 @@
             const p = getPoint(pid);
             if (p && p.kind !== "inter") {
               saveHistory();
-              state.drag = { type: "movePt", pointId: pid };
+              state.drag = { type: "movePt", pointId: pid, origX: p.x, origY: p.y };
               paperViewport.setPointerCapture(e.pointerId);
               return;
             }
           }
           const rimEl = e.target.closest ? e.target.closest("[data-move-rim]") : null;
           if (rimEl) {
-            saveHistory();
-            state.drag = { type: "moveRim", circleId: rimEl.getAttribute("data-move-rim") };
-            paperViewport.setPointerCapture(e.pointerId);
+            const cid = rimEl.getAttribute("data-move-rim");
+            const circ = state.circles.find(c => c.id === cid);
+            if (circ) {
+              saveHistory();
+              state.drag = { type: "moveRim", circleId: cid, origR: circ.r };
+              paperViewport.setPointerCapture(e.pointerId);
+            }
             return;
           }
           return;
         }
 
-        // 3. CIRCLE TOOL: pointerdown sets center -> drag sets radius -> pointerup commits & suggests center name
+        // 3. CIRCLE TOOL
         if (state.tool === "circle") {
           state.namingQueue = [];
           renderNamingPopover();
@@ -1677,9 +1772,7 @@
           return;
         }
 
-        // 4. DRAW TOOL (Point + Segment):
-        // - Click & release -> plot point (or connect 2 named points) & suggest name
-        // - Click, drag & release -> draw segment & suggest names for both unnamed ends + intersections
+        // 4. DRAW TOOL (Point + Segment)
         if (state.tool === "draw") {
           state.namingQueue = [];
           renderNamingPopover();
@@ -1768,13 +1861,56 @@
         state.drag = null;
         paperViewport.classList.remove("panning");
 
-        // Finalize Circle (release -> commit circle -> suggest center name -> suggest unnamed intersections)
+        // Validate Move Rim against duplicate circle
+        if (d.type === "moveRim") {
+          const circ = state.circles.find(c => c.id === d.circleId);
+          if (circ) {
+            const cp = getPoint(circ.centerId);
+            if (cp && findDuplicateCircle(cp.x, cp.y, circ.r, circ.id)) {
+              circ.r = d.origR;
+              state.history.pop();
+              showToast("Trùng tâm và bán kính với đường tròn khác! Đã hoàn lại bán kính.");
+              renderAll();
+            }
+          }
+          return;
+        }
+
+        // Validate Move Point against duplicate circle
+        if (d.type === "movePt") {
+          const p = getPoint(d.pointId);
+          if (p) {
+            const ownedCircles = state.circles.filter(c => c.centerId === p.id);
+            const hasDup = ownedCircles.some(c => findDuplicateCircle(p.x, p.y, c.r, c.id));
+            if (hasDup) {
+              p.x = d.origX; p.y = d.origY;
+              state.history.pop();
+              showToast("Trùng tâm và bán kính với đường tròn khác! Đã hoàn lại vị trí.");
+              renderAll();
+            }
+          }
+          return;
+        }
+
+        // Finalize Circle with duplicate check
         if (d.type === "circleDrag" && state.circleDraft) {
           const cd = state.circleDraft;
           state.circleDraft = null;
-          const prevInterKeys = new Set(state.unnamedInters.map(i => i.interKey));
-
           const finalR = Math.max(GRID, cd.r);
+
+          // Check duplicate same center + same radius
+          const dup = findDuplicateCircle(cd.cx, cd.cy, finalR, null);
+          if (dup) {
+            if (cd.createdCenter) {
+              state.points = state.points.filter(p => p.id !== cd.centerId);
+            }
+            state.history.pop();
+            renderAll();
+            showToast("Đường tròn bị trùng tâm và bán kính với " + getCircleDisplayLabel(dup) + "! Đã hủy.");
+            return;
+          }
+
+          const prevInterKeys = new Set(state.unnamedInters.map(i => i.interKey));
           state.circles.push({ id: genId("cir"), centerId: cd.centerId, r: finalR });
           renderAll();
 
@@ -1783,7 +1919,6 @@
           if (centerPt && !centerPt.name) {
             queue.push({ kind: "point", pointId: centerPt.id, title: "Đặt tên tâm đường tròn", preferCenter: true });
           }
-          // Check newly created circle-segment intersections!
           state.unnamedInters.forEach(it => {
             if (!prevInterKeys.has(it.interKey) && it.interRef.type === "cs") {
               queue.push({ kind: "inter", interKey: it.interKey, x: it.x, y: it.y, interRef: it.interRef, title: "Đặt tên giao điểm cắt đoạn thẳng" });
@@ -1800,8 +1935,6 @@
           const prevInterKeys = new Set(state.unnamedInters.map(i => i.interKey));
 
           if (!dd.moved) {
-            // CLICK & RELEASE:
-            // 1. If clicked on an existing point -> click-to-connect named points!
             if (dd.startPtId) {
               const pt = getPoint(dd.startPtId);
               if (!pt.name) {
@@ -1817,9 +1950,14 @@
               } else {
                 saveHistory();
                 const other = getPoint(state.connectStartId);
-                addSegmentUnique(state.connectStartId, pt.id);
+                const added = addSegmentUnique(state.connectStartId, pt.id);
                 state.connectStartId = null;
                 renderAll();
+                if (!added) {
+                  state.history.pop();
+                  showToast("Đoạn " + other.name + pt.name + " đã tồn tại!");
+                  return;
+                }
                 showToast("Đã nối đoạn " + other.name + pt.name);
                 const newInters = state.unnamedInters.filter(it => !prevInterKeys.has(it.interKey));
                 if (newInters.length > 0) {
@@ -1829,7 +1967,6 @@
               renderAll();
               return;
             }
-            // 2. Clicked empty space -> plot new point & show naming suggestions
             state.connectStartId = null;
             saveHistory();
             const np = { id: genId("pt"), x: dd.startX, y: dd.startY, name: "", kind: "free" };
@@ -1838,7 +1975,6 @@
             enqueueNaming([{ kind: "point", pointId: np.id, title: "Đặt tên điểm vừa chấm" }]);
             return;
           } else {
-            // CLICK, DRAG & RELEASE -> SEGMENT + SUGGEST NAMES FOR UNNAMED ENDS + INTERSECTIONS
             state.connectStartId = null;
             saveHistory();
             let p1Id = dd.startPtId;
@@ -1857,7 +1993,13 @@
               state.points.push(p2);
               p2Id = p2.id;
             }
-            addSegmentUnique(p1Id, p2Id);
+            const added = addSegmentUnique(p1Id, p2Id);
+            if (!added) {
+              state.history.pop();
+              showToast("Đoạn thẳng này đã tồn tại!");
+              renderAll();
+              return;
+            }
             renderAll();
 
             const queue = [];
@@ -1879,7 +2021,7 @@
       paperViewport.addEventListener("pointercancel", endPointer);
 
       /* =========================================================
-         9. CRAFTING LOGIC (MAPS FREEHAND NAMED OBJECTS)
+         9. CRAFTING LOGIC
       ========================================================= */
       function isRecipeDone(rid) {
         const rec = RECIPES[rid];
@@ -1902,8 +2044,7 @@
       }
       function normalizeSegToken(tok) {
         if (!tok.startsWith("seg:")) return tok;
-        const s = tok.slice(4);
-        return "seg:" + s.split("").sort().join("");
+        return "seg:" + tok.slice(4).split("").sort().join("");
       }
 
       function toggleCraftToken(tok) {
@@ -1986,8 +2127,16 @@
         state.circles.forEach(circ => {
           const cp = getPoint(circ.centerId);
           if (!cp) return;
+          const isHover = state.hoverObj && state.hoverObj.type === "circle" && state.hoverObj.id === circ.id;
+          if (isHover) {
+            layerHighlights.appendChild(createSvgEl("circle", {
+              cx: cp.x, cy: cp.y, r: circ.r, fill: "none", stroke: "#ef4444", "stroke-width": "7", opacity: "0.35"
+            }));
+          }
           layerCircles.appendChild(createSvgEl("circle", {
-            cx: cp.x, cy: cp.y, r: circ.r, fill: "none", stroke: "#1e3a8a", "stroke-width": "2"
+            cx: cp.x, cy: cp.y, r: circ.r, fill: "none",
+            stroke: isHover ? "#dc2626" : "#1e3a8a",
+            "stroke-width": isHover ? "2.8" : "2"
           }));
           if (state.tool === "move") {
             layerCircles.appendChild(createSvgEl("circle", {
@@ -2004,16 +2153,17 @@
           const sname = getSegmentName(seg);
           const tok = sname ? ("seg:" + sname) : "";
           const isSel = tok && state.craftSlots.includes(tok);
-          if (isSel) {
+          const isHover = state.hoverObj && state.hoverObj.type === "segment" && state.hoverObj.id === seg.id;
+          if (isSel || isHover) {
             layerHighlights.appendChild(createSvgEl("line", {
               x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
-              stroke: "#f59e0b", "stroke-width": "9", "stroke-linecap": "round", opacity: "0.48"
+              stroke: isHover ? "#ef4444" : "#f59e0b", "stroke-width": "9", "stroke-linecap": "round", opacity: "0.45"
             }));
           }
           layerSegments.appendChild(createSvgEl("line", {
             x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
-            stroke: isSel ? "#d97706" : "#1e3a8a",
-            "stroke-width": isSel ? "3.2" : "2",
+            stroke: isHover ? "#dc2626" : (isSel ? "#d97706" : "#1e3a8a"),
+            "stroke-width": (isSel || isHover) ? "3.2" : "2",
             "stroke-linecap": "round",
             "pointer-events": "none"
           }));
@@ -2026,7 +2176,7 @@
           }
         });
 
-        // 3. Stamped recipe ticks on named segments
+        // 3. Stamped ticks
         Object.values(RECIPES).forEach(rec => {
           if (!isRecipeDone(rec.id) || !rec.mark || rec.mark.type !== "tick") return;
           rec.mark.segs.forEach(sn => {
@@ -2035,16 +2185,13 @@
           });
         });
 
-        // 4. Unnamed Intersections (glowing clickable "?" markers)
+        // 4. Unnamed Intersections
         state.unnamedInters.forEach(it => {
           const g = createSvgEl("g", { class: "clickable-inter", "data-inter-key": it.interKey });
-          g.appendChild(createSvgEl("circle", {
-            cx: it.x, cy: it.y, r: 9, fill: "rgba(245,158,11,0.16)", stroke: "#d97706", "stroke-width": "1.6", class: "inter-pulse"
-          }));
+          g.appendChild(createSvgEl("circle", { cx: it.x, cy: it.y, r: 9, fill: "rgba(245,158,11,0.16)", stroke: "#d97706", "stroke-width": "1.6", class: "inter-pulse" }));
           g.appendChild(createSvgEl("circle", { cx: it.x, cy: it.y, r: 3.5, fill: "#d97706" }));
           const t = createSvgEl("text", { x: it.x + 11, y: it.y - 8, "font-size": "11", "font-weight": "800", fill: "#b45309" });
-          t.textContent = "?";
-          g.appendChild(t);
+          t.textContent = "?"; g.appendChild(t);
           layerIntersections.appendChild(g);
         });
 
@@ -2053,29 +2200,25 @@
           const isConnectStart = state.connectStartId === p.id;
           const tok = p.name ? ("pt:" + p.name) : "";
           const isSelCraft = tok && state.craftSlots.includes(tok);
+          const isHover = state.hoverObj && state.hoverObj.type === "point" && state.hoverObj.id === p.id;
           const isUnnamed = !p.name;
-          const fill = isSelCraft || isConnectStart ? "#d97706" : (isUnnamed ? "#6366f1" : "#0f172a");
+          const fill = isHover ? "#dc2626" : ((isSelCraft || isConnectStart) ? "#d97706" : (isUnnamed ? "#6366f1" : "#0f172a"));
 
-          if (isConnectStart || isSelCraft) {
+          if (isConnectStart || isSelCraft || isHover) {
             layerHighlights.appendChild(createSvgEl("circle", {
-              cx: p.x, cy: p.y, r: 12, fill: "rgba(245,158,11,0.22)", stroke: "#d97706", "stroke-width": "2"
+              cx: p.x, cy: p.y, r: 13,
+              fill: isHover ? "rgba(220,38,38,0.22)" : "rgba(245,158,11,0.22)",
+              stroke: isHover ? "#dc2626" : "#d97706", "stroke-width": "2"
             }));
           }
 
           if (state.tool === "move" && p.kind !== "inter") {
-            layerPoints.appendChild(createSvgEl("circle", {
-              cx: p.x, cy: p.y, r: 15, fill: "transparent", class: "move-pt", "data-move-pt": p.id
-            }));
+            layerPoints.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: 15, fill: "transparent", class: "move-pt", "data-move-pt": p.id }));
           } else if (state.tool === "craft" && tok) {
-            layerPoints.appendChild(createSvgEl("circle", {
-              cx: p.x, cy: p.y, r: 15, fill: "transparent", class: "craft-clickable", "data-craft-token": tok
-            }));
+            layerPoints.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: 15, fill: "transparent", class: "craft-clickable", "data-craft-token": tok }));
           }
 
-          layerPoints.appendChild(createSvgEl("circle", {
-            cx: p.x, cy: p.y, r: 4.5, fill, stroke: "#fff", "stroke-width": "1.3", "pointer-events": "none"
-          }));
-
+          layerPoints.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: 4.5, fill, stroke: "#fff", "stroke-width": "1.3", "pointer-events": "none" }));
           const lbl = createSvgEl("text", {
             x: p.x + 9, y: p.y - 8,
             "font-size": "16", "font-style": "italic", "font-weight": "700",
@@ -2085,24 +2228,30 @@
           layerLabels.appendChild(lbl);
         });
 
-        // 6. Left margin summary of drawn objects
-        const rows = [];
-        state.circles.forEach(c => {
-          const cp = getPoint(c.centerId);
-          rows.push(`Đường tròn (${cp && cp.name ? cp.name : "?"})`);
-        });
-        const namedPts = state.points.map(p => p.name).filter(Boolean);
-        if (namedPts.length > 0) rows.push("Điểm: " + namedPts.join(", "));
-        const namedSegs = state.segments.map(getSegmentName).filter(Boolean);
-        if (namedSegs.length > 0) rows.push("Đoạn: " + namedSegs.slice(0, 6).join(", "));
-        if (state.unnamedInters.length > 0) rows.push(`Giao điểm (?): ${state.unnamedInters.length}`);
+        // 6. Interactive Left Margin Per-Object List with Delete (x) Button
+        const marginItems = [];
+        state.circles.forEach(c => marginItems.push({ type: "circle", id: c.id, label: "○ " + getCircleDisplayLabel(c) }));
+        state.segments.forEach(s => marginItems.push({ type: "segment", id: s.id, label: "/ Đoạn " + getSegmentDisplayLabel(s) }));
+        state.points.forEach(p => marginItems.push({ type: "point", id: p.id, label: "• Điểm " + (p.name || "?") }));
 
-        rows.forEach((txt, idx) => {
-          const y = 110 + idx * 28;
-          layerMarginList.appendChild(createSvgEl("rect", { x: 8, y: y - 14, width: 120, height: 22, rx: 5, fill: "#fff", stroke: "#e2e8f0" }));
-          const t = createSvgEl("text", { x: 14, y: y + 1, "font-size": "10", "font-weight": "600", fill: "#334155" });
-          t.textContent = txt.length > 20 ? txt.slice(0, 19) + "..." : txt;
-          layerMarginList.appendChild(t);
+        const maxRows = 30;
+        marginItems.slice(0, maxRows).forEach((item, idx) => {
+          const y = 104 + idx * 27;
+          const g = createSvgEl("g");
+          g.appendChild(createSvgEl("rect", { x: 6, y: y - 12, width: 124, height: 22, rx: 5, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": "0.9" }));
+          const t = createSvgEl("text", { x: 11, y: y + 2.5, "font-size": "10", "font-weight": "600", fill: "#1e293b" });
+          t.textContent = item.label.length > 14 ? item.label.slice(0, 13) + ".." : item.label;
+          g.appendChild(t);
+
+          // Clickable red X delete button inside margin pill
+          const delG = createSvgEl("g", { class: "svg-del-btn", "data-del-type": item.type, "data-del-id": item.id });
+          delG.appendChild(createSvgEl("rect", { x: 109, y: y - 9, width: 18, height: 16, rx: 4, fill: "#fee2e2", stroke: "#fca5a5", "stroke-width": "0.8" }));
+          const xt = createSvgEl("text", { x: 118, y: y + 3, "font-size": "11.5", "font-weight": "800", fill: "#dc2626", "text-anchor": "middle" });
+          xt.textContent = "×";
+          delG.appendChild(xt);
+          g.appendChild(delG);
+
+          layerMarginList.appendChild(g);
         });
 
         paperMetricText.textContent = `${state.points.length} điểm | ${state.segments.length} đoạn | ${state.circles.length} đường tròn`;
@@ -2115,17 +2264,21 @@
 
         if (state.circleDraft) {
           const cd = state.circleDraft;
+          const finalR = Math.max(GRID, cd.r);
+          const isDup = Boolean(findDuplicateCircle(cd.cx, cd.cy, finalR, null));
+          const col = isDup ? "#dc2626" : "#4f46e5";
           layerLivePreview.appendChild(createSvgEl("circle", {
             cx: cd.cx, cy: cd.cy, r: cd.r,
-            fill: "rgba(79,70,229,0.06)", stroke: "#4f46e5", "stroke-width": "2", "stroke-dasharray": "6 4"
+            fill: isDup ? "rgba(220,38,38,0.08)" : "rgba(79,70,229,0.06)",
+            stroke: col, "stroke-width": isDup ? "2.4" : "2", "stroke-dasharray": "6 4"
           }));
           layerLivePreview.appendChild(createSvgEl("line", {
             x1: cd.cx, y1: cd.cy, x2: cd.snapX, y2: cd.snapY,
-            stroke: "#4f46e5", "stroke-width": "1.5", "stroke-dasharray": "4 3"
+            stroke: col, "stroke-width": "1.5", "stroke-dasharray": "4 3"
           }));
           const rCells = (cd.r / GRID).toFixed(1).replace(/\.0$/, "");
-          const t = createSvgEl("text", { x: (cd.cx + cd.snapX) / 2, y: (cd.cy + cd.snapY) / 2 - 10, "font-size": "12", "font-weight": "700", fill: "#4f46e5", "text-anchor": "middle" });
-          t.textContent = `R = ${rCells} ô (buông chuột để chốt)`;
+          const t = createSvgEl("text", { x: (cd.cx + cd.snapX) / 2, y: (cd.cy + cd.snapY) / 2 - 10, "font-size": "12", "font-weight": "700", fill: col, "text-anchor": "middle" });
+          t.textContent = isDup ? "Trùng đường tròn đã có!" : `R = ${rCells} ô (buông chuột để chốt)`;
           layerLivePreview.appendChild(t);
         }
 
@@ -2153,6 +2306,40 @@
       }
 
       function renderLeftPanel() {
+        // 1. Drawn objects list with individual delete button
+        const totalObjs = state.circles.length + state.segments.length + state.points.length;
+        drawnObjCount.textContent = totalObjs + " đối tượng";
+        drawnObjList.innerHTML = "";
+        if (totalObjs === 0) {
+          drawnObjList.innerHTML = `<span style="font-size:11.5px; color:var(--text-light);">Chưa có đối tượng nào trên giấy.</span>`;
+        } else {
+          const addObjRow = (type, id, tagCls, tagTxt, label) => {
+            const row = document.createElement("div");
+            row.className = "obj-row";
+            row.onmouseenter = () => { state.hoverObj = { type, id }; renderPaper(); };
+            row.onmouseleave = () => { state.hoverObj = null; renderPaper(); };
+
+            const left = document.createElement("div");
+            left.className = "obj-row-left";
+            left.innerHTML = `<span class="obj-tag ${tagCls}">${tagTxt}</span><span class="obj-label">${label}</span>`;
+
+            const del = document.createElement("button");
+            del.className = "obj-del-btn";
+            del.title = "Xóa " + label;
+            del.textContent = "×";
+            del.onclick = (e) => { e.stopPropagation(); deleteObjectByType(type, id); };
+
+            row.appendChild(left);
+            row.appendChild(del);
+            drawnObjList.appendChild(row);
+          };
+
+          state.circles.forEach(c => addObjRow("circle", c.id, "cir", "Tròn", "Đường tròn " + getCircleDisplayLabel(c)));
+          state.segments.forEach(s => addObjRow("segment", s.id, "seg", "Đoạn", "Đoạn " + getSegmentDisplayLabel(s)));
+          state.points.forEach(p => addObjRow("point", p.id, "pt", "Điểm", "Điểm " + (p.name || "(chưa đặt tên)")));
+        }
+
+        // 2. Extracted point letters
         const used = new Set(state.points.map(p => p.name).filter(Boolean));
         pointPoolCount.textContent = `${used.size}/${state.extractedLetters.length} đã đặt`;
         pointPoolLetters.innerHTML = "";
@@ -2163,6 +2350,7 @@
           pointPoolLetters.appendChild(sp);
         });
 
+        // 3. Clauses
         liveClauseBox.innerHTML = "";
         let doneCount = 0;
         state.clauses.forEach(cl => {
@@ -2265,7 +2453,7 @@
       function renderHud() {
         const meta = {
           draw: ["Điểm / Đoạn (P)", "info", "Click buông = chấm điểm; kéo buông = đoạn thẳng; click 2 điểm đã đặt tên để nối. Điểm vẽ xong luôn cố định."],
-          circle: ["Đường tròn (O)", "info", "Click đặt tâm -> kéo mở bán kính -> buông để chốt & gợi ý tên tâm. Giao điểm với đoạn thẳng sẽ tự hiện dấu ? để đặt tên."],
+          circle: ["Đường tròn (O)", "info", "Click đặt tâm -> kéo bán kính -> buông để chốt (tự chặn trùng tâm & bán kính). Giao điểm hiện dấu ? để đặt tên."],
           move: ["Di chuyển (V)", "ok", "Chế độ Move đang bật: kéo điểm để dời vị trí hoặc kéo viền đường tròn để đổi bán kính."],
           craft: ["Suy luận (C)", "warn", "Click trực tiếp lên 2 đoạn thẳng/điểm đã đặt tên trên hình hoặc thẻ dữ kiện để ghép định lý."],
           pan: ["Kéo trang", "info", "Kéo để dời trang vở, cuộn chuột để phóng to / thu nhỏ."]
@@ -2333,7 +2521,7 @@
       document.getElementById("btnClearCanvas").onclick = () => {
         saveHistory();
         state.points = []; state.segments = []; state.circles = [];
-        state.namingQueue = []; state.connectStartId = null;
+        state.namingQueue = []; state.connectStartId = null; state.hoverObj = null;
         renderAll();
         renderNamingPopover();
         showToast("Đã xóa trắng trang vở.");
@@ -2357,11 +2545,7 @@
         if (state.namingQueue.length === 0) return;
         const item = state.namingQueue.shift();
         if (item.kind === "point") {
-          saveHistory();
-          state.points = state.points.filter(p => p.id !== item.pointId);
-          state.segments = state.segments.filter(s => s.p1Id !== item.pointId && s.p2Id !== item.pointId);
-          state.circles = state.circles.filter(c => c.centerId !== item.pointId);
-          renderAll();
+          deleteObjectByType("point", item.pointId);
         }
         renderNamingPopover();
       };

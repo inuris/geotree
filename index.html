@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GeoTree 9 - Vở Luyện Tư Duy Hình Học</title>
+  <title>GeoTree 9 - Vở Vẽ Hình &amp; Tư Duy HK1</title>
   <style>
     :root {
       --desk-bg: #dce3ec;
@@ -17,13 +17,14 @@
       --indigo-dark: #3730a3;
       --indigo-light: #eef2ff;
       --emerald: #059669;
+      --emerald-bg: #dcfce7;
+      --emerald-border: #86efac;
       --emerald-light: #ecfdf5;
       --amber: #d97706;
       --amber-light: #fffbeb;
       --rose: #dc2626;
       --rose-light: #fef2f2;
       --sky: #0284c7;
-      --sky-light: #f0f9ff;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
       --shadow-paper: 0 14px 36px rgba(15, 23, 42, 0.22), 0 2px 8px rgba(15, 23, 42, 0.12);
     }
@@ -49,8 +50,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 14px;
-      gap: 10px;
+      padding: 0 12px;
+      gap: 8px;
       flex-shrink: 0;
       z-index: 30;
       border-bottom: 1px solid #1e293b;
@@ -77,7 +78,7 @@
     .toolbar-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: nowrap;
     }
 
@@ -85,14 +86,14 @@
       border: 1px solid #334155;
       background: #1e293b;
       color: #e2e8f0;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 7px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       transition: all 0.12s;
       white-space: nowrap;
     }
@@ -100,7 +101,7 @@
     .tbtn:hover { background: #334155; color: #fff; }
     .tbtn.active { background: var(--indigo); border-color: #818cf8; color: #fff; }
     .tbtn.craft-on { background: #d97706; border-color: #fbbf24; color: #fff; box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.35); }
-    .tbtn.transform-on { background: #0284c7; border-color: #38bdf8; color: #fff; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35); }
+    .tbtn.snap-on { background: #047857; border-color: #34d399; color: #fff; }
     .tbtn kbd {
       font-family: monospace;
       font-size: 10px;
@@ -120,7 +121,7 @@
 
     /* SIDE PANELS */
     .side-panel {
-      width: 315px;
+      width: 335px;
       background: var(--panel-bg);
       border-right: 1px solid var(--border);
       display: flex;
@@ -132,7 +133,7 @@
     }
 
     .side-panel.right {
-      width: 390px;
+      width: 380px;
       border-right: none;
       border-left: 1px solid var(--border);
     }
@@ -183,13 +184,13 @@
 
     textarea.problem-input {
       width: 100%;
-      min-height: 115px;
+      min-height: 92px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 9px;
+      padding: 8px;
       font-family: inherit;
-      font-size: 12.5px;
-      line-height: 1.45;
+      font-size: 12px;
+      line-height: 1.4;
       resize: vertical;
       color: var(--text-main);
       background: #fcfdff;
@@ -234,27 +235,62 @@
       gap: 6px;
     }
 
-    .extracted-list { display: flex; flex-direction: column; gap: 5px; }
-
-    .extracted-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 8px;
-      background: #fff;
-      border: 1px solid var(--border-soft);
-      border-radius: 6px;
-      font-size: 12px;
+    /* LIVE CLAUSE HIGHLIGHTING BOX */
+    .clause-box {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+      line-height: 1.75;
+      font-size: 12.5px;
+      color: var(--text-main);
     }
 
-    .status-dot {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
+    .clause-span {
+      display: inline;
+      padding: 2px 5px;
+      border-radius: 5px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border-bottom: 1.5px dashed #cbd5e1;
+      margin-right: 3px;
+    }
+    .clause-span:hover {
+      background: #eef2ff;
+      border-bottom-color: var(--indigo);
+    }
+    .clause-span.done {
+      background: var(--emerald-bg);
+      color: #065f46;
+      border-bottom: 1.5px solid var(--emerald);
+      font-weight: 600;
+    }
+    .clause-span.partial {
+      background: #fef3c7;
+      color: #92400e;
+      border-bottom: 1.5px solid #f59e0b;
+    }
+    .clause-span.next-focus {
+      background: #e0e7ff;
+      color: #3730a3;
+      border-bottom: 2px solid var(--indigo);
+      font-weight: 600;
+    }
+    .clause-break { display: block; height: 5px; }
+
+    .progress-bar-wrap {
+      height: 6px;
+      background: #e2e8f0;
       border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
     }
-    .status-dot.pool { background: var(--amber-light); color: var(--amber); }
-    .status-dot.placed { background: var(--emerald-light); color: var(--emerald); }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--emerald);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
 
     /* CENTER PAPER VIEWPORT */
     .paper-viewport {
@@ -272,6 +308,7 @@
 
     .paper-viewport.panning { cursor: grabbing !important; }
     .paper-viewport.pan-mode { cursor: grab; }
+    .paper-viewport.crosshair { cursor: crosshair; }
 
     .paper-stage {
       position: absolute;
@@ -325,10 +362,10 @@
 
     .hud-text { color: var(--text-main); font-weight: 500; }
 
-    /* FLOATING CRAFTING BAR ON PAPER */
+    /* FLOATING CRAFTING BAR */
     .craft-dock {
       position: absolute;
-      bottom: 52px;
+      bottom: 50px;
       left: 50%;
       transform: translateX(-50%);
       background: rgba(255, 255, 255, 0.97);
@@ -339,7 +376,7 @@
       z-index: 14;
       display: none;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       min-width: 390px;
       max-width: 92%;
     }
@@ -354,12 +391,7 @@
     }
     .craft-dock.shake { animation: shakeX 0.34s ease; border-color: var(--rose); }
 
-    .craft-slots-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      justify-content: center;
-    }
+    .craft-slots-row { display: flex; align-items: center; gap: 7px; justify-content: center; }
 
     .craft-slot {
       min-width: 120px;
@@ -376,27 +408,11 @@
       color: var(--text-light);
       cursor: pointer;
     }
-    .craft-slot.filled {
-      border-style: solid;
-      border-color: #f59e0b;
-      background: #fffbeb;
-      color: #b45309;
-    }
-
+    .craft-slot.filled { border-style: solid; border-color: #f59e0b; background: #fffbeb; color: #b45309; }
     .craft-plus { font-weight: 800; color: var(--text-muted); font-size: 14px; }
 
-    .craft-popup {
-      border-top: 1px solid var(--border-soft);
-      padding-top: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .craft-popup-title {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--indigo);
-    }
+    .craft-popup { border-top: 1px solid var(--border-soft); padding-top: 7px; display: flex; flex-direction: column; gap: 5px; }
+    .craft-popup-title { font-size: 11.5px; font-weight: 800; color: var(--indigo); }
 
     .theorem-btn {
       text-align: left;
@@ -408,7 +424,6 @@
       font-weight: 600;
       color: var(--text-main);
       cursor: pointer;
-      transition: all 0.12s;
     }
     .theorem-btn:hover { border-color: var(--indigo); background: var(--indigo-light); color: var(--indigo-dark); }
     .theorem-btn.wrong { border-color: var(--rose); background: var(--rose-light); color: var(--rose); }
@@ -443,7 +458,7 @@
     .zbtn:hover { background: rgba(255,255,255,0.16); }
     .zoom-label { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
 
-    /* RIGHT PANEL: SKILL TREE & VISUAL CRAFTING */
+    /* RIGHT PANEL: SKILL TREE & TRAINER */
     .filter-tags { display: flex; flex-wrap: wrap; gap: 5px; }
     .tag-check {
       display: inline-flex;
@@ -469,7 +484,6 @@
       flex-direction: column;
       gap: 7px;
     }
-
     .tree-level { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .tree-node {
@@ -482,7 +496,6 @@
       font-size: 11.5px;
       line-height: 1.3;
       cursor: pointer;
-      transition: all 0.12s;
       text-align: left;
     }
     .tree-node:hover:not(.locked) { border-color: var(--indigo); }
@@ -493,21 +506,6 @@
     .tree-node .lvl { font-size: 10px; font-weight: 800; color: var(--indigo); text-transform: uppercase; display: block; margin-bottom: 2px; }
     .tree-node.solved .lvl { color: var(--emerald); }
 
-    .step-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 5px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border-soft);
-      background: #fff;
-      font-size: 12px;
-      margin-bottom: 4px;
-    }
-    .step-item.done { background: var(--emerald-light); border-color: #a7f3d0; color: #065f46; }
-
-    /* HOVERABLE CLUE CHIPS */
     .clue-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
     .clue-chip {
       font-size: 11px;
@@ -521,7 +519,6 @@
     }
     .clue-chip:hover { background: #4f46e5; color: #fff; }
 
-    /* RECIPE CHECKLIST */
     .recipe-row {
       padding: 6px 8px;
       border-radius: 6px;
@@ -537,7 +534,6 @@
     .recipe-row.done { background: var(--emerald-light); border-color: #a7f3d0; color: #065f46; }
     .recipe-row.next { border-color: #fcd34d; background: #fffbeb; }
 
-    /* CLICKABLE INVENTORY FACTS */
     .inv-list { display: flex; flex-wrap: wrap; gap: 5px; }
     .inv-chip {
       font-size: 11.5px;
@@ -548,24 +544,14 @@
       color: #065f46;
       border: 1.5px solid #6ee7b7;
       cursor: pointer;
-      transition: all 0.12s;
     }
     .inv-chip:hover { border-color: #d97706; background: #fffbeb; color: #b45309; }
-    .inv-chip.selected {
-      background: #f59e0b;
-      color: #fff;
-      border-color: #b45309;
-      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
-    }
+    .inv-chip.selected { background: #f59e0b; color: #fff; border-color: #b45309; }
     @keyframes pulseChip {
       0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
       50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
     }
-    .inv-chip.hint-pulse {
-      border-color: #f59e0b;
-      background: #fef3c7;
-      animation: pulseChip 1.1s infinite;
-    }
+    .inv-chip.hint-pulse { border-color: #f59e0b; background: #fef3c7; animation: pulseChip 1.1s infinite; }
 
     .toast {
       position: fixed;
@@ -585,13 +571,10 @@
     }
     .toast.show { opacity: 1; }
 
-    /* SVG INTERACTIVE CLASSES */
-    .pool-card { cursor: grab; }
-    .pool-card:hover rect { stroke: #4f46e5; fill: #eef2ff; }
-    .draggable-shape { cursor: move; }
+    .draggable-pt { cursor: grab; }
+    .draggable-pt:active { cursor: grabbing; }
+    .circle-rim-drag { cursor: nwse-resize; }
     .craft-clickable { cursor: pointer; }
-    .resize-handle { cursor: nwse-resize; }
-    .resize-handle.tr, .resize-handle.bl { cursor: nesw-resize; }
 
     @keyframes svgPulse {
       0%, 100% { opacity: 0.95; }
@@ -602,37 +585,40 @@
 </head>
 <body>
 
-  <!-- TOP BAR -->
+  <!-- TOP BAR: REALISTIC DRAWING TOOLS -->
   <header class="topbar">
     <div class="brand">
       <span>GeoTree 9</span>
-      <span class="brand-badge">v3.0 | Ghép Định Lý</span>
+      <span class="brand-badge">v4.0 | Compa &amp; Ô Ly</span>
     </div>
 
     <div class="toolbar-group">
-      <button class="tbtn active" id="btnModeMove" title="Kéo hình từ lề giấy hoặc di chuyển hình (M)">
-        Di chuyển <kbd>M</kbd>
+      <button class="tbtn active" id="btnToolCompass" title="Click 1 đặt tâm O, kéo ra snap ô ly, click 2 chốt đường tròn (O)">
+        Compa (O; R) <kbd>O</kbd>
       </button>
-      <button class="tbtn" id="btnToggleTransform" title="Bật/tắt khung chỉnh kích thước (T)">
-        Transform <kbd>T</kbd>
+      <button class="tbtn" id="btnToolPoint" title="Click giao điểm ô ly để chấm điểm A (hoặc M trên cung nhỏ BC) (P)">
+        Chấm điểm <kbd>P</kbd>
       </button>
-      <button class="tbtn" id="btnModeDraw" title="Kéo nối điểm có snap để dựng hình (D)">
-        Vẽ nối <kbd>D</kbd>
+      <button class="tbtn" id="btnToolRuler" title="Kéo hoặc click 2 điểm để kẻ tiếp tuyến, dây cung, đường kính (L)">
+        Thước kẻ <kbd>L</kbd>
       </button>
-      <button class="tbtn" id="btnModeCraft" title="Click trực tiếp lên đoạn/điểm trên hình và kho dữ kiện để ghép định lý (C)">
+      <button class="tbtn" id="btnToolMove" title="Kéo tự do điểm O, A, M hoặc viền đường tròn (snap ô ly) (V)">
+        Kéo điểm <kbd>V</kbd>
+      </button>
+      <button class="tbtn" id="btnToolCraft" title="Click trực tiếp lên đoạn/điểm trên hình và kho dữ kiện để ghép định lý (C)">
         Suy luận (Ghép) <kbd>C</kbd>
       </button>
-      <button class="tbtn" id="btnModePan" title="Kéo trang giấy (hoặc giữ Space / chuột giữa)">
+      <button class="tbtn" id="btnToolPan" title="Kéo trang giấy (hoặc giữ Space / chuột giữa)">
         Kéo trang
       </button>
     </div>
 
     <div class="toolbar-group">
-      <button class="tbtn" id="btnToggleFootprint" title="Hiện/ẩn khung dự kiến vùng vẽ toàn bài">
-        Vùng toàn bài
+      <button class="tbtn snap-on" id="btnToggleGridSnap" title="Bật/tắt tự hút vào giao điểm ô ly 28px">
+        Snap ô ly: Bật
       </button>
-      <button class="tbtn" id="btnToggleHint" title="Hiện vùng snap ẩn cho bước vẽ hiện tại">
-        Gợi ý Snap
+      <button class="tbtn" id="btnToggleSnapHint" title="Hiện các điểm hút hình học (tiếp điểm B, C, đối xứng D...)">
+        Gợi ý điểm
       </button>
       <button class="tbtn" id="btnToggleLeft">Đề bài</button>
       <button class="tbtn" id="btnToggleRight">Cây Tư Duy</button>
@@ -642,60 +628,67 @@
   <!-- MAIN WORKSPACE -->
   <div class="workspace">
 
-    <!-- LEFT PANEL: PASTE PROBLEM & PARSER -->
+    <!-- LEFT PANEL: LIVE CLAUSE-HIGHLIGHTED PROBLEM -->
     <aside class="side-panel" id="leftPanel">
       <div class="panel-header">
-        <span>1. Nhập đề bài -> Tách hình</span>
+        <span>1. Đề bài (Xanh dần khi vẽ đủ)</span>
         <button class="mini-btn" id="btnCloseLeft">Ẩn</button>
       </div>
       <div class="panel-body">
         <div class="sample-row">
           <button class="chip-btn" data-sample="cau6">Mẫu 1: Câu 6 (ĐK BD)</button>
           <button class="chip-btn" data-sample="tieptuyen3">Mẫu 2: Tiếp tuyến thứ 3</button>
-          <button class="chip-btn" data-sample="tamgiac">Mẫu 3: Tam giác + (O)</button>
         </div>
 
-        <textarea class="problem-input" id="problemTextarea" placeholder="Dán đề bài hình học lớp 9 vào đây..."></textarea>
-
-        <div style="display:flex; gap:6px;">
-          <button class="mini-btn primary" id="btnParseProblem" style="flex:1; padding:8px;">
-            Phân tích -> Lề giấy
-          </button>
-          <button class="mini-btn" id="btnAutoPlace" title="Tự đặt hình hợp lý để kiểm thử nhanh">
-            Đặt nhanh
-          </button>
-        </div>
-
-        <div class="card-box">
-          <div class="card-title">
-            <span>Hình cơ bản (Pool ở lề giấy)</span>
-            <span id="poolCountBadge" style="color:var(--indigo);">0 hình</span>
+        <!-- LIVE CLAUSE TRACKER -->
+        <div class="card-box" style="padding:8px; background:#f1f5f9;">
+          <div class="card-title" style="margin-bottom:6px;">
+            <span>Tiến độ đọc đề &amp; dựng hình</span>
+            <span id="clauseProgressBadge" class="hud-pill info">0/0</span>
           </div>
-          <div class="extracted-list" id="extractedList"></div>
-          <p style="margin-top:7px; font-size:11.5px; color:var(--text-muted);">
-            Kéo hình từ <b>Lề giấy trái</b> vào vùng ô ly, bật <b>Transform (T)</b> để chỉnh kích thước vừa trang, chừa chỗ vẽ toàn bài.
+          <div class="clause-box" id="liveClauseBox"></div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="clauseProgressBar"></div>
+          </div>
+          <p style="margin-top:6px; font-size:11px; color:var(--text-muted);">
+            Màu <b style="color:#059669;">xanh lá</b> = đã vẽ/chứng minh xong. Click vào câu chưa xanh để chọn đúng dụng cụ vẽ.
           </p>
         </div>
 
+        <!-- LAYOUT REASONABLENESS CHECK -->
         <div class="card-box">
           <div class="card-title">
-            <span>Đánh giá kích thước &amp; bố cục</span>
-            <span id="layoutScoreTag" class="hud-pill info">Chưa đặt</span>
+            <span>Kiểm tra kích thước trên vở</span>
+            <span id="layoutScoreTag" class="hud-pill info">Chưa vẽ</span>
           </div>
           <div id="layoutFeedbackText" style="font-size:12px; color:var(--text-muted);">
-            Hãy kéo các hình từ lề giấy vào vùng làm bài.
+            Dùng Compa (O) click 1 giao điểm ô ly đặt tâm O, kéo bán kính 3-4 ô rồi click lần 2 để chốt.
+          </div>
+          <div style="display:flex; gap:6px; margin-top:8px;">
+            <button class="mini-btn" id="btnDemoBase" style="flex:1;" title="Vẽ nhanh (O; R) và điểm A mẫu">Vẽ mẫu (O) &amp; A</button>
+            <button class="mini-btn" id="btnClearPaper" title="Xóa trắng trang giấy để vẽ lại">Xóa giấy</button>
           </div>
         </div>
+
+        <!-- PASTE CUSTOM PROBLEM -->
+        <details class="card-box" style="background:#fff;">
+          <summary style="cursor:pointer; font-weight:700; font-size:12px; color:var(--indigo);">
+            + Dán đề bài khác (Tự tách câu)
+          </summary>
+          <div style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">
+            <textarea class="problem-input" id="problemTextarea" placeholder="Dán đề bài hình học lớp 9 vào đây..."></textarea>
+            <button class="mini-btn primary" id="btnParseProblem" style="padding:7px;">Áp dụng đề bài này</button>
+          </div>
+        </details>
       </div>
     </aside>
 
     <!-- CENTER MAIN PANE: STUDENT NOTEBOOK PAPER -->
-    <main class="paper-viewport" id="paperViewport">
+    <main class="paper-viewport crosshair" id="paperViewport">
       <!-- TOP FLOATING HUD -->
       <div class="layout-hud" id="layoutHud">
-        <span class="hud-pill info" id="hudStatusPill">Bước 1: Đặt hình</span>
-        <span class="hud-text" id="hudStatusMsg">Kéo hình từ lề giấy bên trái vào trang vở, bật Transform (T) để chỉnh cỡ.</span>
-        <button class="mini-btn success" id="btnProceedNext" style="display:none;">Chuyển sang Vẽ nối -></button>
+        <span class="hud-pill info" id="hudToolPill">Compa (O; R)</span>
+        <span class="hud-text" id="hudStatusMsg">Click 1 giao điểm ô ly để đặt tâm O, kéo chuột ra rồi click lần 2 chốt bán kính.</span>
       </div>
 
       <!-- ZOOMABLE/PANNABLE PAPER STAGE -->
@@ -707,58 +700,58 @@
             </pattern>
             <pattern id="gridMajor" width="28" height="28" patternUnits="userSpaceOnUse">
               <rect width="28" height="28" fill="url(#gridMinor)" />
-              <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#bfdbfe" stroke-width="0.95" />
+              <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#bfdbfe" stroke-width="1" />
             </pattern>
           </defs>
 
-          <!-- PAPER BASE & GRID -->
+          <!-- PAPER BASE & 28px STUDENT NOTEBOOK GRID -->
           <rect x="0" y="0" width="760" height="1040" fill="#fffef9" />
-          <rect x="0" y="76" width="760" height="964" fill="url(#gridMajor)" />
-          <rect x="0" y="0" width="760" height="76" fill="#fffef9" />
-          <line x1="0" y1="74" x2="760" y2="74" stroke="#93c5fd" stroke-width="1.4" />
-          <line x1="0" y1="77" x2="760" y2="77" stroke="#93c5fd" stroke-width="0.8" />
-          <text x="152" y="34" font-size="12" fill="#64748b" font-style="italic">Thứ ...... ngày ...... tháng ...... năm 20......</text>
-          <text x="152" y="58" font-size="14" fill="#1e3a8a" font-weight="700">Hình học 9 - Vở luyện tư duy &amp; ghép định lý</text>
-          <text x="742" y="34" font-size="11.5" fill="#64748b" text-anchor="end" id="paperMetricText">R = -- | OA = --</text>
+          <rect x="0" y="84" width="760" height="956" fill="url(#gridMajor)" />
+          <!-- TOP HEADER AREA -->
+          <rect x="0" y="0" width="760" height="84" fill="#fffef9" />
+          <line x1="0" y1="82" x2="760" y2="82" stroke="#93c5fd" stroke-width="1.4" />
+          <line x1="0" y1="85" x2="760" y2="85" stroke="#93c5fd" stroke-width="0.8" />
+          <text x="148" y="34" font-size="12" fill="#64748b" font-style="italic">Thứ ...... ngày ...... tháng ...... năm 20......</text>
+          <text x="148" y="62" font-size="14.5" fill="#1e3a8a" font-weight="700">Hình học 9 - Vẽ hình trên ô ly (1 ô = 28px)</text>
+          <text x="742" y="34" font-size="11.5" fill="#64748b" text-anchor="end" id="paperMetricText">Chưa có (O; R)</text>
+          <text x="742" y="62" font-size="11" fill="#059669" font-weight="700" text-anchor="end" id="paperClauseMini">Đề bài: 0/0 câu xanh</text>
 
-          <!-- LEFT MARGIN POOL ZONE -->
-          <rect x="0" y="77" width="136" height="963" fill="rgba(254, 242, 242, 0.35)" />
+          <!-- LEFT NOTEBOOK MARGIN (NO SHAPE POOL, CLEAN STATUS LEGEND) -->
+          <rect x="0" y="85" width="136" height="955" fill="rgba(254, 242, 242, 0.25)" />
           <line x1="135" y1="0" x2="135" y2="1040" stroke="#f87171" stroke-width="1.4" />
           <line x1="138" y1="0" x2="138" y2="1040" stroke="#fca5a5" stroke-width="0.7" />
-          <text x="68" y="36" font-size="11" font-weight="800" fill="#b91c1c" text-anchor="middle">LỀ GIẤY</text>
-          <text x="68" y="52" font-size="10.5" font-weight="600" fill="#dc2626" text-anchor="middle">POOL HÌNH</text>
-          <text x="68" y="66" font-size="9.5" fill="#94a3b8" text-anchor="middle">(Kéo sang phải)</text>
+          <text x="68" y="42" font-size="11" font-weight="800" fill="#b91c1c" text-anchor="middle">LỀ VỞ</text>
+          <text x="68" y="60" font-size="10" font-weight="600" fill="#64748b" text-anchor="middle">Ký hiệu đã vẽ</text>
+          <g id="layerMarginStatus"></g>
 
-          <!-- DYNAMIC LAYERS -->
+          <!-- DYNAMIC GEOMETRY LAYERS -->
           <g id="layerFootprint"></g>
           <g id="layerRegions"></g>
-          <g id="layerBaseShapes"></g>
+          <g id="layerBaseCircle"></g>
           <g id="layerMarks"></g>
           <g id="layerSegments"></g>
           <g id="layerHighlights"></g>
-          <g id="layerLiveDraw"></g>
           <g id="layerSnapHints"></g>
           <g id="layerPoints"></g>
           <g id="layerLabels"></g>
-          <g id="layerTransform"></g>
-          <g id="layerMarginPool"></g>
-          <g id="layerDragGhost"></g>
+          <g id="layerLivePreview"></g>
+          <g id="layerGridCursor"></g>
         </svg>
       </div>
 
       <!-- FLOATING VISUAL CRAFTING DOCK -->
       <div class="craft-dock" id="craftDock">
         <div class="craft-slots-row">
-          <div class="craft-slot" id="craftSlot0" title="Click vào đoạn/điểm trên hình hoặc thẻ dữ kiện">Ô 1: Click hình / dữ kiện</div>
+          <div class="craft-slot" id="craftSlot0">Ô 1: Click hình / dữ kiện</div>
           <span class="craft-plus">+</span>
-          <div class="craft-slot" id="craftSlot1" title="Click yếu tố thứ 2 để ghép định lý">Ô 2: Click yếu tố thứ 2</div>
+          <div class="craft-slot" id="craftSlot1">Ô 2: Click yếu tố thứ 2</div>
           <button class="mini-btn" id="btnClearCraft">Xóa</button>
         </div>
         <div id="craftFeedbackLine" style="font-size:11.5px; color:var(--text-muted); text-align:center;">
-          Click trực tiếp lên 2 đoạn thẳng / điểm trên giấy hoặc thẻ trong Kho dữ kiện để tìm định lý kết nối.
+          Click trực tiếp lên 2 đoạn thẳng / điểm trên giấy hoặc thẻ trong Kho dữ kiện để ghép định lý.
         </div>
         <div class="craft-popup" id="craftPopup" style="display:none;">
-          <div class="craft-popup-title" id="craftPopupTitle">Phát hiện mối liên hệ! Chọn kết luận đúng:</div>
+          <div class="craft-popup-title" id="craftPopupTitle">Chọn kết luận đúng:</div>
           <div id="craftOptionsBox" style="display:flex; flex-direction:column; gap:5px;"></div>
         </div>
       </div>
@@ -769,21 +762,20 @@
         <span class="zoom-label" id="zoomLabel">100%</span>
         <button class="zbtn" id="btnZoomIn" title="Phóng to">+</button>
         <button class="zbtn" id="btnZoomFit" title="Vừa màn hình">Vừa trang</button>
-        <button class="zbtn" id="btnZoom100" title="Tỉ lệ thực 100%">1:1</button>
+        <button class="zbtn" id="btnZoom100" title="Tỉ lệ 100%">1:1</button>
       </div>
     </main>
 
-    <!-- RIGHT PANEL: SKILL TREE & VISUAL CRAFTING TRAINER -->
+    <!-- RIGHT PANEL: SKILL TREE & VISUAL CRAFTING -->
     <aside class="side-panel right" id="rightPanel">
       <div class="panel-header">
         <span>2. Cây Tư Duy &amp; Ghép Định Lý</span>
         <div style="display:flex; gap:5px;">
           <button class="mini-btn primary" id="btnRngPath">RNG Đề</button>
-          <button class="mini-btn" id="btnResetProgress">Làm lại</button>
+          <button class="mini-btn" id="btnResetAll">Làm lại</button>
         </div>
       </div>
       <div class="panel-body">
-        <!-- CURRICULUM FILTERS -->
         <div>
           <div class="card-title">Kiến thức HK1 đã học</div>
           <div class="filter-tags" id="curriculumFilters">
@@ -795,54 +787,36 @@
           </div>
         </div>
 
-        <!-- SKILL TREE -->
         <div class="tree-wrap" id="skillTreeContainer"></div>
 
-        <!-- ACTIVE NODE TRAINER -->
         <div class="card-box">
           <div class="card-title">
             <span id="trainerNodeTitle">Chưa chọn node</span>
           </div>
           <p id="trainerQuestion" style="margin-bottom:7px; color:var(--text-main); font-weight:500;"></p>
-
-          <!-- HOVERABLE CLUES LINKED TO PAPER -->
           <div class="clue-row" id="clueChipsRow"></div>
 
-          <!-- PHASE 1: DRAW -->
-          <div style="margin-bottom:10px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:5px;">
-              <b style="font-size:11.5px; color:var(--indigo);">Pha 1: Dựng hình trên giấy (Snap)</b>
-              <button class="mini-btn" id="btnQuickDrawStep">Vẽ nhanh nét kế</button>
-            </div>
-            <div id="drawStepsList"></div>
-          </div>
-
-          <!-- PHASE 2: VISUAL CRAFTING RECIPES -->
           <div style="margin-bottom:8px;">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:5px; gap:4px;">
-              <b style="font-size:11.5px; color:#b45309;">Pha 2: Click hình ghép định lý</b>
+              <b style="font-size:11.5px; color:#b45309;">Ghép định lý trực tiếp trên hình</b>
               <div style="display:flex; gap:4px;">
-                <button class="mini-btn amber" id="btnHintTarget" title="Tô sáng mục tiêu cần chứng minh trên hình">Soi mục tiêu</button>
-                <button class="mini-btn" id="btnHintPair" title="Nhấp nháy 2 yếu tố cần click để ghép bước kế tiếp">Gợi ý cặp</button>
+                <button class="mini-btn amber" id="btnHintTarget">Soi mục tiêu</button>
+                <button class="mini-btn" id="btnHintPair">Gợi ý cặp</button>
               </div>
             </div>
             <div id="recipeProgressList"></div>
           </div>
 
-          <!-- PROOF OUTPUT -->
           <div id="trainerProofSection" style="display:none; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:6px; padding:8px; margin-top:6px;">
             <b style="font-size:11.5px; color:#065f46; display:block; margin-bottom:4px;">Chuỗi suy luận đã hoàn thành:</b>
             <ul id="proofList" style="padding-left:16px; font-size:12px; color:#065f46;"></ul>
           </div>
         </div>
 
-        <!-- CLICKABLE FACT INVENTORY -->
         <div class="card-box">
-          <div class="card-title">
-            <span>Kho dữ kiện (Click để đưa vào khay ghép)</span>
-          </div>
+          <div class="card-title">Kho dữ kiện (Click để đưa vào khay ghép)</div>
           <div class="inv-list" id="inventoryList">
-            <span style="font-size:11.5px; color:var(--text-light);">Chưa có dữ kiện nào. Hãy ghép trên hình để tạo dữ kiện!</span>
+            <span style="font-size:11.5px; color:var(--text-light);">Chưa có dữ kiện nào. Hãy vẽ xong hình gốc và ghép định lý!</span>
           </div>
         </div>
       </div>
@@ -856,21 +830,50 @@
       "use strict";
 
       /* =========================================================
-         1. SAMPLES, FACT DEFINITIONS & VISUAL CRAFTING RECIPES
+         1. CONSTANTS, GRID, SAMPLES, CLAUSES & RECIPES
       ========================================================= */
+      const GRID = 28; // 1 student notebook square = 28px
+      const PAPER = {
+        w: 760, h: 1040, marginX: 136, headerY: 84,
+        safe: { left: 140, right: 742, top: 88, bottom: 1018 }
+      };
+
       const SAMPLES = {
-        cau6:
-          "Cho đường tròn (O; R) và điểm A nằm ngoài đường tròn. Từ A kẻ hai tiếp tuyến AB, AC đến (O) (B, C là các tiếp điểm). Gọi H là giao điểm của OA và BC.\n" +
-          "a) Chứng minh OA vuông góc với BC tại H.\n" +
-          "b) Kẻ đường kính BD của đường tròn (O). Chứng minh tam giác AHB đồng dạng với tam giác BCD và AB = (BC.BD)/(2CD).\n" +
-          "c) Cho CD = R/2. Tính độ dài đoạn thẳng AD theo R.",
-        tieptuyen3:
-          "Cho đường tròn (O; R) và điểm A nằm ngoài đường tròn. Kẻ hai tiếp tuyến AB, AC đến (O) (B, C là tiếp điểm), OA cắt BC tại H.\n" +
-          "a) Chứng minh OA vuông góc với BC tại trung điểm H.\n" +
-          "b) Lấy điểm M trên cung nhỏ BC, kẻ tiếp tuyến thứ 3 tại M cắt AB, AC lần lượt tại E, F. Chứng minh chu vi tam giác AEF không đổi và góc EOF = 1/2 góc BOC.",
-        tamgiac:
-          "Cho tam giác ABC nhọn nội tiếp đường tròn (O; R).\n" +
-          "Yêu cầu: Kéo Đường tròn (O; R) và Tam giác ABC từ lề giấy vào vùng ô ly, bật Transform (T) để chỉnh kích thước hợp lý."
+        cau6: {
+          text:
+            "Cho đường tròn (O; R) và điểm A nằm ngoài đường tròn. Từ A kẻ hai tiếp tuyến AB, AC đến (O) (B, C là các tiếp điểm). Gọi H là giao điểm của OA và BC.\n" +
+            "a) Chứng minh OA vuông góc với BC tại H.\n" +
+            "b) Kẻ đường kính BD của đường tròn (O). Chứng minh tam giác AHB đồng dạng với tam giác BCD và AB = (BC.BD)/(2CD).\n" +
+            "c) Cho CD = R/2. Tính độ dài đoạn thẳng AD theo R.",
+          path: ["ROOT", "N1_A", "N2_B1", "N3_C1"],
+          clauses: [
+            { id: "cl_circle", text: "Cho đường tròn (O; R)", tool: "compass", check: () => state.circle.drawn },
+            { id: "cl_A", text: "và điểm A nằm ngoài đường tròn.", tool: "point", check: () => state.pointA.placed && isPointAOutside() },
+            { id: "cl_tang", text: "Từ A kẻ hai tiếp tuyến AB, AC đến (O) (B, C là các tiếp điểm).", tool: "ruler", check: () => hasSeg("AB") && hasSeg("AC"), partial: () => hasSeg("AB") || hasSeg("AC") },
+            { id: "cl_H", text: "Gọi H là giao điểm của OA và BC.", tool: "ruler", check: () => hasSeg("OA") && hasSeg("BC"), partial: () => hasSeg("OA") || hasSeg("BC"), br: true },
+            { id: "cl_a", text: "a) Chứng minh OA vuông góc với BC tại H.", tool: "craft", node: "N1_A", check: () => state.solvedNodes.has("N1_A"), partial: () => hasSeg("OB") && hasSeg("OC"), br: true },
+            { id: "cl_b_draw", text: "b) Kẻ đường kính BD của đường tròn (O).", tool: "ruler", node: "N2_B1", check: () => hasSeg("BD") },
+            { id: "cl_b_prove", text: "Chứng minh ΔAHB ~ ΔBCD và AB = (BC.BD)/(2CD).", tool: "craft", node: "N2_B1", check: () => state.solvedNodes.has("N2_B1"), partial: () => hasSeg("CD"), br: true },
+            { id: "cl_c", text: "c) Cho CD = R/2. Tính độ dài đoạn thẳng AD theo R.", tool: "ruler", node: "N3_C1", check: () => state.solvedNodes.has("N3_C1"), partial: () => hasSeg("AD") }
+          ]
+        },
+        tieptuyen3: {
+          text:
+            "Cho đường tròn (O; R) và điểm A nằm ngoài đường tròn. Kẻ hai tiếp tuyến AB, AC đến (O) (B, C là tiếp điểm), OA cắt BC tại H.\n" +
+            "a) Chứng minh OA vuông góc với BC tại trung điểm H.\n" +
+            "b) Lấy điểm M trên cung nhỏ BC, kẻ tiếp tuyến thứ 3 tại M cắt AB, AC lần lượt tại E, F. Chứng minh chu vi ΔAEF = 2AB và góc EOF = 1/2 góc BOC.",
+          path: ["ROOT", "N1_A", "N1_T3", "N2_EOF"],
+          clauses: [
+            { id: "cl_circle", text: "Cho đường tròn (O; R)", tool: "compass", check: () => state.circle.drawn },
+            { id: "cl_A", text: "và điểm A nằm ngoài đường tròn.", tool: "point", check: () => state.pointA.placed && isPointAOutside() },
+            { id: "cl_tang", text: "Kẻ hai tiếp tuyến AB, AC đến (O),", tool: "ruler", check: () => hasSeg("AB") && hasSeg("AC"), partial: () => hasSeg("AB") || hasSeg("AC") },
+            { id: "cl_H", text: "OA cắt BC tại H.", tool: "ruler", check: () => hasSeg("OA") && hasSeg("BC"), partial: () => hasSeg("OA") || hasSeg("BC"), br: true },
+            { id: "cl_a", text: "a) Chứng minh OA vuông góc với BC tại trung điểm H.", tool: "craft", node: "N1_A", check: () => state.solvedNodes.has("N1_A"), partial: () => hasSeg("OB") && hasSeg("OC"), br: true },
+            { id: "cl_M", text: "b) Lấy điểm M trên cung nhỏ BC,", tool: "point", node: "N1_T3", check: () => state.revealedPoints.has("M") },
+            { id: "cl_EF", text: "kẻ tiếp tuyến thứ 3 tại M cắt AB, AC tại E, F.", tool: "ruler", node: "N1_T3", check: () => hasSeg("ME") && hasSeg("MF"), partial: () => hasSeg("ME") || hasSeg("MF") },
+            { id: "cl_t3_prove", text: "Chứng minh chu vi ΔAEF = 2AB và ∠EOF = 1/2 ∠BOC.", tool: "craft", node: "N2_EOF", check: () => state.solvedNodes.has("N1_T3") && state.solvedNodes.has("N2_EOF"), partial: () => state.solvedNodes.has("N1_T3") }
+          ]
+        }
       };
 
       const FACT_DEFS = {
@@ -893,10 +896,9 @@
 
       const RECIPES = {
         R_ROOT_1: {
-          id: "R_ROOT_1",
-          inputs: ["seg:AB", "seg:AC"],
+          id: "R_ROOT_1", inputs: ["seg:AB", "seg:AC"],
           prompt: "Hai đoạn tiếp tuyến AB và AC cùng xuất phát từ A cắt nhau cho ta kết luận gì?",
-          goalText: "Khởi tạo tính chất 2 tiếp tuyến AB, AC",
+          goalText: "Click đoạn AB + đoạn AC trên hình",
           options: [
             { text: "AB = AC (tính chất 2 tiếp tuyến cắt nhau tại A)", correct: true },
             { text: "AB ⊥ AC (hai tiếp tuyến luôn vuông góc nhau)", correct: false },
@@ -906,10 +908,9 @@
           mark: { type: "tick", segs: ["AB", "AC"], count: 1, color: "#1e3a8a" }
         },
         R_A1: {
-          id: "R_A1",
-          inputs: ["seg:OB", "seg:OC"],
+          id: "R_A1", inputs: ["seg:OB", "seg:OC"],
           prompt: "Hai đoạn OB và OC nối từ tâm O đến hai điểm trên (O) có quan hệ gì?",
-          goalText: "So sánh hai bán kính OB và OC",
+          goalText: "Kẻ OB, OC rồi click ghép OB + OC",
           options: [
             { text: "OB = OC = R (cùng là bán kính đường tròn (O))", correct: true },
             { text: "OB ⊥ OC với mọi vị trí điểm A", correct: false }
@@ -918,10 +919,9 @@
           mark: { type: "tick", segs: ["OB", "OC"], count: 2, color: "#0f766e" }
         },
         R_A2: {
-          id: "R_A2",
-          inputs: ["fact:AB_eq_AC", "fact:OB_eq_OC"],
-          prompt: "Cả A và O đều cách đều hai đầu mút B, C (AB = AC và OB = OC) suy ra điều gì?",
-          goalText: "Kết hợp AB = AC và OB = OC -> Đường trung trực",
+          id: "R_A2", inputs: ["fact:AB_eq_AC", "fact:OB_eq_OC"],
+          prompt: "Cả A và O đều cách đều B, C (AB = AC và OB = OC) suy ra điều gì?",
+          goalText: "Ghép thẻ AB = AC + thẻ OB = OC",
           options: [
             { text: "OA là đường trung trực của BC => OA ⊥ BC tại trung điểm H (HB = HC)", correct: true },
             { text: "H là trung điểm của OA và góc AOB = 45°", correct: false }
@@ -930,10 +930,9 @@
           mark: { type: "perpH" }
         },
         R_T3_1: {
-          id: "R_T3_1",
-          inputs: ["seg:ME", "seg:MF"],
+          id: "R_T3_1", inputs: ["seg:ME", "seg:MF"],
           prompt: "Tiếp tuyến tại M cắt AB, AC ở E, F tạo ra các cặp tiếp tuyến cắt nhau nào?",
-          goalText: "Khai thác tiếp tuyến thứ 3 ME, MF",
+          goalText: "Kẻ ME, MF rồi click ghép ME + MF",
           options: [
             { text: "EB = EM và FC = FM (tính chất 2 tiếp tuyến cắt nhau tại E, F)", correct: true },
             { text: "EM = FM và EF // BC với mọi điểm M", correct: false }
@@ -942,10 +941,9 @@
           mark: { type: "tick", segs: ["ME", "MF"], count: 1, color: "#7c3aed" }
         },
         R_T3_2: {
-          id: "R_T3_2",
-          inputs: ["fact:EB_EM_FC_FM", "fact:AB_eq_AC"],
-          prompt: "Thay EM = EB, FM = FC vào chu vi ΔAEF = AE + EM + MF + FA kết hợp AB = AC ta được:",
-          goalText: "Tính chu vi ΔAEF không đổi",
+          id: "R_T3_2", inputs: ["fact:EB_EM_FC_FM", "fact:AB_eq_AC"],
+          prompt: "Thay EM = EB, FM = FC vào chu vi ΔAEF kết hợp AB = AC ta được:",
+          goalText: "Ghép thẻ EB=EM, FC=FM + thẻ AB=AC",
           options: [
             { text: "Chu vi ΔAEF = (AE + EB) + (FA + FC) = AB + AC = 2AB", correct: true },
             { text: "Chu vi ΔAEF = 2R không phụ thuộc điểm A", correct: false }
@@ -954,10 +952,9 @@
           mark: { type: "triShade", tris: [["A", "E", "F"]], colors: ["rgba(124,58,237,0.12)"] }
         },
         R_B1_1: {
-          id: "R_B1_1",
-          inputs: ["seg:BD", "pt:C"],
+          id: "R_B1_1", inputs: ["seg:BD", "pt:C"],
           prompt: "Điểm C nằm trên đường tròn (O) có đường kính BD (trung tuyến CO = R = BD/2) suy ra:",
-          goalText: "Xác định góc vuông từ đường kính BD và điểm C",
+          goalText: "Kẻ BD, CD rồi click đoạn BD + điểm C",
           options: [
             { text: "ΔBCD vuông tại C => ∠BCD = 90° (hay CD ⊥ BC)", correct: true },
             { text: "ΔBCD vuông cân tại C => CB = CD", correct: false }
@@ -966,10 +963,9 @@
           mark: { type: "perpC" }
         },
         R_B1_2: {
-          id: "R_B1_2",
-          inputs: ["seg:AB", "seg:BD"],
+          id: "R_B1_2", inputs: ["seg:AB", "seg:BD"],
           prompt: "AB là tiếp tuyến tại B và BD là đường kính đi qua B suy ra:",
-          goalText: "Xác định góc vuông giữa tiếp tuyến AB và đường kính BD",
+          goalText: "Click tiếp tuyến AB + đường kính BD",
           options: [
             { text: "AB ⊥ BD tại B => ∠ABD = 90°", correct: true },
             { text: "AB = BD = 2R", correct: false }
@@ -978,10 +974,9 @@
           mark: { type: "perpB" }
         },
         R_B1_3: {
-          id: "R_B1_3",
-          inputs: ["fact:ABD_90", "fact:BCD_90"],
-          prompt: "Có ∠ABH + ∠CBD = 90° (do ∠ABD = 90°) và ∠BDC + ∠CBD = 90° (do ∠BCD = 90°) suy ra:",
-          goalText: "Tìm cặp góc nhọn bằng nhau (cùng phụ ∠CBD)",
+          id: "R_B1_3", inputs: ["fact:ABD_90", "fact:BCD_90"],
+          prompt: "Có ∠ABH + ∠CBD = 90° và ∠BDC + ∠CBD = 90° suy ra:",
+          goalText: "Ghép thẻ ∠ABD = 90° + thẻ ∠BCD = 90°",
           options: [
             { text: "∠ABH = ∠BDC (cùng phụ với ∠CBD)", correct: true },
             { text: "∠ABH = ∠BCD = 90°", correct: false }
@@ -990,10 +985,9 @@
           mark: { type: "anglePairBD" }
         },
         R_B1_4: {
-          id: "R_B1_4",
-          inputs: ["fact:OA_perp_BC", "fact:ABH_eq_BDC"],
+          id: "R_B1_4", inputs: ["fact:OA_perp_BC", "fact:ABH_eq_BDC"],
           prompt: "Xét ΔAHB và ΔBCD có ∠AHB = ∠BCD = 90°, ∠ABH = ∠BDC và BH = BC/2 suy ra:",
-          goalText: "Chốt đồng dạng ΔAHB ~ ΔBCD & suy ra hệ thức AB",
+          goalText: "Ghép thẻ OA⊥BC + thẻ ∠ABH = ∠BDC",
           options: [
             { text: "ΔAHB ~ ΔBCD (g.g) => AB/BD = BH/CD = BC/(2CD) => AB = (BC.BD)/(2CD)", correct: true },
             { text: "ΔAHB = ΔBCD (c.g.c) => AB = BD", correct: false }
@@ -1002,10 +996,9 @@
           mark: { type: "triShade", tris: [["A", "H", "B"], ["B", "C", "D"]], colors: ["rgba(37,99,235,0.12)", "rgba(217,119,6,0.13)"] }
         },
         R_B2_2: {
-          id: "R_B2_2",
-          inputs: ["fact:BCD_90", "fact:OA_perp_BC"],
+          id: "R_B2_2", inputs: ["fact:BCD_90", "fact:OA_perp_BC"],
           prompt: "Có CD ⊥ BC (vì ∠BCD = 90°) và OA ⊥ BC (ý a) suy ra:",
-          goalText: "Kết hợp 2 quan hệ cùng vuông góc với BC",
+          goalText: "Ghép thẻ ∠BCD = 90° + thẻ OA ⊥ BC",
           options: [
             { text: "CD // OA (hai đường thẳng phân biệt cùng vuông góc với BC)", correct: true },
             { text: "CD = OA và tứ giác OACD là hình chữ nhật", correct: false }
@@ -1014,10 +1007,9 @@
           mark: { type: "parallel", segs: ["CD", "OA"] }
         },
         R_EOF_1: {
-          id: "R_EOF_1",
-          inputs: ["seg:OE", "seg:OF"],
+          id: "R_EOF_1", inputs: ["seg:OE", "seg:OF"],
           prompt: "Theo tính chất hai tiếp tuyến cắt nhau tại E và F, hai tia OE và OF có vai trò gì?",
-          goalText: "Xác định tia phân giác OE, OF",
+          goalText: "Kẻ OM, OE, OF rồi click ghép OE + OF",
           options: [
             { text: "OE là phân giác ∠BOM, OF là phân giác ∠COM", correct: true },
             { text: "OE ⊥ OF với mọi vị trí điểm M", correct: false }
@@ -1026,10 +1018,9 @@
           mark: { type: "angleEOF" }
         },
         R_EOF_2: {
-          id: "R_EOF_2",
-          inputs: ["fact:OE_OF_bis", "seg:OM"],
+          id: "R_EOF_2", inputs: ["fact:OE_OF_bis", "seg:OM"],
           prompt: "Cộng hai góc kề nhau ∠EOM và ∠FOM quanh tia OM ta được:",
-          goalText: "Chốt ∠EOF = 1/2 ∠BOC",
+          goalText: "Ghép thẻ phân giác OE, OF + bán kính OM",
           options: [
             { text: "∠EOF = ∠EOM + ∠FOM = 1/2 (∠BOM + ∠COM) = 1/2 ∠BOC", correct: true },
             { text: "∠EOF = ∠BOC", correct: false }
@@ -1038,10 +1029,9 @@
           mark: { type: "triShade", tris: [["O", "E", "F"]], colors: ["rgba(124,58,237,0.12)"] }
         },
         R_C1_1: {
-          id: "R_C1_1",
-          inputs: ["seg:BD", "seg:CD"],
+          id: "R_C1_1", inputs: ["seg:BD", "seg:CD"],
           prompt: "Trong ΔBCD vuông tại C biết BD = 2R và CD = R/2, áp dụng Pythagore tính BC:",
-          goalText: "Tính cạnh BC bằng Pythagore trong ΔBCD",
+          goalText: "Click đoạn BD + đoạn CD để tính BC",
           options: [
             { text: "BC = √((2R)² - (R/2)²) = (R√15)/2", correct: true },
             { text: "BC = 2R - R/2 = 3R/2", correct: false }
@@ -1050,10 +1040,9 @@
           mark: { type: "labelCD" }
         },
         R_C1_2: {
-          id: "R_C1_2",
-          inputs: ["fact:BC_val", "fact:SIM_AHB_BCD"],
+          id: "R_C1_2", inputs: ["fact:BC_val", "fact:SIM_AHB_BCD"],
           prompt: "Thay BC = (R√15)/2, BD = 2R, CD = R/2 vào công thức ý b: AB = (BC.BD)/(2CD):",
-          goalText: "Tính độ dài AB theo R từ công thức ý b",
+          goalText: "Ghép thẻ BC + thẻ công thức ý b",
           options: [
             { text: "AB = ((R√15)/2 * 2R) / (2 * R/2) = R√15", correct: true },
             { text: "AB = (R√15)/4", correct: false }
@@ -1062,10 +1051,9 @@
           mark: { type: "labelAB" }
         },
         R_C1_3: {
-          id: "R_C1_3",
-          inputs: ["fact:AB_val", "seg:AD"],
+          id: "R_C1_3", inputs: ["fact:AB_val", "seg:AD"],
           prompt: "Trong ΔABD vuông tại B biết AB = R√15 và BD = 2R, áp dụng Pythagore tính AD:",
-          goalText: "Tính độ dài AD trong ΔABD vuông tại B",
+          goalText: "Kẻ AD rồi ghép thẻ AB + đoạn AD",
           options: [
             { text: "AD = √((R√15)² + (2R)²) = √(19R²) = R√19", correct: true },
             { text: "AD = R√15 + 2R", correct: false }
@@ -1078,213 +1066,166 @@
       const NODES = {
         ROOT: {
           id: "ROOT", level: 0, parents: [], tags: ["tiep_tuyen"],
-          shortTitle: "Gốc: Tiếp tuyến AB, AC, H = OA ∩ BC",
-          question: "Dựng 2 tiếp tuyến AB, AC; nối OA cắt BC tại H. Click ghép AB và AC trên hình để lấy tính chất gốc.",
-          clues: [
-            { label: "Tiếp tuyến AB, AC", highlight: { segs: ["AB", "AC"] } },
-            { label: "Dây BC & OA", highlight: { segs: ["OA", "BC"], pts: ["H"] } }
-          ],
+          shortTitle: "Gốc: Vẽ (O; R), A, AB, AC, H",
+          question: "Dùng Compa vẽ (O; R), Chấm điểm A ngoài (O), Thước kẻ dựng AB, AC, OA, BC. Sau đó bấm Suy luận (C) ghép AB + AC.",
+          clues: [{ label: "Tiếp tuyến AB, AC", highlight: { segs: ["AB", "AC"] } }, { label: "Dây BC & OA", highlight: { segs: ["OA", "BC"], pts: ["H"] } }],
           targetHighlight: { segs: ["AB", "AC"] },
-          drawSteps: [
-            { id: "draw_AB", from: "A", to: "B", label: "Kẻ tiếp tuyến AB (A -> phía trên (O))", revealPoints: ["B"], revealSegments: ["AB"] },
-            { id: "draw_AC", from: "A", to: "C", label: "Kẻ tiếp tuyến AC (A -> phía dưới (O))", revealPoints: ["C"], revealSegments: ["AC"] },
-            { id: "draw_OA", from: "O", to: "A", label: "Nối đoạn thẳng OA", revealPoints: [], revealSegments: ["OA"] },
-            { id: "draw_BC", from: "B", to: "C", label: "Nối dây BC cắt OA tại H", revealPoints: ["H"], revealSegments: ["BC"] }
-          ],
+          reqSegs: ["AB", "AC", "OA", "BC"],
           recipeIds: ["R_ROOT_1"],
           proof: ["AB, AC là hai tiếp tuyến của (O) cắt nhau tại A => AB = AC."]
         },
         N1_A: {
           id: "N1_A", level: 1, parents: ["ROOT"], tags: ["tiep_tuyen"],
           shortTitle: "Ý a: CM OA ⊥ BC tại H",
-          question: "Chứng minh OA vuông góc với BC tại trung điểm H của BC.",
-          clues: [
-            { label: "Cần CM: OA ⊥ BC", highlight: { segs: ["OA", "BC"], pts: ["H"] } },
-            { label: "Hai bán kính OB, OC", highlight: { segs: ["OB", "OC"] } }
-          ],
+          question: "Dùng Thước kẻ nối OB, OC rồi chuyển sang Suy luận (C) để ghép định lý chứng minh OA ⊥ BC tại H.",
+          clues: [{ label: "Cần CM: OA ⊥ BC", highlight: { segs: ["OA", "BC"], pts: ["H"] } }, { label: "Hai bán kính OB, OC", highlight: { segs: ["OB", "OC"] } }],
           targetHighlight: { segs: ["OA", "BC"], pts: ["H"] },
-          drawSteps: [
-            { id: "draw_OB", from: "O", to: "B", label: "Nối bán kính OB", revealPoints: [], revealSegments: ["OB"] },
-            { id: "draw_OC", from: "O", to: "C", label: "Nối bán kính OC", revealPoints: [], revealSegments: ["OC"] }
-          ],
+          reqSegs: ["OB", "OC"],
           recipeIds: ["R_A1", "R_A2"],
-          proof: [
-            "OB = OC = R (cùng là bán kính của (O)).",
-            "Kết hợp AB = AC => OA là đường trung trực của BC => OA ⊥ BC tại trung điểm H."
-          ]
+          proof: ["OB = OC = R (bán kính (O)).", "Kết hợp AB = AC => OA là đường trung trực của BC => OA ⊥ BC tại trung điểm H."]
         },
         N1_T3: {
           id: "N1_T3", level: 1, parents: ["ROOT"], tags: ["tiep_tuyen", "tiep_tuyen_3"],
           shortTitle: "Nhánh 2: Tiếp tuyến thứ 3 EF",
-          question: "Tiếp tuyến tại M thuộc cung nhỏ BC cắt AB, AC tại E, F. Chứng minh chu vi ΔAEF = 2AB.",
-          clues: [
-            { label: "Tiếp tuyến ME, MF", highlight: { segs: ["ME", "MF"] } },
-            { label: "Tam giác AEF", highlight: { tris: [["A", "E", "F"]] } }
-          ],
+          question: "Dùng Chấm điểm (P) đặt M trên cung nhỏ BC, dùng Thước kẻ (L) kẻ ME, MF rồi ghép định lý.",
+          clues: [{ label: "Tiếp tuyến ME, MF", highlight: { segs: ["ME", "MF"] } }, { label: "Tam giác AEF", highlight: { tris: [["A", "E", "F"]] } }],
           targetHighlight: { tris: [["A", "E", "F"]] },
-          drawSteps: [
-            { id: "draw_ME", from: "M", to: "E", label: "Kẻ tiếp tuyến từ M đến E trên AB", revealPoints: ["M", "E"], revealSegments: ["ME"] },
-            { id: "draw_MF", from: "M", to: "F", label: "Kéo dài tiếp tuyến từ M đến F trên AC", revealPoints: ["F"], revealSegments: ["MF"] }
-          ],
+          reqSegs: ["ME", "MF"],
           recipeIds: ["R_T3_1", "R_T3_2"],
-          proof: [
-            "EB = EM và FC = FM (tính chất hai tiếp tuyến cắt nhau).",
-            "Chu vi ΔAEF = AE + EM + MF + FA = AB + AC = 2AB (không đổi)."
-          ]
+          proof: ["EB = EM, FC = FM => Chu vi ΔAEF = AB + AC = 2AB."]
         },
         N2_B1: {
           id: "N2_B1", level: 2, parents: ["N1_A"], tags: ["tiep_tuyen", "duong_kinh", "dong_dang"],
           shortTitle: "Ý b: ĐK BD, ΔAHB ~ ΔBCD",
-          question: "Kẻ đường kính BD của (O). Chứng minh ΔAHB ~ ΔBCD và AB = (BC.BD)/(2CD).",
-          clues: [
-            { label: "Đường kính BD", highlight: { segs: ["BD"] } },
-            { label: "Tam giác AHB", highlight: { tris: [["A", "H", "B"]] } },
-            { label: "Tam giác BCD", highlight: { tris: [["B", "C", "D"]] } }
-          ],
+          question: "Dùng Thước kẻ (L) kéo từ B qua O ra D để dựng đường kính BD, nối CD, rồi ghép định lý.",
+          clues: [{ label: "Đường kính BD", highlight: { segs: ["BD"] } }, { label: "ΔAHB & ΔBCD", highlight: { tris: [["A", "H", "B"], ["B", "C", "D"]] } }],
           targetHighlight: { tris: [["A", "H", "B"], ["B", "C", "D"]] },
-          drawSteps: [
-            { id: "draw_BD", from: "B", to: "D", label: "Kẻ đường kính BD đi qua O", revealPoints: ["D"], revealSegments: ["BD"] },
-            { id: "draw_CD", from: "C", to: "D", label: "Nối C với D", revealPoints: [], revealSegments: ["CD"] }
-          ],
+          reqSegs: ["BD", "CD"],
           recipeIds: ["R_B1_1", "R_B1_2", "R_B1_3", "R_B1_4"],
-          proof: [
-            "ΔBCD có CO = BD/2 => ∠BCD = 90°. AB là tiếp tuyến => ∠ABD = 90°.",
-            "Suy ra ∠ABH = ∠BDC (cùng phụ ∠CBD).",
-            "Xét ΔAHB và ΔBCD có ∠AHB = ∠BCD = 90°, ∠ABH = ∠BDC => ΔAHB ~ ΔBCD (g.g).",
-            "Suy ra AB/BD = BH/CD = BC/(2CD) => AB = (BC.BD)/(2CD)."
-          ]
+          proof: ["∠BCD = 90°, ∠ABD = 90° => ∠ABH = ∠BDC (cùng phụ ∠CBD).", "ΔAHB ~ ΔBCD (g.g) => AB = (BC.BD)/(2CD)."]
         },
         N2_B2: {
           id: "N2_B2", level: 2, parents: ["N1_A"], tags: ["tiep_tuyen", "duong_kinh"],
           shortTitle: "Ý b': Kẻ đk BD, CM CD // OA",
-          question: "Kẻ đường kính BD của (O). Chứng minh CD // OA.",
-          clues: [
-            { label: "Đường kính BD & C", highlight: { segs: ["BD", "CD"], pts: ["C"] } },
-            { label: "Cần CM: CD // OA", highlight: { segs: ["CD", "OA"] } }
-          ],
+          question: "Kẻ đường kính BD và nối CD. Chứng minh CD // OA.",
+          clues: [{ label: "Đường kính BD & C", highlight: { segs: ["BD", "CD"], pts: ["C"] } }, { label: "CD // OA", highlight: { segs: ["CD", "OA"] } }],
           targetHighlight: { segs: ["CD", "OA"] },
-          drawSteps: [
-            { id: "draw_BD", from: "B", to: "D", label: "Kẻ đường kính BD đi qua O", revealPoints: ["D"], revealSegments: ["BD"] },
-            { id: "draw_CD", from: "C", to: "D", label: "Nối C với D", revealPoints: [], revealSegments: ["CD"] }
-          ],
+          reqSegs: ["BD", "CD"],
           recipeIds: ["R_B1_1", "R_B2_2"],
-          proof: [
-            "ΔBCD nội tiếp chắn đường kính BD => CD ⊥ BC.",
-            "Lại có OA ⊥ BC (ý a) => CD // OA."
-          ]
+          proof: ["CD ⊥ BC (∠BCD = 90°) và OA ⊥ BC => CD // OA."]
         },
         N2_EOF: {
           id: "N2_EOF", level: 2, parents: ["N1_T3"], tags: ["tiep_tuyen", "tiep_tuyen_3"],
           shortTitle: "Ý b (nhánh 2): ∠EOF = 1/2 ∠BOC",
-          question: "Chứng minh góc EOF = 1/2 góc BOC.",
-          clues: [
-            { label: "Các tia OE, OF, OM", highlight: { segs: ["OE", "OF", "OM"] } },
-            { label: "Góc BOC", highlight: { segs: ["OB", "OC"] } }
-          ],
+          question: "Nối OM, OE, OF rồi ghép định lý chứng minh ∠EOF = 1/2 ∠BOC.",
+          clues: [{ label: "Tia OE, OF, OM", highlight: { segs: ["OE", "OF", "OM"] } }, { label: "Góc BOC", highlight: { segs: ["OB", "OC"] } }],
           targetHighlight: { segs: ["OE", "OF", "OB", "OC"] },
-          drawSteps: [
-            { id: "draw_OM", from: "O", to: "M", label: "Nối bán kính OM", revealPoints: [], revealSegments: ["OM"] },
-            { id: "draw_OE", from: "O", to: "E", label: "Nối OE", revealPoints: [], revealSegments: ["OE"] },
-            { id: "draw_OF", from: "O", to: "F", label: "Nối OF", revealPoints: [], revealSegments: ["OF"] }
-          ],
+          reqSegs: ["OM", "OE", "OF"],
           recipeIds: ["R_EOF_1", "R_EOF_2"],
-          proof: [
-            "OE là phân giác ∠BOM, OF là phân giác ∠COM.",
-            "Suy ra ∠EOF = ∠EOM + ∠FOM = 1/2 ∠BOC."
-          ]
+          proof: ["OE, OF là phân giác ∠BOM, ∠COM => ∠EOF = 1/2 ∠BOC."]
         },
         N3_C1: {
           id: "N3_C1", level: 3, parents: ["N2_B1"], tags: ["tiep_tuyen", "duong_kinh", "dong_dang", "pythagore"],
           shortTitle: "Ý c: CD = R/2, tính AD theo R",
-          question: "Cho CD = R/2. Tính độ dài đoạn thẳng AD theo R.",
-          clues: [
-            { label: "ΔBCD vuông tại C", highlight: { tris: [["B", "C", "D"]] } },
-            { label: "ΔABD vuông tại B", highlight: { tris: [["A", "B", "D"]] } }
-          ],
+          question: "Dùng Thước kẻ nối A với D, sau đó ghép Pythagore và công thức ý b để tính AD theo R.",
+          clues: [{ label: "ΔBCD vuông tại C", highlight: { tris: [["B", "C", "D"]] } }, { label: "ΔABD vuông tại B", highlight: { tris: [["A", "B", "D"]] } }],
           targetHighlight: { segs: ["AD"], tris: [["A", "B", "D"]] },
-          drawSteps: [
-            { id: "draw_AD", from: "A", to: "D", label: "Nối A với D", revealPoints: [], revealSegments: ["AD"] }
-          ],
+          reqSegs: ["AD"],
           recipeIds: ["R_C1_1", "R_C1_2", "R_C1_3"],
-          proof: [
-            "ΔBCD vuông tại C có BD = 2R, CD = R/2 => BC = (R√15)/2.",
-            "Thay vào công thức ý b => AB = R√15.",
-            "ΔABD vuông tại B => AD = √(AB² + BD²) = R√19."
-          ]
+          proof: ["BC = (R√15)/2 => AB = R√15 => AD = √(AB² + BD²) = R√19."]
         }
+      };
+
+      const SEG_DEFS = {
+        AB: ["A", "B", "#1e3a8a", 2], AC: ["A", "C", "#1e3a8a", 2],
+        OA: ["O", "A", "#1e3a8a", 1.8], BC: ["B", "C", "#1e3a8a", 1.9],
+        OB: ["O", "B", "#475569", 1.6], OC: ["O", "C", "#475569", 1.6],
+        BD: ["B", "D", "#0284c7", 2.1], CD: ["C", "D", "#0284c7", 2.1],
+        AD: ["A", "D", "#dc2626", 2.2], ME: ["M", "E", "#7c3aed", 2],
+        MF: ["M", "F", "#7c3aed", 2], OM: ["O", "M", "#7c3aed", 1.6],
+        OE: ["O", "E", "#7c3aed", 1.6], OF: ["O", "F", "#7c3aed", 1.6]
       };
 
       /* =========================================================
          2. APPLICATION STATE
       ========================================================= */
-      const PAPER = {
-        w: 760, h: 1040, marginX: 136, headerY: 76,
-        safe: { left: 152, right: 742, top: 92, bottom: 1018 }
-      };
-
       const state = {
-        mode: "move", // "move" | "draw" | "craft" | "pan"
-        transformOn: false,
-        showFootprint: false,
+        tool: "compass", // "compass" | "point" | "ruler" | "move" | "craft" | "pan"
+        gridSnap: true,
         showSnapHints: false,
-        selectedShapeId: null,
         view: { scale: 0.78, tx: 0, ty: 0 },
 
-        shapes: [],
-        problemText: SAMPLES.cau6,
+        // Freehand geometric objects drawn by student
+        circle: { drawn: false, cx: 532, cy: 392, r: 84 }, // multiples of 28: 532 = 19*28, 392 = 14*28, 84 = 3*28
+        pointA: { placed: false, x: 252, y: 392 },         // 252 = 9*28
+        angleMFrac: 0.24,                                   // M position along minor arc BC
+
+        // Interactive tool sub-states
+        compassDraft: null, // { cx, cy, r, snapX, snapY } when click-1 done, waiting click-2
+        rulerDraft: null,   // { fromKey, fromPt, curX, curY, snapTarget }
+        hoverPaperPt: null, // { x, y, snapped }
+
+        // Problem & clauses
+        currentSampleKey: "cau6",
+        clauses: [],
         targetPath: ["ROOT", "N1_A", "N2_B1", "N3_C1"],
 
+        // Progress & Crafting
         activeNodeId: "ROOT",
         solvedNodes: new Set(),
-        revealedPoints: new Set(["O", "A"]),
+        revealedPoints: new Set(),
         revealedSegments: new Set(),
-        completedSteps: new Set(),
         completedRecipes: new Set(),
-        unlockedFacts: [], // array of fact ids
+        unlockedFacts: [],
         allowedTags: new Set(["tiep_tuyen", "duong_kinh", "dong_dang", "pythagore", "tiep_tuyen_3"]),
 
-        // Visual Crafting state
-        craftSlots: [], // up to 2 tokens like "seg:AB", "pt:C", "fact:AB_eq_AC"
+        craftSlots: [],
         matchedRecipeId: null,
-        hoverHighlight: null, // { segs, pts, tris }
+        hoverHighlight: null,
         hintTargetOn: false,
-        hintPairTokens: null, // [tok1, tok2]
+        hintPairTokens: null,
 
         coords: {},
         drag: null
       };
 
+      function hasSeg(k) { return state.revealedSegments.has(k); }
+      function isPointAOutside() {
+        if (!state.circle.drawn || !state.pointA.placed) return false;
+        return Math.hypot(state.pointA.x - state.circle.cx, state.pointA.y - state.circle.cy) > state.circle.r + 12;
+      }
+
       /* =========================================================
-         3. DOM REFERENCES
+         3. DOM REFERENCES & HELPERS
       ========================================================= */
       const SVG_NS = "http://www.w3.org/2000/svg";
       const paperViewport = document.getElementById("paperViewport");
       const paperStage = document.getElementById("paperStage");
+      const layerMarginStatus = document.getElementById("layerMarginStatus");
       const layerFootprint = document.getElementById("layerFootprint");
       const layerRegions = document.getElementById("layerRegions");
-      const layerBaseShapes = document.getElementById("layerBaseShapes");
+      const layerBaseCircle = document.getElementById("layerBaseCircle");
       const layerMarks = document.getElementById("layerMarks");
       const layerSegments = document.getElementById("layerSegments");
       const layerHighlights = document.getElementById("layerHighlights");
-      const layerLiveDraw = document.getElementById("layerLiveDraw");
       const layerSnapHints = document.getElementById("layerSnapHints");
       const layerPoints = document.getElementById("layerPoints");
       const layerLabels = document.getElementById("layerLabels");
-      const layerTransform = document.getElementById("layerTransform");
-      const layerMarginPool = document.getElementById("layerMarginPool");
-      const layerDragGhost = document.getElementById("layerDragGhost");
+      const layerLivePreview = document.getElementById("layerLivePreview");
+      const layerGridCursor = document.getElementById("layerGridCursor");
 
-      const problemTextarea = document.getElementById("problemTextarea");
-      const extractedList = document.getElementById("extractedList");
-      const poolCountBadge = document.getElementById("poolCountBadge");
+      const liveClauseBox = document.getElementById("liveClauseBox");
+      const clauseProgressBadge = document.getElementById("clauseProgressBadge");
+      const clauseProgressBar = document.getElementById("clauseProgressBar");
+      const paperClauseMini = document.getElementById("paperClauseMini");
       const layoutScoreTag = document.getElementById("layoutScoreTag");
       const layoutFeedbackText = document.getElementById("layoutFeedbackText");
-      const hudStatusPill = document.getElementById("hudStatusPill");
+      const hudToolPill = document.getElementById("hudToolPill");
       const hudStatusMsg = document.getElementById("hudStatusMsg");
-      const btnProceedNext = document.getElementById("btnProceedNext");
       const paperMetricText = document.getElementById("paperMetricText");
       const zoomLabel = document.getElementById("zoomLabel");
       const toastEl = document.getElementById("toastEl");
+      const problemTextarea = document.getElementById("problemTextarea");
 
       const craftDock = document.getElementById("craftDock");
       const craftSlot0 = document.getElementById("craftSlot0");
@@ -1317,8 +1258,21 @@
       }
 
       /* =========================================================
-         4. VIEWPORT ZOOM & PAN
+         4. GRID SNAPPING & VIEWPORT ZOOM/PAN
       ========================================================= */
+      function snapToGrid(x, y) {
+        const cx = Math.max(PAPER.safe.left, Math.min(PAPER.safe.right, x));
+        const cy = Math.max(PAPER.safe.top, Math.min(PAPER.safe.bottom, y));
+        if (!state.gridSnap) return { x: cx, y: cy, snapped: false };
+        const sx = Math.round(cx / GRID) * GRID;
+        const sy = Math.round(cy / GRID) * GRID;
+        return {
+          x: Math.max(140, Math.min(728, sx)),
+          y: Math.max(112, Math.min(1008, sy)),
+          snapped: true
+        };
+      }
+
       function applyViewTransform() {
         paperStage.style.transform =
           "translate(" + state.view.tx.toFixed(1) + "px, " + state.view.ty.toFixed(1) + "px) scale(" + state.view.scale.toFixed(4) + ")";
@@ -1328,18 +1282,17 @@
       function fitPaperToViewport() {
         const rect = paperViewport.getBoundingClientRect();
         if (rect.width < 50 || rect.height < 50) return;
-        const s = Math.min((rect.width - 40) / PAPER.w, (rect.height - 104) / PAPER.h, 1.05);
+        const s = Math.min((rect.width - 36) / PAPER.w, (rect.height - 96) / PAPER.h, 1.05);
         state.view.scale = Math.max(0.4, Math.min(2.2, s));
         state.view.tx = (rect.width - PAPER.w * state.view.scale) / 2;
-        state.view.ty = Math.max(52, (rect.height - PAPER.h * state.view.scale) / 2 + 6);
+        state.view.ty = Math.max(50, (rect.height - PAPER.h * state.view.scale) / 2 + 6);
         applyViewTransform();
       }
 
       function setZoomAtPoint(newScale, clientX, clientY) {
         const clamped = Math.max(0.4, Math.min(2.6, newScale));
         const rect = paperViewport.getBoundingClientRect();
-        const vx = clientX - rect.left;
-        const vy = clientY - rect.top;
+        const vx = clientX - rect.left, vy = clientY - rect.top;
         const wx = (vx - state.view.tx) / state.view.scale;
         const wy = (vy - state.view.ty) / state.view.scale;
         state.view.scale = clamped;
@@ -1363,61 +1316,7 @@
       }, { passive: false });
 
       /* =========================================================
-         5. PROBLEM PARSER -> MARGIN POOL
-      ========================================================= */
-      function parseProblemText(text) {
-        const lower = text.toLowerCase();
-        const shapes = [];
-        let poolY = 148;
-
-        const hasCircle = /đường\s*tròn|hình\s*tròn|\(o|\(o\s*;\s*r\)/i.test(text);
-        const hasPointA = /điểm\s*a\s*(nằm\s*)?ngoài|từ\s*a\s*kẻ/i.test(text);
-        const hasTriangle = /tam\s*giác\s*abc/i.test(lower);
-        const hasBD = /đường\s*kính\s*bd/i.test(text);
-        const hasTT3 = /tiếp\s*tuyến\s*thứ\s*3|cung\s*nhỏ\s*bc/i.test(lower);
-
-        if (hasCircle || (!hasTriangle && !hasPointA)) {
-          shapes.push({ id: "circle_O", kind: "circle", label: "Đường tròn (O; R)", shortLabel: "(O; R)", placed: false, poolY, x: 520, y: 400, r: 94 });
-          poolY += 120;
-        }
-        if (hasPointA || (hasCircle && !hasTriangle)) {
-          shapes.push({ id: "point_A", kind: "pointA", label: "Điểm A ngoài (O)", shortLabel: "Điểm A", placed: false, poolY, x: 265, y: 400, r: 10 });
-          poolY += 120;
-        }
-        if (hasTriangle) {
-          shapes.push({ id: "triangle_ABC", kind: "triangle", label: "Tam giác ABC", shortLabel: "ΔABC", placed: false, poolY, x: 450, y: 680, r: 95 });
-        }
-
-        let path = ["ROOT", "N1_A", "N2_B1", "N3_C1"];
-        if (hasTT3) path = ["ROOT", "N1_A", "N1_T3", "N2_EOF"];
-        else if (hasBD) path = ["ROOT", "N1_A", "N2_B1", "N3_C1"];
-
-        state.problemText = text;
-        state.shapes = shapes;
-        state.targetPath = path;
-        state.selectedShapeId = null;
-        state.activeNodeId = "ROOT";
-        state.solvedNodes = new Set();
-        state.revealedPoints = new Set(["O", "A"]);
-        state.revealedSegments = new Set();
-        state.completedSteps = new Set();
-        state.completedRecipes = new Set();
-        state.unlockedFacts = [];
-        state.craftSlots = [];
-        state.matchedRecipeId = null;
-        state.hintTargetOn = false;
-        state.hintPairTokens = null;
-        setMode("move");
-        renderAll();
-        showToast("Đã tách " + shapes.length + " hình cơ bản vào Lề giấy (Pool).");
-      }
-
-      function getShape(id) {
-        return state.shapes.find(s => s.id === id) || null;
-      }
-
-      /* =========================================================
-         6. PARAMETRIC GEOMETRY & LAYOUT VALIDATOR
+         5. PARAMETRIC GEOMETRY ENGINE
       ========================================================= */
       function intersectLines(p1, p2, p3, p4) {
         const a1 = p2.y - p1.y, b1 = p1.x - p2.x, c1 = a1 * p1.x + b1 * p1.y;
@@ -1428,87 +1327,231 @@
       }
 
       function computeGeometry() {
-        const cShape = getShape("circle_O");
-        const aShape = getShape("point_A");
-        if (!cShape || !aShape || !cShape.placed || !aShape.placed) {
-          state.coords = {};
-          paperMetricText.textContent = (cShape && cShape.placed)
-            ? ("R = " + Math.round(cShape.r) + "px | Chưa đặt A")
-            : "Chưa đặt hình lên giấy";
-          return;
+        const coords = {};
+        if (state.circle.drawn) {
+          coords.O = { x: state.circle.cx, y: state.circle.cy };
+          coords.R = state.circle.r;
         }
-        const O = { x: cShape.x, y: cShape.y };
-        const R = cShape.r;
-        let A = { x: aShape.x, y: aShape.y };
-        let dx = A.x - O.x, dy = A.y - O.y, d = Math.hypot(dx, dy);
-        if (d < R * 1.15) {
-          const ang = d < 1e-3 ? Math.PI : Math.atan2(dy, dx);
-          d = R * 1.15;
-          A.x = O.x + d * Math.cos(ang);
-          A.y = O.y + d * Math.sin(ang);
-          aShape.x = A.x; aShape.y = A.y;
-          dx = A.x - O.x; dy = A.y - O.y;
+        if (state.pointA.placed) {
+          coords.A = { x: state.pointA.x, y: state.pointA.y };
         }
-        const alpha = Math.atan2(dy, dx);
-        const theta = Math.acos(Math.min(0.98, R / d));
-        const B = { x: O.x + R * Math.cos(alpha + theta), y: O.y + R * Math.sin(alpha + theta) };
-        const C = { x: O.x + R * Math.cos(alpha - theta), y: O.y + R * Math.sin(alpha - theta) };
-        const oh = (R * R) / d;
-        const H = { x: O.x + oh * Math.cos(alpha), y: O.y + oh * Math.sin(alpha) };
-        const D = { x: 2 * O.x - B.x, y: 2 * O.y - B.y };
-        const angleM = alpha + 0.22 * theta;
-        const M = { x: O.x + R * Math.cos(angleM), y: O.y + R * Math.sin(angleM) };
-        const M2 = { x: M.x - (M.y - O.y), y: M.y + (M.x - O.x) };
-        const E = intersectLines(M, M2, A, B);
-        const F = intersectLines(M, M2, A, C);
-
-        state.coords = { O, A, B, C, H, D, M, E, F, R, d };
-        paperMetricText.textContent = "R = " + Math.round(R) + "px | OA = " + (d / R).toFixed(2) + "R";
+        if (state.circle.drawn && state.pointA.placed && isPointAOutside()) {
+          const O = coords.O, R = coords.R, A = coords.A;
+          const dx = A.x - O.x, dy = A.y - O.y, d = Math.hypot(dx, dy);
+          const alpha = Math.atan2(dy, dx);
+          const theta = Math.acos(Math.min(0.985, R / d));
+          const B = { x: O.x + R * Math.cos(alpha + theta), y: O.y + R * Math.sin(alpha + theta) };
+          const C = { x: O.x + R * Math.cos(alpha - theta), y: O.y + R * Math.sin(alpha - theta) };
+          const oh = (R * R) / d;
+          const H = { x: O.x + oh * Math.cos(alpha), y: O.y + oh * Math.sin(alpha) };
+          const D = { x: 2 * O.x - B.x, y: 2 * O.y - B.y };
+          const angleM = alpha + state.angleMFrac * theta;
+          const M = { x: O.x + R * Math.cos(angleM), y: O.y + R * Math.sin(angleM) };
+          const M2 = { x: M.x - (M.y - O.y), y: M.y + (M.x - O.x) };
+          const E = intersectLines(M, M2, A, B);
+          const F = intersectLines(M, M2, A, C);
+          Object.assign(coords, { B, C, H, D, M, E, F, d });
+          const rCells = (R / GRID).toFixed(1).replace(/\.0$/, "");
+          paperMetricText.textContent = `R = ${rCells} ô (${Math.round(R)}px) | OA = ${(d / R).toFixed(2)}R`;
+        } else if (state.circle.drawn) {
+          const rCells = (state.circle.r / GRID).toFixed(1).replace(/\.0$/, "");
+          paperMetricText.textContent = `R = ${rCells} ô (${Math.round(state.circle.r)}px) | Chưa chấm điểm A ngoài (O)`;
+        } else {
+          paperMetricText.textContent = "Chưa vẽ (O; R)";
+        }
+        state.coords = coords;
       }
 
       function evaluateLayout() {
-        const unplaced = state.shapes.filter(s => !s.placed);
-        if (unplaced.length > 0) {
-          return { status: "info", tag: "Chưa đủ hình", ok: false, msg: "Còn " + unplaced.length + " hình ở lề giấy (" + unplaced.map(u => u.shortLabel).join(", ") + "). Kéo vào vùng ô ly.", bbox: null };
+        if (!state.circle.drawn) {
+          return { status: "info", tag: "Chưa có (O; R)", msg: "Chọn Compa (O): click 1 giao điểm ô ly đặt tâm O, kéo ra 3-4 ô rồi click lần 2." };
         }
-        const cShape = getShape("circle_O");
-        const triShape = getShape("triangle_ABC");
-        const pad = 26;
-        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-        const inc = (x, y) => { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; };
-        if (cShape && cShape.placed) { inc(cShape.x - cShape.r - pad, cShape.y - cShape.r - pad); inc(cShape.x + cShape.r + pad, cShape.y + cShape.r + pad); }
-        if (state.coords.A) { ["A", "B", "C", "D", "H"].forEach(k => { const p = state.coords[k]; if (p) { inc(p.x - pad, p.y - pad); inc(p.x + pad, p.y + pad); } }); }
-        if (triShape && triShape.placed) { inc(triShape.x - triShape.r - pad, triShape.y - triShape.r - pad); inc(triShape.x + triShape.r + pad, triShape.y + triShape.r + pad); }
-        const bbox = isFinite(minX) ? { minX, maxX, minY, maxY } : null;
-        const S = PAPER.safe;
-        if (bbox && (bbox.minX < S.left || bbox.maxX > S.right || bbox.minY < S.top || bbox.maxY > S.bottom)) {
-          return { status: "err", tag: "Tràn lề giấy", ok: false, msg: "Hình toàn bài chạm/tràn lề. Kéo vào giữa hoặc bật Transform (T) thu nhỏ.", bbox };
+        const R = state.circle.r, rCells = R / GRID;
+        if (rCells < 2.2) return { status: "warn", tag: "Đường tròn nhỏ", msg: `R = ${rCells.toFixed(1)} ô hơi nhỏ. Chọn Kéo điểm (V) kéo viền đường tròn ra 3-4.5 ô.` };
+        if (rCells > 5.5) return { status: "warn", tag: "Đường tròn to", msg: `R = ${rCells.toFixed(1)} ô hơi to, dễ chạm lề. Kéo viền đường tròn nhỏ lại (3-4.5 ô).` };
+        if (!state.pointA.placed) {
+          return { status: "info", tag: "Chưa chấm A", msg: "Đã có (O; R)! Chuyển sang Chấm điểm (P) rồi click 1 giao điểm ô ly ngoài đường tròn để đặt A." };
         }
-        if (cShape && cShape.placed) {
-          if (cShape.r < 64) return { status: "warn", tag: "Quá nhỏ", ok: false, msg: "R = " + Math.round(cShape.r) + "px hơi nhỏ. Bật Transform (T) phóng to (70-140px).", bbox };
-          if (cShape.r > 150) return { status: "warn", tag: "Quá to", ok: false, msg: "R = " + Math.round(cShape.r) + "px hơi to. Bật Transform (T) thu nhỏ (70-140px).", bbox };
+        if (!isPointAOutside()) {
+          return { status: "err", tag: "A nằm trong (O)", msg: "Điểm A phải nằm ngoài đường tròn (O; R). Hãy kéo A ra ngoài!" };
         }
-        if (state.coords.d && state.coords.R) {
-          const ratio = state.coords.d / state.coords.R;
-          if (ratio < 1.55) return { status: "warn", tag: "A quá gần", ok: false, msg: "OA = " + ratio.toFixed(2) + "R quá ngắn. Kéo điểm A xa (O) hơn (1.7R - 3.2R).", bbox };
-          if (ratio > 3.5) return { status: "warn", tag: "A quá xa", ok: false, msg: "OA = " + ratio.toFixed(2) + "R quá dài. Kéo điểm A lại gần (O) hơn.", bbox };
+        const C = state.coords;
+        const pad = 22;
+        const pts = [C.A, C.B, C.C, C.D, { x: C.O.x - R, y: C.O.y - R }, { x: C.O.x + R, y: C.O.y + R }];
+        const out = pts.some(p => p && (p.x - pad < PAPER.safe.left || p.x + pad > PAPER.safe.right || p.y - pad < PAPER.safe.top || p.y + pad > PAPER.safe.bottom));
+        if (out) {
+          return { status: "err", tag: "Sát / tràn lề", msg: "Hình toàn bài có điểm chạm lề giấy. Dùng Kéo điểm (V) dời O hoặc A vào giữa." };
         }
-        return { status: "ok", tag: "Bố cục OK", ok: true, msg: "Kích thước hợp lý, đủ chỗ vẽ toàn bài. Chuyển sang Vẽ nối (D) rồi Ghép định lý (C)!", bbox };
+        const ratio = C.d / R;
+        if (ratio < 1.55) return { status: "warn", tag: "A quá gần (O)", msg: `OA = ${ratio.toFixed(2)}R hơi ngắn. Kéo điểm A ra xa (O) thêm (1.8R - 3.2R).` };
+        if (ratio > 3.6) return { status: "warn", tag: "A quá xa (O)", msg: `OA = ${ratio.toFixed(2)}R hơi dài. Kéo điểm A gần (O) hơn một chút.` };
+        return { status: "ok", tag: "Kích thước chuẩn", msg: `R = ${rCells.toFixed(1)} ô, OA = ${ratio.toFixed(2)}R. Đủ chỗ đẹp để vẽ toàn bài!` };
       }
 
       /* =========================================================
-         7. VISUAL CRAFTING LOGIC
+         6. PROBLEM LOADING & LIVE CLAUSE ENGINE
       ========================================================= */
-      function getPendingDrawSteps(nodeId) {
-        const node = NODES[nodeId];
-        if (!node) return [];
-        return (node.drawSteps || []).filter(st => !state.completedSteps.has(st.id));
+      function loadSample(key) {
+        const s = SAMPLES[key] || SAMPLES.cau6;
+        state.currentSampleKey = key;
+        problemTextarea.value = s.text;
+        state.clauses = s.clauses;
+        state.targetPath = s.path.slice();
+        resetDrawingState();
+        renderAll();
       }
 
+      function parseCustomProblem(text) {
+        const rawParts = text.split(/(?<=[.?!;\n])\s*/).map(t => t.trim()).filter(Boolean);
+        const clauses = rawParts.map((txt, idx) => {
+          const low = txt.toLowerCase();
+          let tool = "ruler", check = () => false, partial = null;
+          if (/đường\s*tròn|\(o/i.test(txt) && !/đường\s*kính|tiếp\s*tuyến/i.test(low)) {
+            tool = "compass"; check = () => state.circle.drawn;
+          } else if (/điểm\s*a\s*(nằm\s*)?ngoài/i.test(low)) {
+            tool = "point"; check = () => state.pointA.placed && isPointAOutside();
+          } else if (/tiếp\s*tuyến\s*ab|hai\s*tiếp\s*tuyến/i.test(low)) {
+            tool = "ruler"; check = () => hasSeg("AB") && hasSeg("AC"); partial = () => hasSeg("AB") || hasSeg("AC");
+          } else if (/giao\s*điểm.*h|oa.*bc/i.test(low)) {
+            tool = "ruler"; check = () => hasSeg("OA") && hasSeg("BC"); partial = () => hasSeg("OA") || hasSeg("BC");
+          } else if (/vuông\s*góc.*bc/i.test(low)) {
+            tool = "craft"; check = () => state.solvedNodes.has("N1_A");
+          } else if (/đường\s*kính\s*bd/i.test(low)) {
+            tool = "ruler"; check = () => hasSeg("BD");
+          } else if (/đồng\s*dạng|bcd/i.test(low)) {
+            tool = "craft"; check = () => state.solvedNodes.has("N2_B1");
+          } else if (/tiếp\s*tuyến\s*thứ\s*3|cung\s*nhỏ/i.test(low)) {
+            tool = "ruler"; check = () => hasSeg("ME") && hasSeg("MF");
+          } else if (/tính.*ad|đoạn\s*thẳng\s*ad/i.test(low)) {
+            tool = "ruler"; check = () => state.solvedNodes.has("N3_C1"); partial = () => hasSeg("AD");
+          } else {
+            tool = "craft"; check = () => state.solvedNodes.size > 0;
+          }
+          return { id: "custom_" + idx, text: txt, tool, check, partial, br: txt.endsWith(".") || txt.includes("\n") };
+        });
+        state.clauses = clauses;
+        resetDrawingState();
+        renderAll();
+        showToast("Đã tách " + clauses.length + " đoạn dữ kiện từ đề bài.");
+      }
+
+      function resetDrawingState() {
+        state.circle = { drawn: false, cx: 532, cy: 392, r: 84 };
+        state.pointA = { placed: false, x: 252, y: 392 };
+        state.compassDraft = null;
+        state.rulerDraft = null;
+        state.activeNodeId = "ROOT";
+        state.solvedNodes = new Set();
+        state.revealedPoints = new Set();
+        state.revealedSegments = new Set();
+        state.completedRecipes = new Set();
+        state.unlockedFacts = [];
+        state.craftSlots = [];
+        state.matchedRecipeId = null;
+        state.hintTargetOn = false;
+        state.hintPairTokens = null;
+        setTool("compass");
+      }
+
+      function renderLiveClauses() {
+        liveClauseBox.innerHTML = "";
+        let doneCount = 0;
+        let firstPendingFound = false;
+
+        state.clauses.forEach(cl => {
+          const isDone = Boolean(cl.check && cl.check());
+          const isPartial = !isDone && Boolean(cl.partial && cl.partial());
+          if (isDone) doneCount++;
+
+          const sp = document.createElement("span");
+          let cls = "clause-span";
+          if (isDone) cls += " done";
+          else if (isPartial) cls += " partial";
+          else if (!firstPendingFound) { cls += " next-focus"; firstPendingFound = true; }
+
+          sp.className = cls;
+          sp.textContent = (isDone ? "✓ " : "") + cl.text;
+          sp.title = isDone ? "Đã hoàn thành!" : "Click để chọn dụng cụ phù hợp cho ý này";
+          sp.onclick = () => {
+            if (cl.node && isNodeUnlocked(cl.node)) state.activeNodeId = cl.node;
+            if (cl.tool) setTool(cl.tool);
+            showToast("Đang tập trung: " + cl.text);
+          };
+          liveClauseBox.appendChild(sp);
+
+          if (cl.br) {
+            const br = document.createElement("span");
+            br.className = "clause-break";
+            liveClauseBox.appendChild(br);
+          }
+        });
+
+        const total = state.clauses.length || 1;
+        clauseProgressBadge.textContent = `${doneCount}/${total}`;
+        clauseProgressBadge.className = "hud-pill " + (doneCount === total ? "ok" : "info");
+        clauseProgressBar.style.width = Math.round((doneCount / total) * 100) + "%";
+        paperClauseMini.textContent = `Đề bài: ${doneCount}/${total} câu xanh`;
+      }
+
+      /* =========================================================
+         7. RULER SMART SNAP CANDIDATES (FLEXIBLE ORDER)
+      ========================================================= */
+      function getSnapPointCandidates(excludeKey) {
+        const C = state.coords;
+        if (!C.O) return [];
+        const list = [];
+        // Always allow snapping to revealed points
+        state.revealedPoints.forEach(k => {
+          if (k !== excludeKey && C[k]) list.push({ key: k, x: C[k].x, y: C[k].y, tag: "Điểm " + k, hidden: false });
+        });
+        // Geometric landmarks that can be discovered by aiming with the ruler
+        if (C.A && isPointAOutside()) {
+          if (!state.revealedPoints.has("B")) list.push({ key: "B", x: C.B.x, y: C.B.y, tag: "Tiếp điểm B", hidden: true });
+          if (!state.revealedPoints.has("C")) list.push({ key: "C", x: C.C.x, y: C.C.y, tag: "Tiếp điểm C", hidden: true });
+          if (state.revealedPoints.has("B") && !state.revealedPoints.has("D")) {
+            list.push({ key: "D", x: C.D.x, y: C.D.y, tag: "Đường kính BD -> D", hidden: true });
+          }
+          if (state.revealedPoints.has("M")) {
+            if (!state.revealedPoints.has("E")) list.push({ key: "E", x: C.E.x, y: C.E.y, tag: "Tiếp tuyến ME -> E", hidden: true });
+            if (!state.revealedPoints.has("F")) list.push({ key: "F", x: C.F.x, y: C.F.y, tag: "Tiếp tuyến MF -> F", hidden: true });
+          }
+        }
+        return list;
+      }
+
+      function findSegmentKey(k1, k2) {
+        for (const [segKey, def] of Object.entries(SEG_DEFS)) {
+          if ((def[0] === k1 && def[1] === k2) || (def[0] === k2 && def[1] === k1)) return segKey;
+        }
+        return null;
+      }
+
+      function commitRulerSegment(k1, k2) {
+        const segKey = findSegmentKey(k1, k2);
+        if (!segKey) {
+          showToast(`Đã nối ${k1}${k2} (chưa nằm trong các đoạn chính của đề).`);
+          return;
+        }
+        state.revealedPoints.add(k1);
+        state.revealedPoints.add(k2);
+        state.revealedSegments.add(segKey);
+
+        // Auto-reveal intersection H when both OA and BC are drawn!
+        if (hasSeg("OA") && hasSeg("BC") && !state.revealedPoints.has("H")) {
+          state.revealedPoints.add("H");
+          showToast("Đã nối " + segKey + " và tự xuất hiện giao điểm H = OA ∩ BC!");
+        } else {
+          showToast("Đã kẻ đoạn " + segKey + "!");
+        }
+        renderAll();
+      }
+
+      /* =========================================================
+         8. VISUAL CRAFTING ENGINE
+      ========================================================= */
       function isRecipeDone(rid) {
         const rec = RECIPES[rid];
-        if (!rec) return false;
-        return state.completedRecipes.has(rid) || state.unlockedFacts.includes(rec.unlockFact);
+        return rec && (state.completedRecipes.has(rid) || state.unlockedFacts.includes(rec.unlockFact));
       }
 
       function getNextPendingRecipe(nodeId) {
@@ -1523,25 +1566,17 @@
       function checkNodeSolved(nodeId) {
         const node = NODES[nodeId];
         if (!node) return;
-        const allDrawn = getPendingDrawSteps(nodeId).length === 0;
         const allCrafted = (node.recipeIds || []).every(rid => isRecipeDone(rid));
-        if (allDrawn && allCrafted && !state.solvedNodes.has(nodeId)) {
+        if (allCrafted && !state.solvedNodes.has(nodeId)) {
           state.solvedNodes.add(nodeId);
           state.hintTargetOn = false;
           state.hintPairTokens = null;
-          showToast("Hoàn thành " + node.shortTitle + "! Đã mở khóa nhánh tiếp theo.");
+          showToast("Hoàn thành " + node.shortTitle + "! Câu tương ứng trên đề đã xanh lên.");
         }
       }
 
       function toggleCraftToken(tok) {
-        if (state.mode !== "craft") {
-          setMode("craft");
-        }
-        const pendingDraws = getPendingDrawSteps(state.activeNodeId);
-        if (pendingDraws.length > 0) {
-          showToast("Hãy dựng xong các nét ở Pha 1 trước khi ghép định lý.");
-          return;
-        }
+        if (state.tool !== "craft") setTool("craft");
         const idx = state.craftSlots.indexOf(tok);
         if (idx >= 0) {
           state.craftSlots.splice(idx, 1);
@@ -1556,7 +1591,6 @@
           state.craftSlots.push(tok);
         }
 
-        // Check if 2 slots match any pending recipe of active node (or any valid recipe)
         state.matchedRecipeId = null;
         if (state.craftSlots.length === 2) {
           const [a, b] = state.craftSlots;
@@ -1573,13 +1607,13 @@
           }
           if (found) {
             state.matchedRecipeId = found.id;
-            craftFeedbackLine.textContent = "Đã tìm thấy định lý kết nối! Chọn kết luận đúng bên dưới:";
+            craftFeedbackLine.textContent = "Đã khớp định lý! Chọn kết luận đúng bên dưới:";
             craftFeedbackLine.style.color = "#059669";
           } else {
             craftDock.classList.remove("shake");
             void craftDock.offsetWidth;
             craftDock.classList.add("shake");
-            craftFeedbackLine.textContent = "Chưa có định lý liên kết trực tiếp cặp này trong bước hiện tại. Thử cặp khác hoặc bấm Gợi ý cặp.";
+            craftFeedbackLine.textContent = "Chưa có định lý kết nối cặp này ở bước hiện tại. Thử cặp khác hoặc bấm Gợi ý cặp.";
             craftFeedbackLine.style.color = "#dc2626";
           }
         } else {
@@ -1592,13 +1626,11 @@
       function applyRecipeOption(recipe, opt, btnEl) {
         if (!opt.correct) {
           btnEl.classList.add("wrong");
-          showToast("Chưa đúng định lý! Hãy đọc kỹ lại điều kiện.");
+          showToast("Chưa đúng định lý! Thử lại.");
           return;
         }
         state.completedRecipes.add(recipe.id);
-        if (!state.unlockedFacts.includes(recipe.unlockFact)) {
-          state.unlockedFacts.push(recipe.unlockFact);
-        }
+        if (!state.unlockedFacts.includes(recipe.unlockFact)) state.unlockedFacts.push(recipe.unlockFact);
         state.craftSlots = [];
         state.matchedRecipeId = null;
         state.hintPairTokens = null;
@@ -1608,7 +1640,7 @@
       }
 
       /* =========================================================
-         8. SVG DRAWING HELPERS (TICKS, ANGLES, PARALLEL, HIGHLIGHT)
+         9. SVG RENDERING
       ========================================================= */
       function drawRightAngle(vertex, p1, p2, size, color) {
         const u1x = p1.x - vertex.x, u1y = p1.y - vertex.y, l1 = Math.hypot(u1x, u1y) || 1;
@@ -1625,32 +1657,23 @@
         const g = createSvgEl("g");
         const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
         const dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy) || 1;
-        const ux = dx / len, uy = dy / len;
-        const nx = -uy, ny = ux;
-        const spacing = 5, half = 6;
+        const ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
         for (let i = 0; i < count; i++) {
-          const offset = (i - (count - 1) / 2) * spacing;
-          const cx = mx + ux * offset, cy = my + uy * offset;
-          g.appendChild(createSvgEl("line", {
-            x1: cx - nx * half, y1: cy - ny * half,
-            x2: cx + nx * half, y2: cy + ny * half,
-            stroke: color || "#1e3a8a", "stroke-width": "1.8", "stroke-linecap": "round"
-          }));
+          const off = (i - (count - 1) / 2) * 5;
+          const cx = mx + ux * off, cy = my + uy * off;
+          g.appendChild(createSvgEl("line", { x1: cx - nx * 6, y1: cy - ny * 6, x2: cx + nx * 6, y2: cy + ny * 6, stroke: color || "#1e3a8a", "stroke-width": "1.8", "stroke-linecap": "round" }));
         }
         return g;
       }
 
       function drawAngleArc(vertex, p1, p2, radius, color) {
-        let a1 = Math.atan2(p1.y - vertex.y, p1.x - vertex.x);
-        let a2 = Math.atan2(p2.y - vertex.y, p2.x - vertex.x);
+        let a1 = Math.atan2(p1.y - vertex.y, p1.x - vertex.x), a2 = Math.atan2(p2.y - vertex.y, p2.x - vertex.x);
         let diff = a2 - a1;
         while (diff > Math.PI) diff -= 2 * Math.PI;
         while (diff < -Math.PI) diff += 2 * Math.PI;
         const sweep = diff >= 0 ? 1 : 0;
-        const x1 = vertex.x + radius * Math.cos(a1), y1 = vertex.y + radius * Math.sin(a1);
-        const x2 = vertex.x + radius * Math.cos(a2), y2 = vertex.y + radius * Math.sin(a2);
         return createSvgEl("path", {
-          d: `M ${x1} ${y1} A ${radius} ${radius} 0 0 ${sweep} ${x2} ${y2}`,
+          d: `M ${vertex.x + radius * Math.cos(a1)} ${vertex.y + radius * Math.sin(a1)} A ${radius} ${radius} 0 0 ${sweep} ${vertex.x + radius * Math.cos(a2)} ${vertex.y + radius * Math.sin(a2)}`,
           fill: "none", stroke: color || "#d97706", "stroke-width": "2.2"
         });
       }
@@ -1659,174 +1682,73 @@
         const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
         const dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy) || 1;
         const ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
-        const tipX = mx + ux * 4, tipY = my + uy * 4;
-        const b1x = mx - ux * 5 + nx * 5, b1y = my - uy * 5 + ny * 5;
-        const b2x = mx - ux * 5 - nx * 5, b2y = my - uy * 5 - ny * 5;
         return createSvgEl("path", {
-          d: `M ${b1x} ${b1y} L ${tipX} ${tipY} L ${b2x} ${b2y}`,
+          d: `M ${mx - ux * 5 + nx * 5} ${my - uy * 5 + ny * 5} L ${mx + ux * 4} ${my + uy * 4} L ${mx - ux * 5 - nx * 5} ${my - uy * 5 - ny * 5}`,
           fill: "none", stroke: color || "#0284c7", "stroke-width": "2", "stroke-linecap": "round"
         });
       }
 
-      const SEG_DEFS = {
-        AB: ["A", "B", "#1e3a8a", 2], AC: ["A", "C", "#1e3a8a", 2],
-        OA: ["O", "A", "#1e3a8a", 1.8], BC: ["B", "C", "#1e3a8a", 1.9],
-        OB: ["O", "B", "#475569", 1.6], OC: ["O", "C", "#475569", 1.6],
-        BD: ["B", "D", "#0284c7", 2.1], CD: ["C", "D", "#0284c7", 2.1],
-        AD: ["A", "D", "#dc2626", 2.2], ME: ["M", "E", "#7c3aed", 2],
-        MF: ["M", "F", "#7c3aed", 2], OM: ["O", "M", "#7c3aed", 1.6],
-        OE: ["O", "E", "#7c3aed", 1.6], OF: ["O", "F", "#7c3aed", 1.6]
-      };
-
-      function renderHighlightSpec(spec, strokeColor, isPulse) {
-        if (!spec || !state.coords.O) return;
-        const C = state.coords;
-        if (spec.tris) {
-          spec.tris.forEach((tri, i) => {
-            const pts = tri.map(k => C[k]).filter(Boolean);
-            if (pts.length === 3) {
-              layerRegions.appendChild(createSvgEl("polygon", {
-                points: pts.map(p => `${p.x},${p.y}`).join(" "),
-                fill: i % 2 === 0 ? "rgba(79,70,229,0.16)" : "rgba(245,158,11,0.18)",
-                stroke: i % 2 === 0 ? "#4f46e5" : "#d97706",
-                "stroke-width": "1.6",
-                "stroke-dasharray": "5 3",
-                class: isPulse ? "svg-hint-pulse" : "",
-                "pointer-events": "none"
-              }));
-            }
-          });
-        }
-        if (spec.segs) {
-          spec.segs.forEach(sk => {
-            const def = SEG_DEFS[sk];
-            if (!def) return;
-            const p1 = C[def[0]], p2 = C[def[1]];
-            if (!p1 || !p2) return;
-            layerHighlights.appendChild(createSvgEl("line", {
-              x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
-              stroke: strokeColor || "#f59e0b",
-              "stroke-width": "7",
-              "stroke-linecap": "round",
-              opacity: "0.45",
-              class: isPulse ? "svg-hint-pulse" : "",
-              "pointer-events": "none"
-            }));
-          });
-        }
-        if (spec.pts) {
-          spec.pts.forEach(pk => {
-            const p = C[pk];
-            if (!p) return;
-            layerHighlights.appendChild(createSvgEl("circle", {
-              cx: p.x, cy: p.y, r: 12,
-              fill: "rgba(245,158,11,0.22)",
-              stroke: strokeColor || "#f59e0b",
-              "stroke-width": "2.2",
-              class: isPulse ? "svg-hint-pulse" : "",
-              "pointer-events": "none"
-            }));
-          });
-        }
-      }
-
-      function renderMarginPool() {
-        layerMarginPool.innerHTML = "";
-        state.shapes.forEach(shape => {
-          const g = createSvgEl("g", { class: "pool-card", "data-pool-id": shape.id });
-          const cy = shape.poolY;
-          const isPlaced = shape.placed;
-          g.appendChild(createSvgEl("rect", {
-            x: 12, y: cy - 42, width: 112, height: 84, rx: 8,
-            fill: isPlaced ? "#f1f5f9" : "#ffffff",
-            stroke: isPlaced ? "#cbd5e1" : "#6366f1",
-            "stroke-width": isPlaced ? "1" : "1.5",
-            "stroke-dasharray": isPlaced ? "4 3" : "none"
+      function renderMarginStatus() {
+        layerMarginStatus.innerHTML = "";
+        const items = [
+          { label: "Đường tròn (O; R)", done: state.circle.drawn },
+          { label: "Điểm A ngoài (O)", done: state.pointA.placed && isPointAOutside() },
+          { label: "Tiếp tuyến AB, AC", done: hasSeg("AB") && hasSeg("AC") },
+          { label: "OA ∩ BC = H", done: hasSeg("OA") && hasSeg("BC") },
+          { label: "Bán kính OB, OC", done: hasSeg("OB") && hasSeg("OC") },
+          { label: "Đường kính BD", done: hasSeg("BD") }
+        ];
+        items.forEach((it, i) => {
+          const y = 112 + i * 32;
+          layerMarginStatus.appendChild(createSvgEl("rect", {
+            x: 10, y: y - 14, width: 116, height: 24, rx: 5,
+            fill: it.done ? "#dcfce7" : "#ffffff",
+            stroke: it.done ? "#22c55e" : "#e2e8f0", "stroke-width": "1"
           }));
-          if (shape.kind === "circle") {
-            g.appendChild(createSvgEl("circle", { cx: 68, cy: cy - 10, r: 20, fill: "none", stroke: isPlaced ? "#94a3b8" : "#1d4ed8", "stroke-width": "1.8" }));
-            g.appendChild(createSvgEl("circle", { cx: 68, cy: cy - 10, r: 2.5, fill: isPlaced ? "#94a3b8" : "#1d4ed8" }));
-          } else if (shape.kind === "pointA") {
-            g.appendChild(createSvgEl("circle", { cx: 68, cy: cy - 10, r: 5, fill: isPlaced ? "#94a3b8" : "#dc2626" }));
-            const t = createSvgEl("text", { x: 80, y: cy - 6, "font-size": "13", "font-style": "italic", "font-weight": "700", fill: isPlaced ? "#94a3b8" : "#dc2626" });
-            t.textContent = "A"; g.appendChild(t);
-          } else if (shape.kind === "triangle") {
-            g.appendChild(createSvgEl("polygon", { points: `68,${cy - 28} 44,${cy + 8} 92,${cy + 8}`, fill: "none", stroke: isPlaced ? "#94a3b8" : "#059669", "stroke-width": "1.8" }));
-          }
-          const lbl = createSvgEl("text", { x: 68, y: cy + 25, "font-size": "11", "font-weight": "700", fill: isPlaced ? "#94a3b8" : "#1e293b", "text-anchor": "middle" });
-          lbl.textContent = shape.shortLabel; g.appendChild(lbl);
-          const sub = createSvgEl("text", { x: 68, y: cy + 37, "font-size": "9.5", fill: isPlaced ? "#059669" : "#64748b", "text-anchor": "middle" });
-          sub.textContent = isPlaced ? "Đã đặt trên giấy" : "Kéo vào giấy ->"; g.appendChild(sub);
-          if (isPlaced) { g.style.opacity = "0.62"; g.style.cursor = "pointer"; }
-          layerMarginPool.appendChild(g);
+          const t = createSvgEl("text", {
+            x: 18, y: y + 2, "font-size": "10.5", "font-weight": it.done ? "700" : "500",
+            fill: it.done ? "#065f46" : "#64748b"
+          });
+          t.textContent = (it.done ? "✓ " : "○ ") + it.label;
+          layerMarginStatus.appendChild(t);
         });
       }
 
-      function renderPaperGeometry(layoutEval) {
+      function renderPaper() {
         layerFootprint.innerHTML = "";
         layerRegions.innerHTML = "";
-        layerBaseShapes.innerHTML = "";
+        layerBaseCircle.innerHTML = "";
         layerMarks.innerHTML = "";
         layerSegments.innerHTML = "";
         layerHighlights.innerHTML = "";
         layerSnapHints.innerHTML = "";
         layerPoints.innerHTML = "";
         layerLabels.innerHTML = "";
-        layerTransform.innerHTML = "";
-
-        if ((state.showFootprint || (layoutEval && layoutEval.status === "err")) && layoutEval && layoutEval.bbox) {
-          const b = layoutEval.bbox, isErr = layoutEval.status === "err";
-          layerFootprint.appendChild(createSvgEl("rect", {
-            x: b.minX, y: b.minY, width: b.maxX - b.minX, height: b.maxY - b.minY,
-            fill: isErr ? "rgba(220,38,38,0.06)" : "rgba(79,70,229,0.05)",
-            stroke: isErr ? "#dc2626" : "#6366f1", "stroke-width": "1.3", "stroke-dasharray": "6 4", rx: "4"
-          }));
-        }
-
-        const cShape = getShape("circle_O");
-        if (cShape && cShape.placed) {
-          const isSel = state.selectedShapeId === cShape.id;
-          layerBaseShapes.appendChild(createSvgEl("circle", {
-            cx: cShape.x, cy: cShape.y, r: cShape.r, fill: "rgba(59,130,246,0.02)", stroke: "transparent", "stroke-width": "14",
-            class: "draggable-shape", "data-shape-id": cShape.id
-          }));
-          layerBaseShapes.appendChild(createSvgEl("circle", {
-            cx: cShape.x, cy: cShape.y, r: cShape.r, fill: "none",
-            stroke: isSel ? "#4f46e5" : "#1e3a8a", "stroke-width": isSel ? "2.4" : "2", "pointer-events": "none"
-          }));
-        }
-
-        const triShape = getShape("triangle_ABC");
-        if (triShape && triShape.placed) {
-          const isSel = state.selectedShapeId === triShape.id, r = triShape.r;
-          const pts = [
-            { x: triShape.x - r * 0.15, y: triShape.y - r * 0.85, l: "A" },
-            { x: triShape.x - r * 0.92, y: triShape.y + r * 0.68, l: "B" },
-            { x: triShape.x + r * 0.92, y: triShape.y + r * 0.68, l: "C" }
-          ];
-          layerBaseShapes.appendChild(createSvgEl("polygon", {
-            points: pts.map(p => `${p.x},${p.y}`).join(" "), fill: "rgba(5,150,105,0.05)",
-            stroke: isSel ? "#4f46e5" : "#065f46", "stroke-width": isSel ? "2.4" : "2",
-            class: "draggable-shape", "data-shape-id": triShape.id
-          }));
-          pts.forEach((p, idx) => {
-            layerPoints.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: 3.5, fill: "#065f46" }));
-            const t = createSvgEl("text", { x: p.x + (idx === 1 ? -14 : idx === 2 ? 10 : 0), y: p.y + (idx === 0 ? -10 : 16), "font-size": "15", "font-style": "italic", "font-weight": "700", "font-family": "Georgia, serif", fill: "#065f46" });
-            t.textContent = p.l; layerLabels.appendChild(t);
-          });
-        }
 
         const C = state.coords;
-        if (C.O && C.A) {
-          // 1. Stamped visual marks from completed recipes
+
+        // 1. Base Circle (O; R)
+        if (state.circle.drawn) {
+          layerBaseCircle.appendChild(createSvgEl("circle", {
+            cx: state.circle.cx, cy: state.circle.cy, r: state.circle.r,
+            fill: "none", stroke: "#1e3a8a", "stroke-width": "2"
+          }));
+          if (state.tool === "move") {
+            layerBaseCircle.appendChild(createSvgEl("circle", {
+              cx: state.circle.cx, cy: state.circle.cy, r: state.circle.r,
+              fill: "none", stroke: "transparent", "stroke-width": "14",
+              class: "circle-rim-drag", "data-drag-target": "circleRim"
+            }));
+          }
+        }
+
+        // 2. Stamped visual marks from completed recipes
+        if (C.O && C.A && isPointAOutside()) {
           Object.values(RECIPES).forEach(rec => {
             if (!isRecipeDone(rec.id) || !rec.mark) return;
             const m = rec.mark;
             if (m.type === "tick") {
-              m.segs.forEach(sk => {
-                const def = SEG_DEFS[sk];
-                if (def && C[def[0]] && C[def[1]]) layerMarks.appendChild(drawTicks(C[def[0]], C[def[1]], m.count, m.color));
-              });
+              m.segs.forEach(sk => { const d = SEG_DEFS[sk]; if (d && C[d[0]] && C[d[1]]) layerMarks.appendChild(drawTicks(C[d[0]], C[d[1]], m.count, m.color)); });
             } else if (m.type === "perpH") {
               layerMarks.appendChild(drawRightAngle(C.H, C.A, C.B, 10, "#059669"));
               layerMarks.appendChild(drawTicks(C.H, C.B, 3, "#059669"));
@@ -1841,18 +1763,10 @@
             } else if (m.type === "triShade") {
               m.tris.forEach((tri, i) => {
                 const pts = tri.map(k => C[k]).filter(Boolean);
-                if (pts.length === 3) {
-                  layerRegions.appendChild(createSvgEl("polygon", {
-                    points: pts.map(p => `${p.x},${p.y}`).join(" "),
-                    fill: m.colors[i] || "rgba(79,70,229,0.12)", stroke: "none", "pointer-events": "none"
-                  }));
-                }
+                if (pts.length === 3) layerRegions.appendChild(createSvgEl("polygon", { points: pts.map(p => `${p.x},${p.y}`).join(" "), fill: m.colors[i] || "rgba(79,70,229,0.12)", "pointer-events": "none" }));
               });
             } else if (m.type === "parallel") {
-              m.segs.forEach(sk => {
-                const def = SEG_DEFS[sk];
-                if (def && C[def[0]] && C[def[1]]) layerMarks.appendChild(drawParallelArrows(C[def[0]], C[def[1]], "#0284c7"));
-              });
+              m.segs.forEach(sk => { const d = SEG_DEFS[sk]; if (d && C[d[0]] && C[d[1]]) layerMarks.appendChild(drawParallelArrows(C[d[0]], C[d[1]], "#0284c7")); });
             } else if (m.type === "angleEOF") {
               layerMarks.appendChild(drawAngleArc(C.O, C.B, C.E, 20, "#7c3aed"));
               layerMarks.appendChild(drawAngleArc(C.O, C.E, C.M, 24, "#7c3aed"));
@@ -1869,152 +1783,78 @@
               t.textContent = "R√19"; layerMarks.appendChild(t);
             }
           });
+        }
 
-          // 2. Segments (with wide invisible hit targets in Craft mode)
+        // 3. Segments
+        if (C.O && C.A && isPointAOutside()) {
           state.revealedSegments.forEach(segKey => {
             const def = SEG_DEFS[segKey];
             if (!def) return;
             const p1 = C[def[0]], p2 = C[def[1]];
             if (!p1 || !p2) return;
             const tok = "seg:" + segKey;
-            const isSelected = state.craftSlots.includes(tok);
-
-            if (isSelected) {
-              layerHighlights.appendChild(createSvgEl("line", {
-                x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
-                stroke: "#f59e0b", "stroke-width": "9", "stroke-linecap": "round", opacity: "0.5", "pointer-events": "none"
-              }));
+            const isSel = state.craftSlots.includes(tok);
+            if (isSel) {
+              layerHighlights.appendChild(createSvgEl("line", { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: "#f59e0b", "stroke-width": "9", "stroke-linecap": "round", opacity: "0.5", "pointer-events": "none" }));
             }
-
             layerSegments.appendChild(createSvgEl("line", {
               x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
-              stroke: isSelected ? "#d97706" : def[2],
-              "stroke-width": isSelected ? def[3] + 1.4 : def[3],
-              "stroke-linecap": "round",
-              "pointer-events": "none"
+              stroke: isSel ? "#d97706" : def[2], "stroke-width": isSel ? def[3] + 1.4 : def[3], "stroke-linecap": "round", "pointer-events": "none"
             }));
-
-            if (state.mode === "craft") {
-              const hit = createSvgEl("line", {
-                x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
-                stroke: "transparent", "stroke-width": "16",
-                class: "craft-clickable", "data-craft-token": tok
-              });
-              hit.addEventListener("mouseenter", () => {
-                state.hoverHighlight = { segs: [segKey] };
-                renderHighlightsOnly();
-              });
-              hit.addEventListener("mouseleave", () => {
-                state.hoverHighlight = null;
-                renderHighlightsOnly();
-              });
+            if (state.tool === "craft") {
+              const hit = createSvgEl("line", { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: "transparent", "stroke-width": "16", class: "craft-clickable", "data-craft-token": tok });
+              hit.addEventListener("mouseenter", () => { state.hoverHighlight = { segs: [segKey] }; renderHighlightsOnly(); });
+              hit.addEventListener("mouseleave", () => { state.hoverHighlight = null; renderHighlightsOnly(); });
               layerSegments.appendChild(hit);
             }
           });
 
-          // 3. Snap hints in Draw mode
-          const pending = getPendingDrawSteps(state.activeNodeId);
-          if (state.mode === "draw" && pending.length > 0 && state.showSnapHints) {
-            const step = pending[0], pFrom = C[step.from], pTo = C[step.to];
-            if (pFrom && pTo) {
-              layerSnapHints.appendChild(createSvgEl("line", { x1: pFrom.x, y1: pFrom.y, x2: pTo.x, y2: pTo.y, stroke: "#f59e0b", "stroke-width": "1.6", "stroke-dasharray": "5 5" }));
-              layerSnapHints.appendChild(createSvgEl("circle", { cx: pTo.x, cy: pTo.y, r: 16, fill: "rgba(245,158,11,0.16)", stroke: "#f59e0b", "stroke-width": "1.5", "stroke-dasharray": "3 3" }));
-            }
-          }
-
-          // 4. Points & labels
-          const labelOffsets = { O: [10, 5], A: [-18, 5], B: [-4, -12], C: [-4, 18], H: [-16, 16], D: [10, 14], M: [-16, -6], E: [-4, -12], F: [-4, 18] };
-          state.revealedPoints.forEach(pk => {
-            const p = C[pk];
-            if (!p) return;
-            const tok = "pt:" + pk;
-            const isSelected = state.craftSlots.includes(tok);
-            const isA = pk === "A", isO = pk === "O";
-            const fill = isSelected ? "#d97706" : (isA ? "#dc2626" : "#0f172a");
-
-            if (isSelected) {
-              layerHighlights.appendChild(createSvgEl("circle", {
-                cx: p.x, cy: p.y, r: 13, fill: "rgba(245,158,11,0.28)", stroke: "#d97706", "stroke-width": "2", "pointer-events": "none"
-              }));
-            }
-
-            if (state.mode === "craft") {
-              const hitPt = createSvgEl("circle", {
-                cx: p.x, cy: p.y, r: 15, fill: "transparent",
-                class: "craft-clickable", "data-craft-token": tok
-              });
-              layerPoints.appendChild(hitPt);
-            } else if (isA || isO) {
-              layerPoints.appendChild(createSvgEl("circle", {
-                cx: p.x, cy: p.y, r: 14, fill: "transparent",
-                class: "draggable-shape", "data-shape-id": isA ? "point_A" : "circle_O"
-              }));
-            }
-
-            layerPoints.appendChild(createSvgEl("circle", {
-              cx: p.x, cy: p.y, r: isA ? 5.5 : 4.2, fill: fill, stroke: "#fff", "stroke-width": "1.2", "pointer-events": "none"
-            }));
-
-            const off = labelOffsets[pk] || [8, -8];
-            const lbl = createSvgEl("text", {
-              x: p.x + off[0], y: p.y + off[1],
-              "font-size": "16", "font-style": "italic", "font-weight": "700",
-              "font-family": "Georgia, serif", fill: fill, "pointer-events": "none"
-            });
-            lbl.textContent = pk;
-            layerLabels.appendChild(lbl);
-          });
-
-          // 5. Render active hints / hover highlights
-          renderHighlightsOnly();
-        } else {
-          if (cShape && cShape.placed) {
-            layerPoints.appendChild(createSvgEl("circle", { cx: cShape.x, cy: cShape.y, r: 4, fill: "#0f172a" }));
-            const t = createSvgEl("text", { x: cShape.x + 10, y: cShape.y + 5, "font-size": "16", "font-style": "italic", "font-weight": "700", "font-family": "Georgia, serif", fill: "#0f172a" });
-            t.textContent = "O"; layerLabels.appendChild(t);
-          }
-          const aShape = getShape("point_A");
-          if (aShape && aShape.placed) {
-            layerPoints.appendChild(createSvgEl("circle", { cx: aShape.x, cy: aShape.y, r: 14, fill: "transparent", class: "draggable-shape", "data-shape-id": "point_A" }));
-            layerPoints.appendChild(createSvgEl("circle", { cx: aShape.x, cy: aShape.y, r: 5.5, fill: "#dc2626", stroke: "#fff", "stroke-width": "1.2" }));
-            const t = createSvgEl("text", { x: aShape.x - 18, y: aShape.y + 5, "font-size": "16", "font-style": "italic", "font-weight": "700", "font-family": "Georgia, serif", fill: "#dc2626" });
-            t.textContent = "A"; layerLabels.appendChild(t);
-          }
-        }
-
-        // Transform handles
-        if (state.transformOn) {
-          let target = state.selectedShapeId ? getShape(state.selectedShapeId) : null;
-          if (!target || !target.placed || target.kind === "pointA") {
-            target = state.shapes.find(s => s.placed && (s.kind === "circle" || s.kind === "triangle"));
-          }
-          if (target && target.placed) {
-            const padBox = 6, x1 = target.x - target.r - padBox, y1 = target.y - target.r - padBox, w = (target.r + padBox) * 2;
-            layerTransform.appendChild(createSvgEl("rect", { x: x1, y: y1, width: w, height: w, fill: "none", stroke: "#0284c7", "stroke-width": "1.5", "stroke-dasharray": "5 4", "pointer-events": "none" }));
-            const badge = createSvgEl("text", { x: target.x, y: y1 - 8, "font-size": "11.5", "font-weight": "700", fill: "#0284c7", "text-anchor": "middle" });
-            badge.textContent = target.shortLabel + " | R = " + Math.round(target.r) + "px (kéo góc để resize)";
-            layerTransform.appendChild(badge);
-            [
-              { id: "tl", cx: x1, cy: y1 }, { id: "tr", cx: x1 + w, cy: y1 },
-              { id: "bl", cx: x1, cy: y1 + w }, { id: "br", cx: x1 + w, cy: y1 + w }
-            ].forEach(c => {
-              layerTransform.appendChild(createSvgEl("rect", {
-                x: c.cx - 6, y: c.cy - 6, width: 12, height: 12, rx: 2,
-                fill: "#fff", stroke: "#0284c7", "stroke-width": "2.2",
-                class: "resize-handle " + c.id, "data-resize-shape": target.id
-              }));
+          // Optional geometric landmark hints
+          if (state.showSnapHints && (state.tool === "ruler" || state.tool === "point")) {
+            getSnapPointCandidates(null).filter(c => c.hidden).forEach(cand => {
+              layerSnapHints.appendChild(createSvgEl("circle", { cx: cand.x, cy: cand.y, r: 12, fill: "rgba(245,158,11,0.16)", stroke: "#f59e0b", "stroke-width": "1.5", "stroke-dasharray": "3 3" }));
+              const t = createSvgEl("text", { x: cand.x, y: cand.y - 16, "font-size": "10.5", "font-weight": "700", fill: "#b45309", "text-anchor": "middle" });
+              t.textContent = cand.tag; layerSnapHints.appendChild(t);
             });
           }
         }
+
+        // 4. Points & Labels
+        const labelOffsets = { O: [10, 5], A: [-18, 5], B: [-4, -12], C: [-4, 18], H: [-16, 16], D: [10, 14], M: [-16, -6], E: [-4, -12], F: [-4, 18] };
+        state.revealedPoints.forEach(pk => {
+          const p = C[pk];
+          if (!p) return;
+          const tok = "pt:" + pk;
+          const isSel = state.craftSlots.includes(tok);
+          const isFree = pk === "O" || pk === "A" || pk === "M";
+          const fill = isSel ? "#d97706" : (pk === "A" ? "#dc2626" : "#0f172a");
+
+          if (isSel) {
+            layerHighlights.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: 13, fill: "rgba(245,158,11,0.28)", stroke: "#d97706", "stroke-width": "2", "pointer-events": "none" }));
+          }
+          if (state.tool === "craft") {
+            layerPoints.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: 15, fill: "transparent", class: "craft-clickable", "data-craft-token": tok }));
+          } else if (isFree && (state.tool === "move" || state.tool === "point")) {
+            layerPoints.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: 15, fill: "transparent", class: "draggable-pt", "data-drag-target": "pt_" + pk }));
+          }
+          layerPoints.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: isFree ? 5.2 : 4.2, fill, stroke: "#fff", "stroke-width": "1.3", "pointer-events": "none" }));
+          const off = labelOffsets[pk] || [8, -8];
+          const lbl = createSvgEl("text", { x: p.x + off[0], y: p.y + off[1], "font-size": "16", "font-style": "italic", "font-weight": "700", "font-family": "Georgia, serif", fill, "pointer-events": "none" });
+          lbl.textContent = pk;
+          layerLabels.appendChild(lbl);
+        });
+
+        renderHighlightsOnly();
+        renderLivePreview();
       }
 
       function renderHighlightsOnly() {
-        // Re-render dynamic hover/hint highlights cleanly without full DOM rebuild
         Array.from(layerHighlights.querySelectorAll(".dyn-hl")).forEach(el => el.remove());
         Array.from(layerRegions.querySelectorAll(".dyn-hl")).forEach(el => el.remove());
+        const C = state.coords;
+        if (!C.O) return;
         const addSpec = (spec, color, pulse) => {
-          if (!spec || !state.coords.O) return;
-          const C = state.coords;
+          if (!spec) return;
           if (spec.tris) {
             spec.tris.forEach((tri, i) => {
               const pts = tri.map(k => C[k]).filter(Boolean);
@@ -2030,10 +1870,10 @@
           }
           if (spec.segs) {
             spec.segs.forEach(sk => {
-              const def = SEG_DEFS[sk];
-              if (!def || !C[def[0]] || !C[def[1]]) return;
+              const d = SEG_DEFS[sk];
+              if (!d || !C[d[0]] || !C[d[1]]) return;
               layerHighlights.appendChild(createSvgEl("line", {
-                x1: C[def[0]].x, y1: C[def[0]].y, x2: C[def[1]].x, y2: C[def[1]].y,
+                x1: C[d[0]].x, y1: C[d[0]].y, x2: C[d[1]].x, y2: C[d[1]].y,
                 stroke: color || "#4f46e5", "stroke-width": "8", "stroke-linecap": "round", opacity: "0.42",
                 class: "dyn-hl" + (pulse ? " svg-hint-pulse" : ""), "pointer-events": "none"
               }));
@@ -2050,232 +1890,299 @@
             });
           }
         };
-
-        if (state.hintTargetOn) {
-          const node = NODES[state.activeNodeId];
-          if (node && node.targetHighlight) addSpec(node.targetHighlight, "#4f46e5", false);
-        }
+        if (state.hintTargetOn && NODES[state.activeNodeId]) addSpec(NODES[state.activeNodeId].targetHighlight, "#4f46e5", false);
         if (state.hintPairTokens) {
           const segs = [], pts = [];
-          state.hintPairTokens.forEach(tok => {
-            if (tok.startsWith("seg:")) segs.push(tok.slice(4));
-            else if (tok.startsWith("pt:")) pts.push(tok.slice(3));
-          });
+          state.hintPairTokens.forEach(tok => { if (tok.startsWith("seg:")) segs.push(tok.slice(4)); else if (tok.startsWith("pt:")) pts.push(tok.slice(3)); });
           addSpec({ segs, pts }, "#f59e0b", true);
         }
-        if (state.hoverHighlight) {
-          addSpec(state.hoverHighlight, "#4f46e5", false);
+        if (state.hoverHighlight) addSpec(state.hoverHighlight, "#4f46e5", false);
+      }
+
+      function renderLivePreview() {
+        layerLivePreview.innerHTML = "";
+        layerGridCursor.innerHTML = "";
+
+        // 1. Compass click-1 -> drag -> click-2 preview
+        if (state.compassDraft) {
+          const cd = state.compassDraft;
+          layerLivePreview.appendChild(createSvgEl("circle", {
+            cx: cd.cx, cy: cd.cy, r: Math.max(14, cd.r),
+            fill: "rgba(79,70,229,0.06)", stroke: "#4f46e5", "stroke-width": "2", "stroke-dasharray": "6 4"
+          }));
+          layerLivePreview.appendChild(createSvgEl("line", {
+            x1: cd.cx, y1: cd.cy, x2: cd.snapX, y2: cd.snapY,
+            stroke: "#4f46e5", "stroke-width": "1.5", "stroke-dasharray": "4 3"
+          }));
+          layerLivePreview.appendChild(createSvgEl("circle", { cx: cd.cx, cy: cd.cy, r: 5, fill: "#4f46e5" }));
+          layerLivePreview.appendChild(createSvgEl("circle", { cx: cd.snapX, cy: cd.snapY, r: 5, fill: "#059669", stroke: "#fff", "stroke-width": "1.5" }));
+          const rCells = (cd.r / GRID).toFixed(1).replace(/\.0$/, "");
+          const lbl = createSvgEl("text", {
+            x: (cd.cx + cd.snapX) / 2, y: (cd.cy + cd.snapY) / 2 - 10,
+            "font-size": "12", "font-weight": "700", fill: "#4f46e5", "text-anchor": "middle"
+          });
+          lbl.textContent = `R = ${rCells} ô (${Math.round(cd.r)}px) - Click lần 2 để chốt`;
+          layerLivePreview.appendChild(lbl);
+        }
+
+        // 2. Ruler line preview with smart magnetic snap badge
+        if (state.rulerDraft) {
+          const rd = state.rulerDraft;
+          const endX = rd.snapTarget ? rd.snapTarget.x : rd.curX;
+          const endY = rd.snapTarget ? rd.snapTarget.y : rd.curY;
+          layerLivePreview.appendChild(createSvgEl("line", {
+            x1: rd.fromPt.x, y1: rd.fromPt.y, x2: endX, y2: endY,
+            stroke: rd.snapTarget ? "#059669" : "#4f46e5",
+            "stroke-width": rd.snapTarget ? "2.6" : "2",
+            "stroke-dasharray": rd.snapTarget ? "none" : "6 4"
+          }));
+          if (rd.snapTarget) {
+            layerLivePreview.appendChild(createSvgEl("circle", {
+              cx: endX, cy: endY, r: 10, fill: "rgba(5,150,105,0.22)", stroke: "#059669", "stroke-width": "2"
+            }));
+            const tag = createSvgEl("text", {
+              x: endX, y: endY - 15, "font-size": "11.5", "font-weight": "700", fill: "#065f46", "text-anchor": "middle"
+            });
+            tag.textContent = rd.snapTarget.tag;
+            layerLivePreview.appendChild(tag);
+          }
+        }
+
+        // 3. Grid snap cursor indicator
+        if (state.hoverPaperPt && (state.tool === "compass" || state.tool === "point") && !state.drag) {
+          const hp = state.hoverPaperPt;
+          if (hp.x >= PAPER.safe.left - 8 && hp.x <= PAPER.safe.right + 8 && hp.y >= PAPER.safe.top - 8 && hp.y <= PAPER.safe.bottom + 8) {
+            layerGridCursor.appendChild(createSvgEl("circle", {
+              cx: hp.x, cy: hp.y, r: 5.5, fill: "rgba(79,70,229,0.18)", stroke: "#4f46e5", "stroke-width": "1.5", "pointer-events": "none"
+            }));
+          }
         }
       }
 
       /* =========================================================
-         9. POINTER INTERACTION
+         10. POINTER INTERACTIONS (COMPASS, POINT, RULER, MOVE, CRAFT, PAN)
       ========================================================= */
       let spaceHeld = false;
       window.addEventListener("keydown", e => {
         if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT") return;
         if (e.code === "Space") { spaceHeld = true; paperViewport.classList.add("pan-mode"); }
-        if (e.key === "t" || e.key === "T") toggleTransform();
-        if (e.key === "m" || e.key === "M") setMode("move");
-        if (e.key === "d" || e.key === "D") setMode("draw");
-        if (e.key === "c" || e.key === "C") setMode("craft");
+        if (e.key === "Escape") { state.compassDraft = null; state.rulerDraft = null; renderLivePreview(); }
+        if (e.key === "o" || e.key === "O") setTool("compass");
+        if (e.key === "p" || e.key === "P") setTool("point");
+        if (e.key === "l" || e.key === "L") setTool("ruler");
+        if (e.key === "v" || e.key === "V") setTool("move");
+        if (e.key === "c" || e.key === "C") setTool("craft");
       });
       window.addEventListener("keyup", e => {
         if (e.code === "Space") { spaceHeld = false; paperViewport.classList.remove("pan-mode"); }
       });
 
-      function completeDrawStep(step) {
-        state.completedSteps.add(step.id);
-        (step.revealPoints || []).forEach(p => state.revealedPoints.add(p));
-        (step.revealSegments || []).forEach(s => state.revealedSegments.add(s));
-        const rem = getPendingDrawSteps(state.activeNodeId);
-        if (rem.length === 0) {
-          setMode("craft");
-          showToast("Đã vẽ xong Pha 1! Chuyển sang Suy luận (Ghép): click trực tiếp lên hình.");
-        } else {
-          showToast("Đã dựng: " + step.label);
-          renderAll();
-        }
-      }
-
       paperViewport.addEventListener("pointerdown", function (e) {
         if (e.target.closest && (e.target.closest(".craft-dock") || e.target.closest(".zoom-hud") || e.target.closest(".layout-hud"))) return;
 
-        if (e.button === 1 || spaceHeld || state.mode === "pan") {
+        if (e.button === 1 || spaceHeld || state.tool === "pan") {
           state.drag = { type: "pan", startX: e.clientX, startY: e.clientY, origTx: state.view.tx, origTy: state.view.ty };
           paperViewport.classList.add("panning");
           paperViewport.setPointerCapture(e.pointerId);
           return;
         }
 
-        const pt = clientToPaper(e.clientX, e.clientY);
+        const raw = clientToPaper(e.clientX, e.clientY);
+        const snapped = snapToGrid(raw.x, raw.y);
 
-        // 1. Craft click on segment or point
-        if (state.mode === "craft") {
-          const craftEl = e.target.closest ? e.target.closest("[data-craft-token]") : null;
-          if (craftEl) {
-            toggleCraftToken(craftEl.getAttribute("data-craft-token"));
-            return;
-          }
+        // 1. CRAFT MODE
+        if (state.tool === "craft") {
+          const el = e.target.closest ? e.target.closest("[data-craft-token]") : null;
+          if (el) toggleCraftToken(el.getAttribute("data-craft-token"));
+          return;
         }
 
-        // 2. Resize handle
-        const resizeEl = e.target.closest ? e.target.closest("[data-resize-shape]") : null;
-        if (resizeEl) {
-          const sid = resizeEl.getAttribute("data-resize-shape");
-          state.selectedShapeId = sid;
-          state.drag = { type: "resize", shapeId: sid };
+        // 2. COMPASS TOOL (Click 1 center O -> drag -> Click 2 lock R)
+        if (state.tool === "compass") {
+          if (raw.x < PAPER.marginX) return;
+          if (!state.compassDraft) {
+            state.compassDraft = { cx: snapped.x, cy: snapped.y, r: GRID * 3, snapX: snapped.x + GRID * 3, snapY: snapped.y };
+            showToast("Đã đặt tâm O. Kéo chuột ra chọn bán kính (snap ô ly) rồi click lần 2 để chốt.");
+            renderLivePreview();
+          } else {
+            const r = Math.hypot(snapped.x - state.compassDraft.cx, snapped.y - state.compassDraft.cy);
+            const finalR = Math.max(GRID * 1.5, Math.min(GRID * 7, r));
+            state.circle = { drawn: true, cx: state.compassDraft.cx, cy: state.compassDraft.cy, r: finalR };
+            state.revealedPoints.add("O");
+            state.compassDraft = null;
+            showToast(`Đã vẽ đường tròn (O; R) với R = ${(finalR / GRID).toFixed(1)} ô!`);
+            if (!state.pointA.placed) setTool("point");
+            else renderAll();
+          }
+          return;
+        }
+
+        // 3. MOVE TOOL (or dragging existing free point in Point mode)
+        const dragEl = e.target.closest ? e.target.closest("[data-drag-target]") : null;
+        if (dragEl && (state.tool === "move" || state.tool === "point")) {
+          const target = dragEl.getAttribute("data-drag-target");
+          state.drag = { type: "dragGeom", target };
           paperViewport.setPointerCapture(e.pointerId);
           return;
         }
 
-        // 3. Pool card in left margin
-        const poolEl = e.target.closest ? e.target.closest("[data-pool-id]") : null;
-        if (poolEl) {
-          const sid = poolEl.getAttribute("data-pool-id");
-          const shape = getShape(sid);
-          if (shape) {
-            if (shape.placed) {
-              state.selectedShapeId = sid;
-              showToast(shape.shortLabel + " đã ở trên giấy.");
+        // 4. POINT TOOL
+        if (state.tool === "point") {
+          if (raw.x < PAPER.marginX) return;
+          // If A is already placed and circle + B, C exist, allow placing M on minor arc BC
+          if (state.pointA.placed && state.circle.drawn && hasSeg("AB") && hasSeg("AC")) {
+            const distToRim = Math.abs(Math.hypot(raw.x - state.circle.cx, raw.y - state.circle.cy) - state.circle.r);
+            if (distToRim < 24) {
+              state.revealedPoints.add("M");
+              showToast("Đã chấm điểm M trên cung nhỏ BC! Dùng Thước kẻ (L) kẻ tiếp tuyến ME, MF.");
               renderAll();
               return;
             }
-            state.drag = { type: "pool", shapeId: sid, curX: pt.x, curY: pt.y };
-            paperViewport.setPointerCapture(e.pointerId);
-            return;
           }
-        }
-
-        // 4. Draw (Snap) mode
-        if (state.mode === "draw") {
-          const pending = getPendingDrawSteps(state.activeNodeId);
-          if (pending.length === 0) {
-            setMode("craft");
-            showToast("Đã vẽ đủ nét! Chuyển sang Suy luận (Ghép).");
-            return;
-          }
-          const step = pending[0], pFrom = state.coords[step.from], pTo = state.coords[step.to];
-          if (!pFrom || !pTo) { showToast("Hãy kéo (O; R) và điểm A vào giấy trước."); return; }
-          if (Math.hypot(pt.x - pFrom.x, pt.y - pFrom.y) < 28) {
-            state.drag = { type: "draw", step, anchor: pFrom, target: pTo, curX: pt.x, curY: pt.y };
-            paperViewport.setPointerCapture(e.pointerId);
-            return;
-          } else if (Math.hypot(pt.x - pTo.x, pt.y - pTo.y) < 28 && state.revealedPoints.has(step.to)) {
-            state.drag = { type: "draw", step, anchor: pTo, target: pFrom, curX: pt.x, curY: pt.y };
-            paperViewport.setPointerCapture(e.pointerId);
-            return;
+          // Place or move A
+          state.pointA = { placed: true, x: snapped.x, y: snapped.y };
+          state.revealedPoints.add("A");
+          if (state.circle.drawn && !isPointAOutside()) {
+            showToast("Điểm A đang nằm trong (O; R)! Hãy chấm lại hoặc kéo A ra ngoài đường tròn.");
           } else {
-            showToast("Kéo từ điểm " + step.from + " để dựng: " + step.label);
-            return;
+            showToast("Đã chấm điểm A trên giao điểm ô ly! Dùng Thước kẻ (L) để kẻ tiếp tuyến AB, AC.");
           }
+          renderAll();
+          return;
         }
 
-        // 5. Move placed shape
-        const shapeEl = e.target.closest ? e.target.closest("[data-shape-id]") : null;
-        if (shapeEl) {
-          const sid = shapeEl.getAttribute("data-shape-id");
-          const shape = getShape(sid);
-          if (shape && shape.placed) {
-            state.selectedShapeId = sid;
-            state.drag = { type: "moveShape", shapeId: sid, offsetX: pt.x - shape.x, offsetY: pt.y - shape.y };
-            paperViewport.setPointerCapture(e.pointerId);
-            renderAll();
+        // 5. RULER TOOL (Click-drag OR Click-click)
+        if (state.tool === "ruler") {
+          if (!state.circle.drawn || !state.pointA.placed || !isPointAOutside()) {
+            showToast("Hãy vẽ đường tròn (O; R) và chấm điểm A nằm ngoài (O) trước.");
+            return;
           }
+          const cands = getSnapPointCandidates(null);
+          // If already started click-click draft
+          if (state.rulerDraft) {
+            const rd = state.rulerDraft;
+            if (rd.snapTarget && rd.snapTarget.key !== rd.fromKey) {
+              commitRulerSegment(rd.fromKey, rd.snapTarget.key);
+            } else {
+              showToast("Chưa chạm điểm đích hợp lệ. Hãy rê sát điểm hoặc bật Gợi ý điểm.");
+            }
+            state.rulerDraft = null;
+            renderLivePreview();
+            return;
+          }
+          // Pick starting point
+          let best = null, bestD = 26;
+          cands.filter(c => !c.hidden).forEach(c => {
+            const d = Math.hypot(raw.x - c.x, raw.y - c.y);
+            if (d < bestD) { bestD = d; best = c; }
+          });
+          if (!best) {
+            showToast("Hãy click vào 1 điểm đã có (O, A, B, C...) để bắt đầu kẻ đoạn thẳng.");
+            return;
+          }
+          state.rulerDraft = { fromKey: best.key, fromPt: { x: best.x, y: best.y }, curX: raw.x, curY: raw.y, snapTarget: null, downTime: Date.now() };
+          state.drag = { type: "rulerDrag", startX: raw.x, startY: raw.y };
+          paperViewport.setPointerCapture(e.pointerId);
+          renderLivePreview();
         }
       });
 
       paperViewport.addEventListener("pointermove", function (e) {
-        if (!state.drag) return;
-        const d = state.drag;
-        if (d.type === "pan") {
-          state.view.tx = d.origTx + (e.clientX - d.startX);
-          state.view.ty = d.origTy + (e.clientY - d.startY);
+        const raw = clientToPaper(e.clientX, e.clientY);
+        const snapped = snapToGrid(raw.x, raw.y);
+        state.hoverPaperPt = snapped;
+
+        if (state.drag && state.drag.type === "pan") {
+          state.view.tx = state.drag.origTx + (e.clientX - state.drag.startX);
+          state.view.ty = state.drag.origTy + (e.clientY - state.drag.startY);
           applyViewTransform();
           return;
         }
-        const pt = clientToPaper(e.clientX, e.clientY);
-        if (d.type === "pool") {
-          d.curX = pt.x; d.curY = pt.y;
-          renderPoolDragGhost(d);
-        } else if (d.type === "moveShape") {
-          const shape = getShape(d.shapeId);
-          if (!shape) return;
-          shape.x = Math.max(PAPER.marginX + 18, Math.min(PAPER.w - 18, pt.x - d.offsetX));
-          shape.y = Math.max(PAPER.headerY + 18, Math.min(PAPER.h - 18, pt.y - d.offsetY));
-          renderAll();
-        } else if (d.type === "resize") {
-          const shape = getShape(d.shapeId);
-          if (!shape) return;
-          shape.r = Math.max(36, Math.min(230, Math.hypot(pt.x - shape.x, pt.y - shape.y) / Math.SQRT2));
-          renderAll();
-        } else if (d.type === "draw") {
-          d.curX = pt.x; d.curY = pt.y;
-          const snapped = Math.hypot(pt.x - d.target.x, pt.y - d.target.y) < 22;
-          layerLiveDraw.innerHTML = "";
-          layerLiveDraw.appendChild(createSvgEl("line", {
-            x1: d.anchor.x, y1: d.anchor.y, x2: snapped ? d.target.x : pt.x, y2: snapped ? d.target.y : pt.y,
-            stroke: snapped ? "#059669" : "#4f46e5", "stroke-width": snapped ? "2.6" : "2",
-            "stroke-dasharray": snapped ? "none" : "6 4"
-          }));
-          if (snapped) {
-            layerLiveDraw.appendChild(createSvgEl("circle", { cx: d.target.x, cy: d.target.y, r: 10, fill: "rgba(5,150,105,0.22)", stroke: "#059669", "stroke-width": "2" }));
+
+        if (state.compassDraft) {
+          const r = Math.hypot(snapped.x - state.compassDraft.cx, snapped.y - state.compassDraft.cy);
+          state.compassDraft.r = Math.max(GRID, Math.min(GRID * 7, r));
+          state.compassDraft.snapX = snapped.x;
+          state.compassDraft.snapY = snapped.y;
+          renderLivePreview();
+          return;
+        }
+
+        if (state.drag && state.drag.type === "dragGeom") {
+          const t = state.drag.target;
+          if (t === "pt_O") {
+            state.circle.cx = snapped.x;
+            state.circle.cy = snapped.y;
+          } else if (t === "pt_A") {
+            state.pointA.x = snapped.x;
+            state.pointA.y = snapped.y;
+          } else if (t === "circleRim") {
+            const dist = Math.hypot(snapped.x - state.circle.cx, snapped.y - state.circle.cy);
+            state.circle.r = Math.max(GRID * 1.5, Math.min(GRID * 7, dist));
+          } else if (t === "pt_M" && state.coords.O && state.coords.A) {
+            const alpha = Math.atan2(state.coords.A.y - state.coords.O.y, state.coords.A.x - state.coords.O.x);
+            const theta = Math.acos(Math.min(0.985, state.circle.r / state.coords.d));
+            let ang = Math.atan2(raw.y - state.coords.O.y, raw.x - state.coords.O.x) - alpha;
+            while (ang > Math.PI) ang -= 2 * Math.PI;
+            while (ang < -Math.PI) ang += 2 * Math.PI;
+            state.angleMFrac = Math.max(-0.78, Math.min(0.78, ang / theta));
           }
+          renderAll();
+          return;
+        }
+
+        if (state.rulerDraft) {
+          const rd = state.rulerDraft;
+          rd.curX = raw.x; rd.curY = raw.y;
+          const cands = getSnapPointCandidates(rd.fromKey);
+          let best = null, bestD = 26;
+          cands.forEach(c => {
+            const d = Math.hypot(raw.x - c.x, raw.y - c.y);
+            if (d < bestD) { bestD = d; best = c; }
+          });
+          rd.snapTarget = best;
+          renderLivePreview();
+          return;
+        }
+
+        if (state.tool === "compass" || state.tool === "point") {
+          renderLivePreview();
         }
       });
 
-      function endDrag() {
+      function endPointer(e) {
         if (!state.drag) return;
         const d = state.drag;
         state.drag = null;
         paperViewport.classList.remove("panning");
-        layerDragGhost.innerHTML = "";
-        layerLiveDraw.innerHTML = "";
-        if (d.type === "pool") {
-          const shape = getShape(d.shapeId);
-          if (shape && d.curX > PAPER.marginX + 10) {
-            shape.placed = true;
-            shape.x = Math.max(PAPER.marginX + 40, Math.min(PAPER.w - 40, d.curX));
-            shape.y = Math.max(PAPER.headerY + 40, Math.min(PAPER.h - 40, d.curY));
-            state.selectedShapeId = shape.id;
-            showToast("Đã đặt " + shape.shortLabel + "! Bật Transform (T) để chỉnh cỡ.");
+
+        if (d.type === "rulerDrag" && state.rulerDraft) {
+          const raw = clientToPaper(e.clientX, e.clientY);
+          const moved = Math.hypot(raw.x - d.startX, raw.y - d.startY);
+          if (moved > 18) {
+            // Drag-and-release mode
+            if (state.rulerDraft.snapTarget) {
+              commitRulerSegment(state.rulerDraft.fromKey, state.rulerDraft.snapTarget.key);
+            } else {
+              showToast("Chưa hút vào điểm đích. Kéo sát tiếp điểm/điểm cần nối hoặc bật Gợi ý điểm.");
+            }
+            state.rulerDraft = null;
+            renderLivePreview();
           }
-          renderAll();
-        } else if (d.type === "draw") {
-          if (Math.hypot(d.curX - d.target.x, d.curY - d.target.y) < 24) {
-            completeDrawStep(d.step);
-          } else {
-            showToast("Chưa chạm vùng snap. Thử kéo sát hơn hoặc bật Gợi ý Snap.");
-          }
+          // If moved <= 18px, keep rulerDraft active for click-click workflow!
         }
       }
 
-      paperViewport.addEventListener("pointerup", endDrag);
-      paperViewport.addEventListener("pointercancel", endDrag);
-
-      function renderPoolDragGhost(d) {
-        layerDragGhost.innerHTML = "";
-        const shape = getShape(d.shapeId);
-        if (!shape) return;
-        const inside = d.curX > PAPER.marginX + 10, color = inside ? "#4f46e5" : "#94a3b8";
-        if (shape.kind === "circle") {
-          layerDragGhost.appendChild(createSvgEl("circle", { cx: d.curX, cy: d.curY, r: inside ? shape.r : 28, fill: "rgba(79,70,229,0.08)", stroke: color, "stroke-width": "2", "stroke-dasharray": "6 4" }));
-        } else if (shape.kind === "pointA") {
-          layerDragGhost.appendChild(createSvgEl("circle", { cx: d.curX, cy: d.curY, r: 7, fill: "#dc2626", opacity: "0.8" }));
-        } else if (shape.kind === "triangle") {
-          const r = inside ? shape.r : 30;
-          layerDragGhost.appendChild(createSvgEl("polygon", { points: `${d.curX},${d.curY - r * 0.85} ${d.curX - r * 0.9},${d.curY + r * 0.68} ${d.curX + r * 0.9},${d.curY + r * 0.68}`, fill: "rgba(5,150,105,0.1)", stroke: color, "stroke-width": "2", "stroke-dasharray": "6 4" }));
-        }
-      }
+      paperViewport.addEventListener("pointerup", endPointer);
+      paperViewport.addEventListener("pointercancel", endPointer);
 
       /* =========================================================
-         10. UI PANELS RENDERING
+         11. RIGHT PANEL & HUD RENDERING
       ========================================================= */
       function isNodeAllowed(id) {
         const n = NODES[id];
         return n && n.tags.every(t => state.allowedTags.has(t));
       }
-
       function isNodeUnlocked(id) {
         const n = NODES[id];
         if (!n || !isNodeAllowed(id)) return false;
@@ -2302,12 +2209,7 @@
               state.matchedRecipeId = null;
               state.hintTargetOn = false;
               state.hintPairTokens = null;
-              const remDraw = getPendingDrawSteps(n.id);
-              if (state.coords.O && state.coords.A) {
-                setMode(remDraw.length > 0 ? "draw" : "craft");
-              } else {
-                renderAll();
-              }
+              renderAll();
             };
             row.appendChild(btn);
           });
@@ -2316,10 +2218,9 @@
       }
 
       function renderCraftDock() {
-        const show = state.mode === "craft" && Boolean(state.coords.O && state.coords.A);
+        const show = state.tool === "craft" && state.circle.drawn && state.pointA.placed && isPointAOutside();
         craftDock.classList.toggle("visible", show);
         if (!show) return;
-
         const s0 = state.craftSlots[0], s1 = state.craftSlots[1];
         craftSlot0.textContent = s0 ? tokenDisplayName(s0) : "Ô 1: Click hình / dữ kiện";
         craftSlot0.classList.toggle("filled", Boolean(s0));
@@ -2353,7 +2254,6 @@
         document.getElementById("trainerNodeTitle").textContent = node.shortTitle;
         document.getElementById("trainerQuestion").textContent = node.question;
 
-        // Hoverable clue chips
         const clueRow = document.getElementById("clueChipsRow");
         clueRow.innerHTML = "";
         (node.clues || []).forEach(cl => {
@@ -2365,45 +2265,28 @@
           clueRow.appendChild(chip);
         });
 
-        // Draw steps
-        const drawList = document.getElementById("drawStepsList");
-        drawList.innerHTML = "";
-        (node.drawSteps || []).forEach(st => {
-          const done = state.completedSteps.has(st.id);
-          const div = document.createElement("div");
-          div.className = "step-item" + (done ? " done" : "");
-          div.textContent = (done ? "✓ " : "○ ") + st.label;
-          drawList.appendChild(div);
-        });
-
-        // Recipe progress checklist
         const recList = document.getElementById("recipeProgressList");
         recList.innerHTML = "";
         const nextRec = getNextPendingRecipe(node.id);
         (node.recipeIds || []).forEach((rid, idx) => {
-          const rec = RECIPES[rid];
-          const done = isRecipeDone(rid);
-          const isNext = nextRec && nextRec.id === rid;
+          const rec = RECIPES[rid], done = isRecipeDone(rid), isNext = nextRec && nextRec.id === rid;
           const row = document.createElement("div");
           row.className = "recipe-row" + (done ? " done" : isNext ? " next" : "");
           row.innerHTML = `<span><b>Bước ${idx + 1}:</b> ${done ? FACT_DEFS[rec.unlockFact].label : rec.goalText}</span><span>${done ? "✓" : isNext ? "Đang ghép" : "..."}</span>`;
           recList.appendChild(row);
         });
 
-        // Proof output
         const proofSec = document.getElementById("trainerProofSection");
-        const solved = state.solvedNodes.has(node.id);
-        if (solved) {
+        if (state.solvedNodes.has(node.id)) {
           proofSec.style.display = "block";
           document.getElementById("proofList").innerHTML = node.proof.map(p => `<li>${p}</li>`).join("");
         } else {
           proofSec.style.display = "none";
         }
 
-        // Clickable Fact Inventory
         const invList = document.getElementById("inventoryList");
         if (state.unlockedFacts.length === 0) {
-          invList.innerHTML = `<span style="font-size:11.5px; color:var(--text-light);">Chưa có dữ kiện nào. Hãy click ghép trên hình!</span>`;
+          invList.innerHTML = `<span style="font-size:11.5px; color:var(--text-light);">Chưa có dữ kiện nào. Hãy vẽ xong hình gốc rồi ghép định lý!</span>`;
         } else {
           invList.innerHTML = "";
           state.unlockedFacts.forEach(fid => {
@@ -2421,95 +2304,74 @@
         }
       }
 
-      function renderLeftPanel(layoutEval) {
-        poolCountBadge.textContent = state.shapes.length + " hình";
-        extractedList.innerHTML = "";
-        state.shapes.forEach(s => {
-          const row = document.createElement("div");
-          row.className = "extracted-item";
-          row.innerHTML = `<span><b>${s.label}</b></span><span class="status-dot ${s.placed ? "placed" : "pool"}">${s.placed ? "Trên giấy" : "Ở lề giấy"}</span>`;
-          extractedList.appendChild(row);
-        });
+      function renderHud(layoutEval) {
         layoutScoreTag.className = "hud-pill " + layoutEval.status;
         layoutScoreTag.textContent = layoutEval.tag;
         layoutFeedbackText.textContent = layoutEval.msg;
 
-        if (state.mode === "craft") {
-          hudStatusPill.className = "hud-pill warn";
-          hudStatusPill.textContent = "Chế độ Suy luận (Ghép)";
-          hudStatusMsg.textContent = "Click trực tiếp lên 2 đoạn/điểm trên hình hoặc thẻ dữ kiện để mở định lý.";
-          btnProceedNext.style.display = "none";
-        } else if (state.mode === "draw") {
-          const rem = getPendingDrawSteps(state.activeNodeId);
-          hudStatusPill.className = "hud-pill info";
-          hudStatusPill.textContent = "Chế độ Vẽ nối (Snap)";
-          hudStatusMsg.textContent = rem.length > 0 ? ("Bước vẽ: " + rem[0].label) : "Đã vẽ đủ nét cho ý này!";
-          btnProceedNext.style.display = rem.length === 0 ? "inline-flex" : "none";
-          btnProceedNext.textContent = "Sang Suy luận (Ghép) ->";
-        } else {
-          hudStatusPill.className = "hud-pill " + layoutEval.status;
-          hudStatusPill.textContent = layoutEval.tag;
-          hudStatusMsg.textContent = layoutEval.msg;
-          btnProceedNext.style.display = layoutEval.ok ? "inline-flex" : "none";
-          btnProceedNext.textContent = "Chuyển sang Vẽ nối ->";
-        }
+        const toolMeta = {
+          compass: ["Compa (O; R)", "info", state.compassDraft ? "Đang mở compa: kéo ra mốc ô ly rồi click lần 2 để chốt." : "Click 1 giao điểm ô ly đặt tâm O, kéo bán kính rồi click lần 2."],
+          point: ["Chấm điểm (P)", "info", "Click giao điểm ô ly ngoài (O) để chấm điểm A (hoặc click cung nhỏ BC chấm M)."],
+          ruler: ["Thước kẻ (L)", "info", "Kéo hoặc click từ 1 điểm tới tiếp điểm / điểm khác để dựng đoạn thẳng."],
+          move: ["Kéo điểm (V)", "info", "Kéo tự do điểm O, A, M hoặc viền đường tròn (tự snap giao điểm ô ly)."],
+          craft: ["Suy luận (Ghép)", "warn", "Click trực tiếp lên 2 đoạn/điểm trên hình hoặc thẻ dữ kiện để mở định lý."],
+          pan: ["Kéo trang", "info", "Kéo để di chuyển trang vở, cuộn chuột để phóng to / thu nhỏ."]
+        }[state.tool];
+
+        hudToolPill.className = "hud-pill " + toolMeta[1];
+        hudToolPill.textContent = toolMeta[0];
+        hudStatusMsg.textContent = toolMeta[2];
       }
 
       function renderAll() {
         computeGeometry();
         const layoutEval = evaluateLayout();
-        renderMarginPool();
-        renderPaperGeometry(layoutEval);
-        renderLeftPanel(layoutEval);
+        renderMarginStatus();
+        renderPaper();
+        renderLiveClauses();
+        renderHud(layoutEval);
         renderSkillTree();
         renderTrainer();
         renderCraftDock();
       }
 
       /* =========================================================
-         11. TOOLBAR & EVENTS
+         12. TOOLBAR & BUTTON WIRING
       ========================================================= */
-      function setMode(m) {
-        state.mode = m;
-        document.getElementById("btnModeMove").classList.toggle("active", m === "move");
-        document.getElementById("btnModeDraw").classList.toggle("active", m === "draw");
-        document.getElementById("btnModeCraft").classList.toggle("craft-on", m === "craft");
-        document.getElementById("btnModePan").classList.toggle("active", m === "pan");
-        paperViewport.classList.toggle("pan-mode", m === "pan");
-        if ((m === "draw" || m === "craft") && state.transformOn) {
-          state.transformOn = false;
-          document.getElementById("btnToggleTransform").classList.remove("transform-on");
-        }
+      function setTool(t) {
+        state.tool = t;
+        state.compassDraft = null;
+        state.rulerDraft = null;
+        document.getElementById("btnToolCompass").classList.toggle("active", t === "compass");
+        document.getElementById("btnToolPoint").classList.toggle("active", t === "point");
+        document.getElementById("btnToolRuler").classList.toggle("active", t === "ruler");
+        document.getElementById("btnToolMove").classList.toggle("active", t === "move");
+        document.getElementById("btnToolCraft").classList.toggle("craft-on", t === "craft");
+        document.getElementById("btnToolPan").classList.toggle("active", t === "pan");
+        paperViewport.classList.toggle("pan-mode", t === "pan");
+        paperViewport.classList.toggle("crosshair", t === "compass" || t === "point" || t === "ruler");
         renderAll();
       }
 
-      function toggleTransform() {
-        state.transformOn = !state.transformOn;
-        document.getElementById("btnToggleTransform").classList.toggle("transform-on", state.transformOn);
-        if (state.transformOn) {
-          setMode("move");
-          showToast("Đã bật Transform: kéo 4 góc khung xanh để resize.");
-        } else {
-          renderAll();
-        }
-      }
+      document.getElementById("btnToolCompass").onclick = () => setTool("compass");
+      document.getElementById("btnToolPoint").onclick = () => setTool("point");
+      document.getElementById("btnToolRuler").onclick = () => setTool("ruler");
+      document.getElementById("btnToolMove").onclick = () => setTool("move");
+      document.getElementById("btnToolCraft").onclick = () => setTool("craft");
+      document.getElementById("btnToolPan").onclick = () => setTool("pan");
 
-      document.getElementById("btnModeMove").onclick = () => setMode("move");
-      document.getElementById("btnModeDraw").onclick = () => setMode("draw");
-      document.getElementById("btnModeCraft").onclick = () => setMode("craft");
-      document.getElementById("btnModePan").onclick = () => setMode("pan");
-      document.getElementById("btnToggleTransform").onclick = toggleTransform;
-
-      document.getElementById("btnToggleFootprint").onclick = function () {
-        state.showFootprint = !state.showFootprint;
-        this.classList.toggle("active", state.showFootprint);
-        renderAll();
+      document.getElementById("btnToggleGridSnap").onclick = function () {
+        state.gridSnap = !state.gridSnap;
+        this.classList.toggle("snap-on", state.gridSnap);
+        this.textContent = state.gridSnap ? "Snap ô ly: Bật" : "Snap ô ly: Tắt";
       };
-      document.getElementById("btnToggleHint").onclick = function () {
+
+      document.getElementById("btnToggleSnapHint").onclick = function () {
         state.showSnapHints = !state.showSnapHints;
         this.classList.toggle("active", state.showSnapHints);
         renderAll();
       };
+
       document.getElementById("btnToggleLeft").onclick = () => { document.getElementById("leftPanel").classList.toggle("collapsed"); setTimeout(fitPaperToViewport, 200); };
       document.getElementById("btnCloseLeft").onclick = () => { document.getElementById("leftPanel").classList.add("collapsed"); setTimeout(fitPaperToViewport, 200); };
       document.getElementById("btnToggleRight").onclick = () => { document.getElementById("rightPanel").classList.toggle("collapsed"); setTimeout(fitPaperToViewport, 200); };
@@ -2520,65 +2382,47 @@
       document.getElementById("btnZoom100").onclick = () => { const r = paperViewport.getBoundingClientRect(); setZoomAtPoint(1.0, r.left + r.width / 2, r.top + r.height / 2); };
 
       document.querySelectorAll("[data-sample]").forEach(btn => {
-        btn.onclick = () => {
-          const key = btn.getAttribute("data-sample");
-          problemTextarea.value = SAMPLES[key];
-          parseProblemText(SAMPLES[key]);
-        };
+        btn.onclick = () => loadSample(btn.getAttribute("data-sample"));
       });
 
       document.getElementById("btnParseProblem").onclick = () => {
         const txt = problemTextarea.value.trim();
         if (!txt) { showToast("Vui lòng dán đề bài trước."); return; }
-        parseProblemText(txt);
+        parseCustomProblem(txt);
       };
 
-      document.getElementById("btnAutoPlace").onclick = () => {
-        const c = getShape("circle_O"), a = getShape("point_A"), t = getShape("triangle_ABC");
-        if (c) { c.placed = true; c.x = 525; c.y = 390; c.r = 96; }
-        if (a) { a.placed = true; a.x = 275; a.y = 390; }
-        if (t) { t.placed = true; t.x = 450; t.y = 700; t.r = 95; }
-        state.selectedShapeId = c ? c.id : (t ? t.id : null);
+      document.getElementById("btnDemoBase").onclick = () => {
+        state.circle = { drawn: true, cx: 532, cy: 392, r: 84 };
+        state.pointA = { placed: true, x: 252, y: 392 };
+        state.revealedPoints.add("O");
+        state.revealedPoints.add("A");
+        setTool("ruler");
+        showToast("Đã vẽ mẫu (O; R = 3 ô) và điểm A! Dùng Thước kẻ (L) kẻ tiếp tuyến AB, AC.");
+      };
+
+      document.getElementById("btnClearPaper").onclick = () => {
+        resetDrawingState();
         renderAll();
-        showToast("Đã đặt mẫu ở vị trí & kích thước hợp lý.");
+        showToast("Đã xóa trắng trang vở.");
       };
 
-      btnProceedNext.onclick = () => {
-        if (state.mode === "move") setMode("draw");
-        else if (state.mode === "draw") setMode("craft");
-      };
-
-      document.getElementById("btnQuickDrawStep").onclick = () => {
-        const pending = getPendingDrawSteps(state.activeNodeId);
-        if (pending.length === 0) { setMode("craft"); showToast("Đã vẽ đủ nét! Chuyển sang Ghép định lý."); return; }
-        if (!state.coords.O || !state.coords.A) { showToast("Hãy đặt (O; R) và điểm A lên giấy trước."); return; }
-        completeDrawStep(pending[0]);
-      };
-
-      document.getElementById("btnClearCraft").onclick = () => {
-        state.craftSlots = [];
-        state.matchedRecipeId = null;
-        renderAll();
-      };
-
+      document.getElementById("btnClearCraft").onclick = () => { state.craftSlots = []; state.matchedRecipeId = null; renderAll(); };
       craftSlot0.onclick = () => { if (state.craftSlots[0]) { state.craftSlots.splice(0, 1); state.matchedRecipeId = null; renderAll(); } };
       craftSlot1.onclick = () => { if (state.craftSlots[1]) { state.craftSlots.splice(1, 1); state.matchedRecipeId = null; renderAll(); } };
 
       document.getElementById("btnHintTarget").onclick = () => {
         state.hintTargetOn = !state.hintTargetOn;
-        showToast(state.hintTargetOn ? "Đã tô sáng mục tiêu cần chứng minh trên giấy." : "Đã tắt soi mục tiêu.");
+        showToast(state.hintTargetOn ? "Đã tô sáng mục tiêu trên giấy." : "Đã tắt soi mục tiêu.");
         renderHighlightsOnly();
       };
 
       document.getElementById("btnHintPair").onclick = () => {
-        const pendingDraws = getPendingDrawSteps(state.activeNodeId);
-        if (pendingDraws.length > 0) { showToast("Hãy hoàn thành Pha 1 (vẽ hình) trước."); return; }
         const rec = getNextPendingRecipe(state.activeNodeId);
         if (!rec) { showToast("Ý này đã hoàn thành hết các bước ghép!"); return; }
         state.hintPairTokens = rec.inputs.slice();
-        if (state.mode !== "craft") setMode("craft");
+        if (state.tool !== "craft") setTool("craft");
         else renderAll();
-        showToast("Gợi ý: thử click ghép [" + tokenDisplayName(rec.inputs[0]) + "] + [" + tokenDisplayName(rec.inputs[1]) + "]");
+        showToast("Gợi ý: click ghép [" + tokenDisplayName(rec.inputs[0]) + "] + [" + tokenDisplayName(rec.inputs[1]) + "]");
       };
 
       document.querySelectorAll("#curriculumFilters input[type=checkbox]").forEach(cb => {
@@ -2597,20 +2441,18 @@
           const cands = Object.values(NODES).filter(n => n.level === lvl && isNodeAllowed(n.id) && n.parents.includes(curr));
           if (cands.length === 0) break;
           const pick = cands[Math.floor(Math.random() * cands.length)];
-          path.push(pick.id);
-          curr = pick.id;
+          path.push(pick.id); curr = pick.id;
         }
         state.targetPath = path;
         renderSkillTree();
         showToast("RNG đề mới: " + path.map(id => NODES[id].shortTitle.split(":")[0]).join(" -> "));
       };
 
-      document.getElementById("btnResetProgress").onclick = () => parseProblemText(problemTextarea.value || SAMPLES.cau6);
+      document.getElementById("btnResetAll").onclick = () => loadSample(state.currentSampleKey);
       window.addEventListener("resize", fitPaperToViewport);
 
       // INIT
-      problemTextarea.value = SAMPLES.cau6;
-      parseProblemText(SAMPLES.cau6);
+      loadSample("cau6");
       requestAnimationFrame(fitPaperToViewport);
     })();
   </script>

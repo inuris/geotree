@@ -3,559 +3,297 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GeoTree 9 - Vở Vẽ Hình Tự Do &amp; Tư Duy</title>
+  <title>GeoTree 9 - Vở Hình Học</title>
   <style>
     :root {
-      --desk-bg: #dce3ec;
-      --panel-bg: #ffffff;
+      --desk: #d8e0ea;
+      --surface: #ffffff;
       --border: #cbd5e1;
       --border-soft: #e2e8f0;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --text-light: #94a3b8;
+      --text: #0f172a;
+      --muted: #475569;
+      --light: #94a3b8;
       --indigo: #4f46e5;
-      --indigo-dark: #3730a3;
-      --indigo-light: #eef2ff;
+      --indigo-soft: #eef2ff;
       --emerald: #059669;
       --emerald-bg: #dcfce7;
-      --emerald-light: #ecfdf5;
       --amber: #d97706;
-      --amber-light: #fffbeb;
+      --amber-soft: #fffbeb;
       --rose: #dc2626;
-      --rose-light: #fef2f2;
+      --rose-soft: #fef2f2;
       --sky: #0284c7;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
-      --shadow-paper: 0 14px 36px rgba(15, 23, 42, 0.22), 0 2px 8px rgba(15, 23, 42, 0.12);
+      --shadow-float: 0 10px 28px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.08);
+      --shadow-paper: 0 18px 44px rgba(15, 23, 42, 0.22), 0 3px 10px rgba(15, 23, 42, 0.1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--desk-bg);
-      color: var(--text-main);
+      background:
+        radial-gradient(circle at 25% 15%, rgba(255,255,255,0.5), transparent 50%),
+        linear-gradient(145deg, #cfd8e3 0%, #dde4ee 55%, #c7d2df 100%);
+      color: var(--text);
       height: 100vh;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
       user-select: none;
     }
 
-    /* TOP BAR */
-    .topbar {
-      height: 50px;
-      background: #0f172a;
-      color: #f8fafc;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 12px;
-      gap: 8px;
-      flex-shrink: 0;
-      z-index: 30;
-      border-bottom: 1px solid #1e293b;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 14px;
-      white-space: nowrap;
-    }
-
-    .brand-badge {
-      background: var(--indigo);
-      color: #fff;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-weight: 700;
-    }
-
-    .toolbar-group {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: nowrap;
-    }
-
-    .tbtn {
-      border: 1px solid #334155;
-      background: #1e293b;
-      color: #e2e8f0;
-      padding: 6px 9px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.12s;
-      white-space: nowrap;
-    }
-
-    .tbtn:hover { background: #334155; color: #fff; }
-    .tbtn.active { background: var(--indigo); border-color: #818cf8; color: #fff; }
-    .tbtn.move-on { background: #0284c7; border-color: #38bdf8; color: #fff; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35); }
-    .tbtn.craft-on { background: #d97706; border-color: #fbbf24; color: #fff; box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.35); }
-    .tbtn.snap-on { background: #047857; border-color: #34d399; color: #fff; }
-    .tbtn kbd {
-      font-family: monospace;
-      font-size: 10px;
-      background: rgba(255,255,255,0.16);
-      padding: 1px 4px;
-      border-radius: 3px;
-    }
-
-    /* MAIN WORKSPACE */
-    .workspace {
-      flex: 1;
-      display: flex;
-      min-height: 0;
+    /* FULL-SCREEN PAPER VIEWPORT */
+    .viewport {
       position: relative;
+      width: 100vw;
+      height: 100vh;
       overflow: hidden;
-    }
-
-    /* SIDE PANELS */
-    .side-panel {
-      width: 340px;
-      background: var(--panel-bg);
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      z-index: 15;
-      transition: width 0.18s ease;
-      flex-shrink: 0;
-    }
-
-    .side-panel.right {
-      width: 375px;
-      border-right: none;
-      border-left: 1px solid var(--border);
-    }
-
-    .side-panel.collapsed {
-      width: 0;
-      overflow: hidden;
-      border: none;
-    }
-
-    .panel-header {
-      padding: 10px 12px;
-      background: #f8fafc;
-      border-bottom: 1px solid var(--border-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .panel-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      user-select: text;
-    }
-
-    .mini-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text-muted);
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .mini-btn:hover { background: #f1f5f9; color: var(--text-main); }
-    .mini-btn.primary { background: var(--indigo); color: #fff; border-color: var(--indigo); }
-    .mini-btn.primary:hover { background: var(--indigo-dark); }
-    .mini-btn.danger { color: var(--rose); border-color: #fecaca; background: var(--rose-light); }
-    .mini-btn.danger:hover { background: #fee2e2; }
-    .mini-btn.amber { background: var(--amber); color: #fff; border-color: var(--amber); }
-
-    textarea.problem-input {
-      width: 100%;
-      min-height: 86px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px;
-      font-family: inherit;
-      font-size: 12px;
-      line-height: 1.45;
-      resize: vertical;
-      color: var(--text-main);
-      background: #fcfdff;
-    }
-    textarea.problem-input:focus {
-      outline: none;
-      border-color: var(--indigo);
-      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.14);
-    }
-
-    .sample-row { display: flex; flex-wrap: wrap; gap: 5px; }
-
-    .chip-btn {
-      font-size: 11px;
-      padding: 4px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .chip-btn:hover { border-color: var(--indigo); color: var(--indigo); background: var(--indigo-light); }
-
-    .card-box {
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 10px;
-      background: #f8fafc;
-      font-size: 12px;
-      line-height: 1.45;
-    }
-
-    .card-title {
-      font-weight: 700;
-      font-size: 12px;
-      color: var(--text-main);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    /* DRAWN OBJECTS LIST */
-    .obj-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      max-height: 195px;
-      overflow-y: auto;
-    }
-
-    .obj-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 5px;
-      padding: 5px 7px;
-      background: #ffffff;
-      border: 1px solid var(--border-soft);
-      border-radius: 6px;
-      font-size: 11.5px;
-      transition: all 0.1s;
-    }
-    .obj-row:hover { border-color: var(--indigo); background: var(--indigo-light); }
-
-    .obj-row-left { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1; }
-    .obj-row-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
-
-    .obj-tag {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 4px;
-      flex-shrink: 0;
-    }
-    .obj-tag.cir { background: #dbeafe; color: #1d4ed8; }
-    .obj-tag.seg { background: #ede9fe; color: #6d28d9; }
-    .obj-tag.tan { background: #dcfce7; color: #047857; }
-    .obj-tag.pt { background: #f1f5f9; color: #334155; }
-    .obj-tag.tri { background: #fef3c7; color: #b45309; }
-
-    .obj-label {
-      font-weight: 600;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .obj-del-btn {
-      border: 1px solid #fecaca;
-      background: #fef2f2;
-      color: #dc2626;
-      width: 22px;
-      height: 22px;
-      border-radius: 5px;
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .obj-del-btn:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
-
-    /* LIVE CLAUSE HIGHLIGHTING BOX */
-    .clause-box {
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      border-radius: 9px;
-      padding: 10px;
-      line-height: 1.75;
-      font-size: 12.5px;
-      color: var(--text-main);
-    }
-
-    .clause-span {
-      display: inline;
-      padding: 2px 5px;
-      border-radius: 5px;
-      transition: all 0.2s ease;
-      border-bottom: 1.5px dashed #cbd5e1;
-      margin-right: 3px;
-    }
-    .clause-span.done {
-      background: var(--emerald-bg);
-      color: #065f46;
-      border-bottom: 1.5px solid var(--emerald);
-      font-weight: 600;
-    }
-    .clause-span.partial {
-      background: #fef3c7;
-      color: #92400e;
-      border-bottom: 1.5px solid #f59e0b;
-    }
-    .clause-break { display: block; height: 5px; }
-
-    .progress-bar-wrap {
-      height: 6px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-    .progress-bar-fill { height: 100%; background: var(--emerald); width: 0%; transition: width 0.25s ease; }
-
-    .pool-letters { display: flex; flex-wrap: wrap; gap: 4px; }
-    .letter-pill {
-      font-family: Georgia, serif;
-      font-style: italic;
-      font-weight: 700;
-      font-size: 12px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text-main);
-    }
-    .letter-pill.used { background: var(--emerald-bg); border-color: var(--emerald); color: #065f46; }
-
-    /* CENTER PAPER VIEWPORT */
-    .paper-viewport {
-      flex: 1;
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.45), transparent 55%),
-        linear-gradient(135deg, #cfd8e3 0%, #dde4ee 50%, #cbd5e1 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
       cursor: default;
     }
-
-    .paper-viewport.panning { cursor: grabbing !important; }
-    .paper-viewport.pan-mode { cursor: grab; }
-    .paper-viewport.crosshair { cursor: crosshair; }
+    .viewport.crosshair { cursor: crosshair; }
+    .viewport.pan-mode { cursor: grab; }
+    .viewport.panning { cursor: grabbing !important; }
 
     .paper-stage {
       position: absolute;
       top: 0;
       left: 0;
+      width: 760px;
+      height: 1064px;
       transform-origin: 0 0;
       will-change: transform;
+      border-radius: 4px;
+      box-shadow: var(--shadow-paper);
+      background: #fffef9;
     }
 
     #notebookSvg {
       display: block;
       width: 760px;
-      height: 1040px;
+      height: 1064px;
       border-radius: 4px;
-      box-shadow: var(--shadow-paper);
-      background: #fffef9;
       touch-action: none;
     }
 
-    /* FLOATING POPOVERS */
-    .float-popover {
+    /* PROBLEM TEXT DIRECTLY ON TOP LINES OF THE EXAM PAPER */
+    .paper-problem-overlay {
       position: absolute;
-      z-index: 25;
-      background: #ffffff;
-      border: 1.5px solid var(--indigo);
-      border-radius: 10px;
-      padding: 9px 10px;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
-      min-width: 235px;
-      max-width: 300px;
-      display: none;
-      flex-direction: column;
-      gap: 7px;
+      top: 24px;
+      left: 148px;
+      width: 594px;
+      pointer-events: auto;
+      z-index: 4;
+      font-family: "Times New Roman", Georgia, serif;
+      color: #1e293b;
     }
-    .float-popover.visible { display: flex; }
-    .float-popover.amber-border { border-color: var(--amber); }
-    .float-popover.emerald-border { border-color: var(--emerald); }
 
-    .pop-head {
+    .paper-exam-head {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--indigo-dark);
-      gap: 6px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 3px;
+      margin-bottom: 5px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    .pop-tangent-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      background: var(--emerald-light);
-      border: 1px solid #86efac;
-      border-radius: 7px;
-      padding: 5px 7px;
-      font-size: 11px;
-      color: #065f46;
-      font-weight: 700;
-    }
-    .pop-tangent-banner.visible { display: flex; }
-
-    .pop-letters { display: flex; flex-wrap: wrap; gap: 5px; }
-
-    .pop-letter-btn {
-      min-width: 30px;
-      height: 28px;
-      padding: 0 7px;
-      border-radius: 6px;
-      border: 1.5px solid #c7d2fe;
-      background: #eef2ff;
-      color: var(--indigo-dark);
-      font-family: Georgia, serif;
-      font-style: italic;
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-    }
-    .pop-letter-btn:hover { background: var(--indigo); color: #fff; border-color: var(--indigo); }
-    .pop-letter-btn.used-hint { opacity: 0.5; background: #f1f5f9; border-color: #cbd5e1; color: #64748b; }
-
-    .pop-custom-row { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
-    .pop-custom-row input {
-      width: 68px;
-      height: 27px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0 7px;
+    .paper-exam-title {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #1e3a8a;
       text-transform: uppercase;
     }
 
-    .mark-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
-    }
-
-    .mark-btn {
-      padding: 6px 7px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text-main);
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-    .mark-btn:hover { border-color: var(--indigo); background: var(--indigo-light); color: var(--indigo-dark); }
-    .mark-btn.right-ang { border-color: #fca5a5; background: #fef2f2; color: #b91c1c; grid-column: span 2; }
-    .mark-btn.right-ang:hover { background: #dc2626; color: #fff; }
-    .mark-btn.g1 { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
-    .mark-btn.g2 { border-color: #fcd34d; background: #fffbeb; color: #b45309; }
-    .mark-btn.g3 { border-color: #d8b4fe; background: #faf5ff; color: #7e22ce; }
-    .mark-btn.clear-m { border-color: #cbd5e1; background: #fff; color: #64748b; }
-
-    .tri-swatch-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-    }
-    .tri-swatch-btn {
-      padding: 6px 5px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1.5px solid transparent;
-    }
-    .tri-swatch-btn:hover { filter: brightness(0.95); }
-
-    /* FLOATING HUD OVERLAYS */
-    .layout-hud {
-      position: absolute;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(6px);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 12px;
-      box-shadow: var(--shadow-sm);
+    .paper-exam-actions {
       display: flex;
       align-items: center;
-      gap: 9px;
-      font-size: 12px;
-      z-index: 12;
-      max-width: 94%;
+      gap: 6px;
     }
 
-    .hud-pill {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 700;
+    .paper-mini-link {
+      border: none;
+      background: rgba(79, 70, 229, 0.08);
+      color: #4338ca;
       font-size: 11px;
-      white-space: nowrap;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      cursor: pointer;
     }
-    .hud-pill.ok { background: var(--emerald-light); color: var(--emerald); border: 1px solid #a7f3d0; }
-    .hud-pill.warn { background: var(--amber-light); color: var(--amber); border: 1px solid #fde68a; }
-    .hud-pill.err { background: var(--rose-light); color: var(--rose); border: 1px solid #fecaca; }
-    .hud-pill.info { background: var(--indigo-light); color: var(--indigo); border: 1px solid #c7d2fe; }
-    .hud-text { color: var(--text-main); font-weight: 500; }
+    .paper-mini-link:hover { background: rgba(79, 70, 229, 0.16); }
 
-    /* FLOATING CRAFTING DOCK */
-    .craft-dock {
-      position: absolute;
-      bottom: 50px;
+    .paper-clauses {
+      font-size: 15.5px;
+      line-height: 28px; /* Matches exact 28px notebook grid line height! */
+      user-select: text;
+    }
+
+    .clause-span {
+      padding: 1px 4px;
+      border-radius: 4px;
+      transition: background 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+    .clause-span:hover { background: rgba(79, 70, 229, 0.08); }
+    .clause-span.done {
+      background: rgba(22, 163, 74, 0.16);
+      color: #065f46;
+    }
+    .clause-span.partial {
+      background: rgba(245, 158, 11, 0.18);
+      color: #92400e;
+    }
+    .clause-span.active-step {
+      box-shadow: inset 0 -2px 0 #4f46e5;
+    }
+    .clause-br { display: block; height: 0; }
+
+    /* MINIMAL FLOATING TOP DOCK */
+    .top-dock {
+      position: fixed;
+      top: 12px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(255, 255, 255, 0.97);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 5px 6px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-float);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .tool-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.12s;
+      white-space: nowrap;
+    }
+    .tool-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .tool-btn.active { background: var(--indigo); color: #fff; }
+    .tool-btn.move-on { background: var(--sky); color: #fff; }
+    .tool-btn.craft-on { background: var(--amber); color: #fff; }
+    .tool-btn kbd {
+      font-family: monospace;
+      font-size: 10px;
+      opacity: 0.7;
+      background: rgba(255,255,255,0.14);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    .dock-sep {
+      width: 1px;
+      height: 20px;
+      background: rgba(255,255,255,0.15);
+      margin: 0 3px;
+    }
+
+    /* COMPACT STEP PILL (TOP RIGHT) */
+    .step-pill-wrap {
+      position: fixed;
+      top: 12px;
+      right: 14px;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .step-pill {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      max-width: 310px;
+    }
+    .step-pill:hover { border-color: var(--indigo); }
+
+    .step-badge {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .step-badge.done { background: var(--emerald-bg); color: var(--emerald); }
+
+    .step-label {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .step-dropdown {
+      display: none;
+      width: 300px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: var(--shadow-float);
+      font-size: 12px;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .step-dropdown.open { display: flex; }
+
+    .step-item {
+      padding: 6px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .step-item:hover { border-color: var(--indigo); }
+    .step-item.active { border-color: var(--indigo); background: var(--indigo-soft); color: #3730a3; }
+    .step-item.done { border-color: #86efac; background: var(--emerald-bg); color: #065f46; }
+
+    /* FLOATING CRAFTING BAR (ONLY IN SUY LUAN MODE) */
+    .craft-dock {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 28;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(8px);
       border: 1.5px solid #f59e0b;
       border-radius: 12px;
-      padding: 8px 12px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.2);
-      z-index: 14;
+      padding: 9px 12px;
+      box-shadow: var(--shadow-float);
       display: none;
       flex-direction: column;
       gap: 7px;
-      min-width: 420px;
-      max-width: 92%;
+      min-width: 400px;
+      max-width: 92vw;
     }
     .craft-dock.visible { display: flex; }
     @keyframes shakeX {
@@ -566,12 +304,13 @@
       80% { transform: translateX(calc(-50% + 5px)); }
     }
     .craft-dock.shake { animation: shakeX 0.34s ease; border-color: var(--rose); }
+
     .craft-slots-row { display: flex; align-items: center; gap: 7px; justify-content: center; }
     .craft-slot {
       min-width: 125px;
-      height: 32px;
+      height: 30px;
       border: 1.5px dashed #cbd5e1;
-      border-radius: 8px;
+      border-radius: 7px;
       background: #f8fafc;
       display: inline-flex;
       align-items: center;
@@ -579,144 +318,279 @@
       padding: 0 10px;
       font-size: 12px;
       font-weight: 700;
-      color: var(--text-light);
+      color: var(--light);
       cursor: pointer;
     }
     .craft-slot.filled { border-style: solid; border-color: #f59e0b; background: #fffbeb; color: #b45309; }
-    .craft-plus { font-weight: 800; color: var(--text-muted); font-size: 14px; }
 
-    .seg-mark-strip {
-      display: none;
-      align-items: center;
-      justify-content: center;
+    .inv-strip {
+      display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      padding-top: 6px;
-      border-top: 1px dashed var(--border-soft);
-      font-size: 11px;
+      gap: 4px;
+      justify-content: center;
+      max-height: 62px;
+      overflow-y: auto;
     }
-    .seg-mark-strip.visible { display: flex; }
+    .inv-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+      cursor: pointer;
+    }
+    .inv-chip.manual { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
+    .inv-chip.selected { background: #f59e0b; color: #fff; border-color: #b45309; }
 
     .craft-popup { border-top: 1px solid var(--border-soft); padding-top: 7px; display: flex; flex-direction: column; gap: 5px; }
     .craft-popup-title { font-size: 11.5px; font-weight: 800; color: var(--indigo); }
     .theorem-btn {
       text-align: left;
-      padding: 7px 10px;
+      padding: 6px 9px;
       border-radius: 7px;
       border: 1px solid var(--border);
       background: #fff;
       font-size: 12px;
       font-weight: 600;
-      color: var(--text-main);
+      color: var(--text);
       cursor: pointer;
     }
-    .theorem-btn:hover { border-color: var(--indigo); background: var(--indigo-light); color: var(--indigo-dark); }
-    .theorem-btn.wrong { border-color: var(--rose); background: var(--rose-light); color: var(--rose); }
+    .theorem-btn:hover { border-color: var(--indigo); background: var(--indigo-soft); color: #3730a3; }
+    .theorem-btn.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); }
 
-    .zoom-hud {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.88);
+    /* TINY ZOOM CHIP (BOTTOM RIGHT) */
+    .zoom-chip {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      z-index: 25;
+      background: rgba(15, 23, 42, 0.84);
       color: #f8fafc;
       border-radius: 999px;
       padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
-      z-index: 12;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
-    }
-    .zbtn {
-      background: transparent;
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #fff;
-      border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 12px;
-      font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
     }
-    .zbtn:hover { background: rgba(255,255,255,0.16); }
-    .zoom-label { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
+    .zoom-chip:hover { background: #0f172a; }
 
-    /* RIGHT PANEL */
-    .tree-wrap {
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      background: #f8fafc;
-      padding: 8px;
-      display: flex;
+    /* FLOATING POPOVERS (NAMING, ANGLE, TRIANGLE) */
+    .float-popover {
+      position: fixed;
+      z-index: 40;
+      background: #ffffff;
+      border: 1.5px solid var(--indigo);
+      border-radius: 10px;
+      padding: 9px 10px;
+      box-shadow: var(--shadow-float);
+      min-width: 225px;
+      max-width: 295px;
+      display: none;
       flex-direction: column;
       gap: 7px;
     }
-    .tree-level { display: flex; gap: 6px; flex-wrap: wrap; }
-    .tree-node {
-      flex: 1;
-      min-width: 115px;
-      padding: 6px 8px;
-      border-radius: 7px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      font-size: 11.5px;
-      line-height: 1.3;
-      cursor: pointer;
-      text-align: left;
-    }
-    .tree-node:hover:not(.locked) { border-color: var(--indigo); }
-    .tree-node.active { border-color: var(--indigo); background: var(--indigo-light); box-shadow: 0 0 0 2px rgba(79,70,229,0.18); }
-    .tree-node.solved { border-color: var(--emerald); background: var(--emerald-light); }
-    .tree-node.locked { opacity: 0.48; cursor: not-allowed; background: #f1f5f9; }
-    .tree-node .lvl { font-size: 10px; font-weight: 800; color: var(--indigo); text-transform: uppercase; display: block; margin-bottom: 2px; }
-    .tree-node.solved .lvl { color: var(--emerald); }
+    .float-popover.visible { display: flex; }
+    .float-popover.amber { border-color: var(--amber); }
+    .float-popover.emerald { border-color: var(--emerald); }
 
-    .recipe-row {
-      padding: 6px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border-soft);
-      background: #fff;
-      font-size: 11.5px;
-      margin-bottom: 5px;
+    .pop-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #3730a3;
       gap: 6px;
     }
-    .recipe-row.done { background: var(--emerald-light); border-color: #a7f3d0; color: #065f46; }
-    .recipe-row.next { border-color: #fcd34d; background: #fffbeb; }
 
-    .inv-list { display: flex; flex-wrap: wrap; gap: 5px; }
-    .inv-chip {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 7px;
+    .pop-tangent-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
       background: #ecfdf5;
+      border: 1px solid #86efac;
+      border-radius: 7px;
+      padding: 4px 7px;
+      font-size: 11px;
       color: #065f46;
-      border: 1.5px solid #6ee7b7;
+      font-weight: 700;
+    }
+    .pop-tangent-banner.visible { display: flex; }
+
+    .pop-letters { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pop-letter-btn {
+      min-width: 30px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 6px;
+      border: 1.5px solid #c7d2fe;
+      background: #eef2ff;
+      color: #3730a3;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 13.5px;
       cursor: pointer;
     }
-    .inv-chip.manual-mark { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
-    .inv-chip:hover { border-color: #d97706; background: #fffbeb; color: #b45309; }
-    .inv-chip.selected { background: #f59e0b; color: #fff; border-color: #b45309; }
+    .pop-letter-btn:hover { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+    .pop-letter-btn.used-hint { opacity: 0.48; background: #f1f5f9; border-color: #cbd5e1; color: #64748b; }
+
+    .pop-row { display: flex; gap: 5px; align-items: center; }
+    .pop-row input {
+      width: 72px;
+      height: 27px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0 7px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mini-btn:hover { background: #f1f5f9; color: var(--text); }
+    .mini-btn.primary { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+    .mini-btn.danger { color: var(--rose); border-color: #fecaca; background: var(--rose-soft); }
+
+    .mark-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .mark-btn {
+      padding: 6px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mark-btn:hover { border-color: var(--indigo); background: var(--indigo-soft); }
+    .mark-btn.right-ang { border-color: #fca5a5; background: #fef2f2; color: #b91c1c; grid-column: span 2; }
+    .mark-btn.right-ang:hover { background: #dc2626; color: #fff; }
+
+    .tri-swatch-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .tri-swatch-btn {
+      padding: 6px 5px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+    }
+
+    /* RIGHT-CLICK CONTEXT MENU */
+    .ctx-menu {
+      position: fixed;
+      z-index: 60;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px;
+      min-width: 195px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.24);
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 12px;
+    }
+    .ctx-menu.visible { display: flex; }
+
+    .ctx-header {
+      padding: 4px 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--light);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .ctx-sep { height: 1px; background: var(--border-soft); margin: 3px 4px; }
+    .ctx-item {
+      border: none;
+      background: transparent;
+      text-align: left;
+      padding: 6px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ctx-item:hover { background: var(--indigo-soft); color: #3730a3; }
+    .ctx-item.danger { color: var(--rose); }
+    .ctx-item.danger:hover { background: var(--rose-soft); color: #b91c1c; }
+
+    /* PROBLEM EDITOR MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(3px);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 520px;
+      max-width: 92vw;
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .modal-card textarea {
+      width: 100%;
+      min-height: 140px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .modal-card textarea:focus { outline: none; border-color: var(--indigo); }
 
     .toast {
       position: fixed;
-      top: 58px;
-      right: 16px;
-      background: #0f172a;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92);
       color: #fff;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 12.5px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
-      z-index: 100;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      z-index: 80;
+      white-space: nowrap;
     }
     .toast.show { opacity: 1; }
 
@@ -724,9 +598,6 @@
     .move-pt:active { cursor: grabbing; }
     .move-rim { cursor: nwse-resize; }
     .clickable-inter { cursor: pointer; }
-    .svg-del-btn { cursor: pointer; }
-    .svg-del-btn:hover rect { fill: #dc2626; }
-    .svg-del-btn:hover text { fill: #ffffff; }
 
     @keyframes pulseRing {
       0%, 100% { r: 9; opacity: 0.95; }
@@ -737,287 +608,185 @@
 </head>
 <body>
 
-  <!-- TOP BAR -->
-  <header class="topbar">
-    <div class="brand">
-      <span>GeoTree 9</span>
-      <span class="brand-badge">v5.3 | Đoạn Nhỏ, Tam Giác &amp; Thẳng Hàng</span>
+  <!-- MINIMAL FLOATING TOP TOOLBAR -->
+  <div class="top-dock">
+    <button class="tool-btn active" id="btnToolDraw" title="Click = điểm, Kéo = đoạn thẳng (tự snap tiếp tuyến &amp; thẳng hàng; giữ Alt để tắt) [P]">
+      Vẽ <kbd>P</kbd>
+    </button>
+    <button class="tool-btn" id="btnToolCircle" title="Click tâm -> kéo bán kính -> buông để chốt [O]">
+      Tròn <kbd>O</kbd>
+    </button>
+    <button class="tool-btn" id="btnToolMove" title="Dời điểm tự do hoặc đổi bán kính đường tròn [V]">
+      Dời <kbd>V</kbd>
+    </button>
+    <button class="tool-btn" id="btnToolCraft" title="Chọn góc, đoạn nhỏ/dài, tô tam giác và ghép định lý [C]">
+      Suy luận <kbd>C</kbd>
+    </button>
+    <div class="dock-sep"></div>
+    <button class="tool-btn" id="btnUndo" title="Hoàn tác [Ctrl+Z]">Hoàn tác</button>
+    <button class="tool-btn" id="btnOpenModal" title="Dán hoặc đổi đề bài">Đề bài</button>
+  </div>
+
+  <!-- COMPACT AUTO-ADVANCING STEP PILL -->
+  <div class="step-pill-wrap">
+    <div class="step-pill" id="stepPill" title="Bấm để xem hoặc chọn bước">
+      <span class="step-badge" id="stepBadge">Bước 1</span>
+      <span class="step-label" id="stepLabel">Vẽ hình theo đề bài</span>
     </div>
-
-    <div class="toolbar-group">
-      <button class="tbtn active" id="btnToolDraw" title="Click buông = chấm điểm. Kéo buông = đoạn thẳng (tự snap tiếp tuyến &amp; thẳng hàng, giữ Alt để bỏ snap) (P)">
-        Điểm / Đoạn <kbd>P</kbd>
-      </button>
-      <button class="tbtn" id="btnToolCircle" title="Click tâm -> kéo bán kính -> buông để chốt (O)">
-        Đường tròn <kbd>O</kbd>
-      </button>
-      <button class="tbtn" id="btnToolMove" title="Chỉ di chuyển điểm hoặc đổi bán kính đường tròn khi bật công cụ này (V)">
-        Di chuyển (Move) <kbd>V</kbd>
-      </button>
-      <button class="tbtn" id="btnToolCraft" title="Suy luận: chọn điểm, kéo 3 điểm chọn tam giác, chọn đoạn nhỏ / kéo qua 2 đoạn chọn đoạn dài, hover/kéo chọn góc (C)">
-        Suy luận &amp; Đánh dấu <kbd>C</kbd>
-      </button>
-      <button class="tbtn" id="btnToolPan" title="Kéo trang giấy (hoặc giữ Space / chuột giữa)">
-        Kéo trang
-      </button>
+    <div class="step-dropdown" id="stepDropdown">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <b style="font-size:12px; color:#0f172a;">Tiến trình tự động</b>
+        <button class="mini-btn" id="btnHintStep">Gợi ý bước này</button>
+      </div>
+      <div id="stepListBox" style="display:flex; flex-direction:column; gap:5px;"></div>
+      <div id="stepProofBox" style="display:none; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:6px; padding:7px; font-size:11.5px; color:#065f46;"></div>
     </div>
+  </div>
 
-    <div class="toolbar-group">
-      <button class="tbtn snap-on" id="btnToggleGridSnap" title="Hút vào giao điểm ô ly 28px">
-        Snap ô ly: Bật
-      </button>
-      <button class="tbtn" id="btnUndo" title="Hoàn tác (Ctrl+Z)">Hoàn tác</button>
-      <button class="tbtn" id="btnToggleLeft">Đề bài</button>
-      <button class="tbtn" id="btnToggleRight">Suy luận</button>
+  <!-- FULL-SCREEN PAPER VIEWPORT -->
+  <div class="viewport crosshair" id="paperViewport">
+    <div class="paper-stage" id="paperStage">
+      <!-- PROBLEM TEXT DIRECTLY ON TOP LINES OF THE EXAM PAPER -->
+      <div class="paper-problem-overlay" id="paperProblemOverlay">
+        <div class="paper-exam-head">
+          <span class="paper-exam-title">Đề bài hình học 9</span>
+          <div class="paper-exam-actions">
+            <span id="paperClauseStat" style="font-size:11px; color:#059669; font-weight:700;">0/0</span>
+            <button class="paper-mini-link" id="btnPaperEditProblem">Sửa đề</button>
+          </div>
+        </div>
+        <div class="paper-clauses" id="paperClauses"></div>
+      </div>
+
+      <!-- STUDENT NOTEBOOK SVG -->
+      <svg id="notebookSvg" viewBox="0 0 760 1064" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="gridMinor" width="7" height="7" patternUnits="userSpaceOnUse">
+            <path d="M 7 0 L 0 0 0 7" fill="none" stroke="#eff6ff" stroke-width="0.6" />
+          </pattern>
+          <pattern id="gridMajor" width="28" height="28" patternUnits="userSpaceOnUse">
+            <rect width="28" height="28" fill="url(#gridMinor)" />
+            <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#bfdbfe" stroke-width="0.95" />
+          </pattern>
+        </defs>
+
+        <!-- PAPER & 28px NOTEBOOK GRID -->
+        <rect x="0" y="0" width="760" height="1064" fill="#fffef9" />
+        <rect x="0" y="56" width="760" height="1008" fill="url(#gridMajor)" />
+        <!-- CLEAN RED VERTICAL MARGIN LINE -->
+        <rect x="0" y="56" width="136" height="1008" fill="rgba(254, 242, 242, 0.22)" />
+        <line x1="135" y1="0" x2="135" y2="1064" stroke="#f87171" stroke-width="1.35" />
+        <line x1="138" y1="0" x2="138" y2="1064" stroke="#fca5a5" stroke-width="0.7" />
+        <!-- SUBTLE DIVIDER BELOW PROBLEM AREA -->
+        <line id="problemDividerLine" x1="138" y1="224" x2="760" y2="224" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4" />
+
+        <!-- GEOMETRY LAYERS -->
+        <g id="layerTriangles"></g>
+        <g id="layerAngleHover"></g>
+        <g id="layerMarks"></g>
+        <g id="layerCircles"></g>
+        <g id="layerSegments"></g>
+        <g id="layerHighlights"></g>
+        <g id="layerIntersections"></g>
+        <g id="layerPoints"></g>
+        <g id="layerLabels"></g>
+        <g id="layerLivePreview"></g>
+        <g id="layerGridCursor"></g>
+      </svg>
     </div>
-  </header>
+  </div>
 
-  <!-- MAIN WORKSPACE -->
-  <div class="workspace">
+  <!-- FLOATING CRAFTING BAR (VISIBLE ONLY IN SUY LUAN MODE) -->
+  <div class="craft-dock" id="craftDock">
+    <div class="craft-slots-row">
+      <div class="craft-slot" id="craftSlot0">Ô 1: Click hình / dữ kiện</div>
+      <span style="font-weight:800; color:#64748b;">+</span>
+      <div class="craft-slot" id="craftSlot1">Ô 2: Click yếu tố thứ 2</div>
+      <button class="mini-btn" id="btnClearCraft">Xóa</button>
+    </div>
+    <div class="inv-strip" id="invStrip"></div>
+    <div class="craft-popup" id="craftPopup" style="display:none;">
+      <div class="craft-popup-title" id="craftPopupTitle">Chọn kết luận đúng:</div>
+      <div id="craftOptionsBox" style="display:flex; flex-direction:column; gap:5px;"></div>
+    </div>
+  </div>
 
-    <!-- LEFT PANEL -->
-    <aside class="side-panel" id="leftPanel">
-      <div class="panel-header">
-        <span>1. Đề bài &amp; Đối tượng</span>
-        <button class="mini-btn" id="btnCloseLeft">Ẩn</button>
+  <!-- TINY ZOOM CHIP -->
+  <div class="zoom-chip" id="zoomChip" title="Cuộn chuột để zoom | Click để căn vừa trang | Giữ Space + kéo để dời trang">
+    <span id="zoomLabel">100%</span>
+  </div>
+
+  <!-- FLOATING NAMING POPOVER -->
+  <div class="float-popover" id="namePopover">
+    <div class="pop-head">
+      <span id="popTitle">Đặt tên điểm</span>
+      <button class="mini-btn" id="btnPopNoName">Không đặt tên</button>
+    </div>
+    <div class="pop-tangent-banner" id="popTangentBanner">
+      <span id="popTangentLabel">Tiếp tuyến (O)</span>
+      <button class="mini-btn danger" id="btnNotTangent" style="padding:2px 6px; font-size:10.5px;">Không phải tiếp tuyến</button>
+    </div>
+    <div class="pop-letters" id="popLetters"></div>
+    <div class="pop-row">
+      <input type="text" id="popCustomInput" maxlength="3" placeholder="Tên khác" />
+      <button class="mini-btn primary" id="btnPopCustomOk">OK</button>
+      <button class="mini-btn" id="btnPopSkip">Bỏ qua</button>
+      <button class="mini-btn danger" id="btnPopDelete">Xóa</button>
+    </div>
+  </div>
+
+  <!-- FLOATING ANGLE MARK POPOVER -->
+  <div class="float-popover amber" id="angleMarkPopover">
+    <div class="pop-head" style="color:#b45309;">
+      <span id="anglePopTitle">Đánh dấu góc</span>
+      <button class="mini-btn" id="btnAnglePopClose" style="padding:2px 6px;">Đóng</button>
+    </div>
+    <div class="mark-grid">
+      <button class="mark-btn right-ang" data-ang-mark="right">Góc vuông (90°)</button>
+      <button class="mark-btn" data-ang-mark="eq1" style="color:#1d4ed8; background:#eff6ff; border-color:#93c5fd;">Bằng nhau 1</button>
+      <button class="mark-btn" data-ang-mark="eq2" style="color:#b45309; background:#fffbeb; border-color:#fcd34d;">Bằng nhau 2</button>
+      <button class="mark-btn" data-ang-mark="eq3" style="color:#7e22ce; background:#faf5ff; border-color:#d8b4fe;">Bằng nhau 3</button>
+      <button class="mark-btn" data-ang-mark="clear">Xóa dấu</button>
+    </div>
+  </div>
+
+  <!-- FLOATING TRIANGLE COLOR POPOVER -->
+  <div class="float-popover emerald" id="triMarkPopover">
+    <div class="pop-head" style="color:#047857;">
+      <span id="triPopTitle">Tô màu tam giác</span>
+      <button class="mini-btn" id="btnTriPopClose" style="padding:2px 6px;">Đóng</button>
+    </div>
+    <div class="tri-swatch-row">
+      <button class="tri-swatch-btn" data-tri-color="blue" style="background:rgba(59,130,246,0.22); border-color:#60a5fa; color:#1d4ed8;">Xanh dương</button>
+      <button class="tri-swatch-btn" data-tri-color="amber" style="background:rgba(245,158,11,0.24); border-color:#fbbf24; color:#b45309;">Vàng cam</button>
+      <button class="tri-swatch-btn" data-tri-color="green" style="background:rgba(16,185,129,0.22); border-color:#34d399; color:#047857;">Xanh lá</button>
+      <button class="tri-swatch-btn" data-tri-color="purple" style="background:rgba(139,92,246,0.22); border-color:#a78bfa; color:#6d28d9;">Tím nhạt</button>
+      <button class="tri-swatch-btn" data-tri-color="rose" style="background:rgba(244,63,94,0.20); border-color:#fda4af; color:#be123c;">Hồng nhạt</button>
+      <button class="tri-swatch-btn" data-tri-color="clear" style="background:#fff; border-color:#cbd5e1; color:#475569;">Bỏ màu</button>
+    </div>
+  </div>
+
+  <!-- RIGHT-CLICK CONTEXT MENU -->
+  <div class="ctx-menu" id="ctxMenu"></div>
+
+  <!-- PROBLEM EDITOR MODAL -->
+  <div class="modal-backdrop" id="problemModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <b style="font-size:14px;">Nhập / Chọn đề bài</b>
+        <button class="mini-btn" id="btnCloseModal">Đóng</button>
       </div>
-      <div class="panel-body">
-        <div class="sample-row">
-          <button class="chip-btn" data-sample="cau6">Mẫu 1: 2 tiếp tuyến</button>
-          <button class="chip-btn" data-sample="tamgiac">Mẫu 2: Tam giác nội tiếp</button>
-          <button class="chip-btn" data-sample="blank">Đề trắng</button>
-        </div>
-
-        <textarea class="problem-input" id="problemTextarea" placeholder="Dán bất kỳ đề bài hình học nào vào đây..."></textarea>
-
-        <div style="display:flex; gap:6px;">
-          <button class="mini-btn primary" id="btnApplyProblem" style="flex:1; padding:7px;">Cập nhật đề bài</button>
-          <button class="mini-btn danger" id="btnClearCanvas">Xóa hết</button>
-        </div>
-
-        <!-- DRAWN OBJECTS LIST -->
-        <div class="card-box">
-          <div class="card-title">
-            <span>Đối tượng đã vẽ</span>
-            <span id="drawnObjCount" style="color:var(--indigo);">0</span>
-          </div>
-          <div class="obj-list" id="drawnObjList">
-            <span style="font-size:11.5px; color:var(--text-light);">Chưa có đối tượng nào trên giấy.</span>
-          </div>
-        </div>
-
-        <!-- EXTRACTED POINT LETTERS -->
-        <div class="card-box">
-          <div class="card-title">
-            <span>Tên điểm từ đề bài</span>
-            <span id="pointPoolCount" style="color:var(--indigo);">0 điểm</span>
-          </div>
-          <div class="pool-letters" id="pointPoolLetters"></div>
-        </div>
-
-        <!-- LIVE CLAUSE HIGHLIGHTER -->
-        <div class="card-box" style="padding:8px; background:#f1f5f9;">
-          <div class="card-title" style="margin-bottom:6px;">
-            <span>Tiến độ vẽ theo từng câu</span>
-            <span id="clauseProgressBadge" class="hud-pill info">0/0</span>
-          </div>
-          <div class="clause-box" id="liveClauseBox"></div>
-          <div class="progress-bar-wrap">
-            <div class="progress-bar-fill" id="clauseProgressBar"></div>
-          </div>
-        </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="mini-btn" data-sample="cau6">Mẫu 1: 2 tiếp tuyến &amp; ĐK BD</button>
+        <button class="mini-btn" data-sample="tamgiac">Mẫu 2: Tam giác nội tiếp</button>
+        <button class="mini-btn" data-sample="blank">Đề trắng (Tự do)</button>
       </div>
-    </aside>
-
-    <!-- CENTER MAIN PANE -->
-    <main class="paper-viewport crosshair" id="paperViewport">
-      <div class="layout-hud" id="layoutHud">
-        <span class="hud-pill info" id="hudToolPill">Điểm / Đoạn</span>
-        <span class="hud-text" id="hudStatusMsg">Click buông = chấm điểm; kéo ra gần thẳng hàng tự snap thẳng hàng; gần tiếp điểm tự snap tiếp tuyến.</span>
+      <textarea id="modalProblemTextarea" placeholder="Dán đề bài hình học vào đây..."></textarea>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <button class="mini-btn danger" id="btnModalClearCanvas">Xóa trắng hình trên giấy</button>
+        <button class="mini-btn primary" id="btnModalApply" style="padding:7px 14px;">Áp dụng đề bài</button>
       </div>
-
-      <!-- FLOATING NAMING POPOVER (WITH "KHONG DAT TEN") -->
-      <div class="float-popover" id="namePopover">
-        <div class="pop-head">
-          <span id="popTitle">Đặt tên điểm</span>
-          <button class="mini-btn" id="btnPopNoName" title="Giữ điểm giao nhưng không hiển thị tên">Không đặt tên</button>
-        </div>
-        <div class="pop-tangent-banner" id="popTangentBanner">
-          <span id="popTangentLabel">Tiếp tuyến (O)</span>
-          <button class="mini-btn danger" id="btnNotTangent" style="padding:2px 6px; font-size:10.5px;">Không phải tiếp tuyến</button>
-        </div>
-        <div class="pop-letters" id="popLetters"></div>
-        <div class="pop-custom-row">
-          <input type="text" id="popCustomInput" maxlength="3" placeholder="Tên khác" />
-          <button class="mini-btn primary" id="btnPopCustomOk">Đặt tên</button>
-          <button class="mini-btn" id="btnPopSkip">Bỏ qua</button>
-          <button class="mini-btn danger" id="btnPopDelete" title="Xóa điểm này">Xóa</button>
-        </div>
-      </div>
-
-      <!-- FLOATING ANGLE MARKING POPOVER -->
-      <div class="float-popover amber-border" id="angleMarkPopover">
-        <div class="pop-head" style="color:#b45309;">
-          <span id="anglePopTitle">Đánh dấu góc ∠ABC</span>
-          <button class="mini-btn" id="btnAnglePopClose" style="padding:2px 6px;">Đóng</button>
-        </div>
-        <div class="mark-grid">
-          <button class="mark-btn right-ang" data-ang-mark="right">Góc vuông (90°)</button>
-          <button class="mark-btn g1" data-ang-mark="eq1">Bằng nhau - Nhóm 1</button>
-          <button class="mark-btn g2" data-ang-mark="eq2">Bằng nhau - Nhóm 2</button>
-          <button class="mark-btn g3" data-ang-mark="eq3">Bằng nhau - Nhóm 3</button>
-          <button class="mark-btn clear-m" data-ang-mark="clear">Xóa ký hiệu</button>
-        </div>
-      </div>
-
-      <!-- FLOATING TRIANGLE COLORING POPOVER (DRAG ACROSS 3 POINTS) -->
-      <div class="float-popover emerald-border" id="triMarkPopover">
-        <div class="pop-head" style="color:#047857;">
-          <span id="triPopTitle">Tam giác ΔABC</span>
-          <button class="mini-btn" id="btnTriPopClose" style="padding:2px 6px;">Đóng</button>
-        </div>
-        <div style="font-size:11px; color:var(--text-muted);">Chọn màu nhạt tô tam giác để dễ quan sát:</div>
-        <div class="tri-swatch-row">
-          <button class="tri-swatch-btn" data-tri-color="blue" style="background:rgba(59,130,246,0.22); border-color:#60a5fa; color:#1d4ed8;">Xanh dương</button>
-          <button class="tri-swatch-btn" data-tri-color="amber" style="background:rgba(245,158,11,0.24); border-color:#fbbf24; color:#b45309;">Vàng cam</button>
-          <button class="tri-swatch-btn" data-tri-color="green" style="background:rgba(16,185,129,0.22); border-color:#34d399; color:#047857;">Xanh lá</button>
-          <button class="tri-swatch-btn" data-tri-color="purple" style="background:rgba(139,92,246,0.22); border-color:#a78bfa; color:#6d28d9;">Tím nhạt</button>
-          <button class="tri-swatch-btn" data-tri-color="rose" style="background:rgba(244,63,94,0.20); border-color:#fda4af; color:#be123c;">Hồng nhạt</button>
-          <button class="tri-swatch-btn" data-tri-color="clear" style="background:#fff; border-color:#cbd5e1; color:#475569;">Bỏ tô màu</button>
-        </div>
-      </div>
-
-      <!-- ZOOMABLE PAPER STAGE -->
-      <div class="paper-stage" id="paperStage">
-        <svg id="notebookSvg" viewBox="0 0 760 1040" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="gridMinor" width="7" height="7" patternUnits="userSpaceOnUse">
-              <path d="M 7 0 L 0 0 0 7" fill="none" stroke="#eff6ff" stroke-width="0.6" />
-            </pattern>
-            <pattern id="gridMajor" width="28" height="28" patternUnits="userSpaceOnUse">
-              <rect width="28" height="28" fill="url(#gridMinor)" />
-              <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#bfdbfe" stroke-width="1" />
-            </pattern>
-          </defs>
-
-          <!-- PAPER BASE & 28px GRID -->
-          <rect x="0" y="0" width="760" height="1040" fill="#fffef9" />
-          <rect x="0" y="84" width="760" height="956" fill="url(#gridMajor)" />
-          <rect x="0" y="0" width="760" height="84" fill="#fffef9" />
-          <line x1="0" y1="82" x2="760" y2="82" stroke="#93c5fd" stroke-width="1.4" />
-          <line x1="0" y1="85" x2="760" y2="85" stroke="#93c5fd" stroke-width="0.8" />
-          <text x="148" y="34" font-size="12" fill="#64748b" font-style="italic">Thứ ...... ngày ...... tháng ...... năm 20......</text>
-          <text x="148" y="62" font-size="14.5" fill="#1e3a8a" font-weight="700">Hình học 9 - Vở vẽ hình tự do &amp; suy luận</text>
-          <text x="742" y="34" font-size="11.5" fill="#64748b" text-anchor="end" id="paperMetricText">0 điểm | 0 đoạn | 0 đường tròn</text>
-          <text x="742" y="62" font-size="11" fill="#059669" font-weight="700" text-anchor="end" id="paperClauseMini">Đề bài: 0/0 câu xanh</text>
-
-          <!-- LEFT MARGIN -->
-          <rect x="0" y="85" width="136" height="955" fill="rgba(254, 242, 242, 0.25)" />
-          <line x1="135" y1="0" x2="135" y2="1040" stroke="#f87171" stroke-width="1.4" />
-          <line x1="138" y1="0" x2="138" y2="1040" stroke="#fca5a5" stroke-width="0.7" />
-          <text x="68" y="42" font-size="11" font-weight="800" fill="#b91c1c" text-anchor="middle">LỀ VỞ</text>
-          <text x="68" y="60" font-size="10" font-weight="600" fill="#64748b" text-anchor="middle">Bấm × để xóa</text>
-          <g id="layerMarginList"></g>
-
-          <!-- DYNAMIC GEOMETRY LAYERS -->
-          <g id="layerTriangles"></g>
-          <g id="layerAngleHover"></g>
-          <g id="layerMarks"></g>
-          <g id="layerCircles"></g>
-          <g id="layerSegments"></g>
-          <g id="layerHighlights"></g>
-          <g id="layerIntersections"></g>
-          <g id="layerPoints"></g>
-          <g id="layerLabels"></g>
-          <g id="layerLivePreview"></g>
-          <g id="layerGridCursor"></g>
-        </svg>
-      </div>
-
-      <!-- FLOATING CRAFTING & SEGMENT-MARKING DOCK -->
-      <div class="craft-dock" id="craftDock">
-        <div class="craft-slots-row">
-          <div class="craft-slot" id="craftSlot0">Ô 1: Click hình / dữ kiện</div>
-          <span class="craft-plus">+</span>
-          <div class="craft-slot" id="craftSlot1">Ô 2: Click yếu tố thứ 2</div>
-          <button class="mini-btn" id="btnClearCraft">Xóa</button>
-        </div>
-
-        <div class="seg-mark-strip" id="segMarkStrip">
-          <b id="segMarkLabel" style="color:var(--indigo-dark);">Đánh dấu đoạn:</b>
-          <button class="mini-btn" data-seg-mark="tick1">1 gạch (=)</button>
-          <button class="mini-btn" data-seg-mark="tick2">2 gạch (=)</button>
-          <button class="mini-btn" data-seg-mark="tick3">3 gạch (=)</button>
-          <button class="mini-btn" data-seg-mark="par1">// (1)</button>
-          <button class="mini-btn" data-seg-mark="par2">// (2)</button>
-          <button class="mini-btn danger" data-seg-mark="clear">Bỏ dấu</button>
-        </div>
-
-        <div id="craftFeedbackLine" style="font-size:11.5px; color:var(--text-muted); text-align:center;">
-          Click đoạn nhỏ | Kéo dọc qua 2 đoạn = chọn đoạn dài | Kéo qua 3 điểm = chọn &amp; tô màu tam giác | Quanh đỉnh = chọn góc.
-        </div>
-        <div class="craft-popup" id="craftPopup" style="display:none;">
-          <div class="craft-popup-title" id="craftPopupTitle">Chọn kết luận đúng:</div>
-          <div id="craftOptionsBox" style="display:flex; flex-direction:column; gap:5px;"></div>
-        </div>
-      </div>
-
-      <!-- ZOOM BAR -->
-      <div class="zoom-hud">
-        <button class="zbtn" id="btnZoomOut" title="Thu nhỏ">-</button>
-        <span class="zoom-label" id="zoomLabel">100%</span>
-        <button class="zbtn" id="btnZoomIn" title="Phóng to">+</button>
-        <button class="zbtn" id="btnZoomFit" title="Vừa màn hình">Vừa trang</button>
-        <button class="zbtn" id="btnZoom100" title="Tỉ lệ 100%">1:1</button>
-      </div>
-    </main>
-
-    <!-- RIGHT PANEL -->
-    <aside class="side-panel right" id="rightPanel">
-      <div class="panel-header">
-        <span>2. Suy luận &amp; Kho Dữ Kiện</span>
-        <button class="mini-btn" id="btnResetCraft">Reset suy luận</button>
-      </div>
-      <div class="panel-body">
-        <div class="card-box" style="background:#fffbeb; border-color:#fde68a; font-size:11.5px; color:#92400e;">
-          <b>Thao tác mới (v5.3):</b>
-          <ul style="padding-left:16px; margin-top:4px;">
-            <li><b>Không đặt tên:</b> Chọn nút này khi điểm giao không có trong đề để ẩn dấu <i>?</i>.</li>
-            <li><b>Snap thẳng hàng:</b> Kéo nối dài đoạn thẳng gần thẳng hàng -> tự hút thẳng hàng (giữ <b>Alt</b> để tắt).</li>
-            <li><b>Đoạn nhỏ vs Đoạn dài (C):</b> Click 1 đoạn bị cắt -> chọn đoạn nhỏ; kéo dọc qua 2 đoạn con -> chọn đoạn dài.</li>
-            <li><b>Tô màu tam giác (C):</b> Kéo chuột đi qua 3 điểm -> chọn màu nhạt tô tam giác.</li>
-          </ul>
-        </div>
-
-        <div class="tree-wrap" id="skillTreeContainer"></div>
-
-        <div class="card-box">
-          <div class="card-title">
-            <span id="trainerNodeTitle">Ghép định lý trên hình</span>
-          </div>
-          <p id="trainerQuestion" style="margin-bottom:7px; color:var(--text-main); font-weight:500;"></p>
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:5px;">
-            <b style="font-size:11.5px; color:#b45309;">Gợi ý chuỗi suy luận</b>
-            <button class="mini-btn amber" id="btnHintPair">Gợi ý cặp ghép</button>
-          </div>
-          <div id="recipeProgressList"></div>
-
-          <div id="trainerProofSection" style="display:none; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:6px; padding:8px; margin-top:6px;">
-            <b style="font-size:11.5px; color:#065f46; display:block; margin-bottom:4px;">Chuỗi suy luận đã hoàn thành:</b>
-            <ul id="proofList" style="padding-left:16px; font-size:12px; color:#065f46;"></ul>
-          </div>
-        </div>
-
-        <div class="card-box">
-          <div class="card-title">
-            <span>Kho dữ kiện (Tự đánh dấu + Đã chứng minh)</span>
-          </div>
-          <div class="inv-list" id="inventoryList">
-            <span style="font-size:11.5px; color:var(--text-light);">Chưa có dữ kiện nào. Hãy đánh dấu góc/đoạn trên hình hoặc ghép định lý!</span>
-          </div>
-        </div>
-      </div>
-    </aside>
+    </div>
   </div>
 
   <div class="toast" id="toastEl"></div>
@@ -1027,14 +796,14 @@
       "use strict";
 
       /* =========================================================
-         1. CONSTANTS, SAMPLES & RECIPES
+         1. CONSTANTS, SAMPLES & AUTO-STEP RECIPES
       ========================================================= */
       const GRID = 28;
       const DUP_TOL = 4;
       const PT_SELECT_RADIUS = 15;
       const ANG_SELECT_RADIUS = 54;
       const TANGENT_SNAP_DIST = 18;
-      const COLLINEAR_ANGLE_RAD = (7 * Math.PI) / 180; // ~7 degrees
+      const COLLINEAR_ANGLE_RAD = (7 * Math.PI) / 180;
       const COLLINEAR_PERP_PX = 13;
 
       const TRI_COLORS = {
@@ -1046,15 +815,15 @@
       };
 
       const PAPER = {
-        w: 760, h: 1040, marginX: 136, headerY: 84,
-        safe: { left: 140, right: 742, top: 88, bottom: 1018 }
+        w: 760, h: 1064, marginX: 136,
+        safe: { left: 140, right: 742, top: 84, bottom: 1036 }
       };
 
       const SAMPLES = {
         cau6:
           "Cho đường tròn (O; R) và điểm A nằm ngoài đường tròn. Từ A kẻ hai tiếp tuyến AB, AC đến (O) (B, C là các tiếp điểm). Gọi H là giao điểm của OA và BC.\n" +
           "a) Chứng minh OA vuông góc với BC tại H.\n" +
-          "b) Kẻ đường kính BD của đường tròn (O). Chứng minh tam giác AHB đồng dạng với tam giác BCD và AB = (BC.BD)/(2CD).\n" +
+          "b) Kẻ đường kính BD của đường tròn (O). Chứng minh ΔAHB đồng dạng với ΔBCD và AB = (BC.BD)/(2CD).\n" +
           "c) Cho CD = R/2. Tính độ dài đoạn thẳng AD theo R.",
         tamgiac:
           "Cho đường tròn (O; R) và tam giác ABC nhọn nội tiếp (O). Kẻ hai đường cao BE và CF cắt nhau tại H. Kẻ đường kính AD của (O).\n" +
@@ -1067,10 +836,10 @@
         "fact:AB_eq_AC": { label: "AB = AC" },
         "fact:OB_eq_OC": { label: "OB = OC = R" },
         "fact:OA_perp_BC": { label: "OA ⊥ BC tại H, HB = HC" },
-        "fact:BCD_90": { label: "∠BCD = 90° (CD ⊥ BC)" },
-        "fact:ABD_90": { label: "∠ABD = 90° (AB ⊥ BD)" },
+        "fact:BCD_90": { label: "∠BCD = 90°" },
+        "fact:ABD_90": { label: "∠ABD = 90°" },
         "fact:ABH_eq_BDC": { label: "∠ABH = ∠BDC" },
-        "fact:SIM_AHB_BCD": { label: "ΔAHB ~ ΔBCD; AB = (BC.BD)/(2CD)" },
+        "fact:SIM_AHB_BCD": { label: "ΔAHB ~ ΔBCD; AB=(BC.BD)/(2CD)" },
         "fact:BC_val": { label: "BC = (R√15)/2" },
         "fact:AB_val": { label: "AB = R√15" },
         "fact:AD_val": { label: "AD = R√19" }
@@ -1080,7 +849,6 @@
         R_ROOT_1: {
           id: "R_ROOT_1", inputs: ["seg:AB", "seg:AC"],
           prompt: "Hai tiếp tuyến AB và AC cắt nhau tại A cho ta kết luận gì?",
-          goalText: "Click đoạn AB + đoạn AC trên hình",
           options: [
             { text: "AB = AC (tính chất 2 tiếp tuyến cắt nhau tại A)", correct: true },
             { text: "AB ⊥ AC với mọi vị trí điểm A", correct: false }
@@ -1090,7 +858,6 @@
         R_A1: {
           id: "R_A1", inputs: ["seg:OB", "seg:OC"],
           prompt: "Hai bán kính OB và OC của (O) có quan hệ gì?",
-          goalText: "Click đoạn OB + đoạn OC",
           options: [
             { text: "OB = OC = R (cùng là bán kính đường tròn (O))", correct: true },
             { text: "OB ⊥ OC", correct: false }
@@ -1100,7 +867,6 @@
         R_A2: {
           id: "R_A2", inputs: ["fact:AB_eq_AC", "fact:OB_eq_OC"],
           prompt: "AB = AC và OB = OC suy ra quan hệ giữa OA và BC:",
-          goalText: "Ghép thẻ AB = AC + thẻ OB = OC",
           options: [
             { text: "OA là đường trung trực của BC => OA ⊥ BC tại trung điểm H", correct: true },
             { text: "H là trung điểm của OA", correct: false }
@@ -1110,7 +876,6 @@
         R_B1_1: {
           id: "R_B1_1", inputs: ["seg:BD", "pt:C"],
           prompt: "Điểm C nằm trên (O) có đường kính BD suy ra:",
-          goalText: "Kéo chọn đường kính BD + click điểm C",
           options: [
             { text: "ΔBCD vuông tại C => ∠BCD = 90°", correct: true },
             { text: "CB = CD", correct: false }
@@ -1120,7 +885,6 @@
         R_B1_2: {
           id: "R_B1_2", inputs: ["seg:AB", "seg:BD"],
           prompt: "Tiếp tuyến AB tại B và đường kính BD có quan hệ gì?",
-          goalText: "Click tiếp tuyến AB + đường kính BD",
           options: [
             { text: "AB ⊥ BD tại B => ∠ABD = 90°", correct: true },
             { text: "AB = BD", correct: false }
@@ -1130,7 +894,6 @@
         R_B1_3: {
           id: "R_B1_3", inputs: ["fact:ABD_90", "fact:BCD_90"],
           prompt: "Từ ∠ABD = 90° và ∠BCD = 90° suy ra cặp góc nào bằng nhau?",
-          goalText: "Ghép thẻ ∠ABD = 90° + thẻ ∠BCD = 90°",
           options: [
             { text: "∠ABH = ∠BDC (cùng phụ với ∠CBD)", correct: true },
             { text: "∠ABH = 90°", correct: false }
@@ -1140,7 +903,6 @@
         R_B1_4: {
           id: "R_B1_4", inputs: ["fact:OA_perp_BC", "fact:ABH_eq_BDC"],
           prompt: "Kết hợp ∠AHB = ∠BCD = 90° và ∠ABH = ∠BDC suy ra:",
-          goalText: "Ghép thẻ OA ⊥ BC + thẻ ∠ABH = ∠BDC",
           options: [
             { text: "ΔAHB ~ ΔBCD (g.g) => AB = (BC.BD)/(2CD)", correct: true },
             { text: "ΔAHB = ΔBCD", correct: false }
@@ -1150,7 +912,6 @@
         R_C1_1: {
           id: "R_C1_1", inputs: ["seg:BD", "seg:CD"],
           prompt: "Trong ΔBCD vuông tại C với BD = 2R, CD = R/2 tính BC:",
-          goalText: "Chọn đoạn BD + đoạn CD",
           options: [
             { text: "BC = √((2R)² - (R/2)²) = (R√15)/2", correct: true },
             { text: "BC = 3R/2", correct: false }
@@ -1160,7 +921,6 @@
         R_C1_2: {
           id: "R_C1_2", inputs: ["fact:BC_val", "fact:SIM_AHB_BCD"],
           prompt: "Thay BC = (R√15)/2 vào AB = (BC.BD)/(2CD):",
-          goalText: "Ghép thẻ BC + thẻ công thức ý b",
           options: [
             { text: "AB = R√15", correct: true },
             { text: "AB = (R√15)/4", correct: false }
@@ -1170,7 +930,6 @@
         R_C1_3: {
           id: "R_C1_3", inputs: ["fact:AB_val", "seg:AD"],
           prompt: "Trong ΔABD vuông tại B với AB = R√15, BD = 2R tính AD:",
-          goalText: "Ghép thẻ AB + đoạn AD",
           options: [
             { text: "AD = √(15R² + 4R²) = R√19", correct: true },
             { text: "AD = R√15 + 2R", correct: false }
@@ -1179,63 +938,54 @@
         }
       };
 
+      const STEP_ORDER = ["ROOT", "N1_A", "N2_B1", "N3_C1"];
       const NODES = {
-        ROOT: { id: "ROOT", level: 0, parents: [], shortTitle: "Gốc: AB = AC", question: "Vẽ (O), điểm A, kẻ tiếp tuyến AB, AC. Sang Suy luận (C) tự đánh dấu hoặc ghép định lý.", recipeIds: ["R_ROOT_1"], proof: ["AB = AC (tính chất 2 tiếp tuyến cắt nhau)."] },
-        N1_A: { id: "N1_A", level: 1, parents: ["ROOT"], shortTitle: "Ý a: OA ⊥ BC tại H", question: "Nối OB, OC rồi đánh dấu / ghép định lý chứng minh OA ⊥ BC tại H.", recipeIds: ["R_A1", "R_A2"], proof: ["OB = OC = R và AB = AC => OA ⊥ BC tại trung điểm H."] },
-        N2_B1: { id: "N2_B1", level: 2, parents: ["N1_A"], shortTitle: "Ý b: ΔAHB ~ ΔBCD", question: "Kéo nối dài BO qua O (tự snap thẳng hàng) để dựng đường kính BD. Kéo 3 điểm để tô màu ΔAHB, ΔBCD.", recipeIds: ["R_B1_1", "R_B1_2", "R_B1_3", "R_B1_4"], proof: ["∠BCD = 90°, ∠ABD = 90° => ∠ABH = ∠BDC => ΔAHB ~ ΔBCD (g.g)."] },
-        N3_C1: { id: "N3_C1", level: 3, parents: ["N2_B1"], shortTitle: "Ý c: Tính AD theo R", question: "Nối AD rồi dùng Pythagore tính BC, AB, AD.", recipeIds: ["R_C1_1", "R_C1_2", "R_C1_3"], proof: ["BC = (R√15)/2 => AB = R√15 => AD = R√19."] }
+        ROOT:  { id: "ROOT",  title: "Gốc: AB = AC",       recipeIds: ["R_ROOT_1"], proof: "AB = AC (tính chất 2 tiếp tuyến cắt nhau)." },
+        N1_A:  { id: "N1_A",  title: "Ý a: OA ⊥ BC tại H", recipeIds: ["R_A1", "R_A2"], proof: "OB = OC = R và AB = AC => OA là trung trực BC => OA ⊥ BC tại H." },
+        N2_B1: { id: "N2_B1", title: "Ý b: ΔAHB ~ ΔBCD",   recipeIds: ["R_B1_1", "R_B1_2", "R_B1_3", "R_B1_4"], proof: "∠BCD = ∠ABD = 90° => ∠ABH = ∠BDC => ΔAHB ~ ΔBCD (g.g)." },
+        N3_C1: { id: "N3_C1", title: "Ý c: Tính AD",       recipeIds: ["R_C1_1", "R_C1_2", "R_C1_3"], proof: "BC = (R√15)/2 => AB = R√15 => AD = R√19." }
       };
 
       /* =========================================================
-         2. APPLICATION STATE
+         2. STATE
       ========================================================= */
       let nextId = 1;
       function genId(prefix) { return prefix + "_" + (nextId++); }
 
       const state = {
-        tool: "draw", // "draw" | "circle" | "move" | "craft" | "pan"
+        tool: "draw", // "draw" | "circle" | "move" | "craft"
         gridSnap: true,
         view: { scale: 0.78, tx: 0, ty: 0 },
 
-        // points: { id, x, y, name, noName?: bool, kind: "free"|"inter"|"tangent", interRef?, tangentRef? }
         points: [],
-        // segments: { id, p1Id, p2Id, isTangent?, tangentCircleId? }
         segments: [],
-        // circles: { id, centerId, r }
         circles: [],
-        // angleMarks: { id, vertexId, p1Id, p2Id, kind }
         angleMarks: [],
-        // segMarks: { id, p1Id, p2Id, kind }  <-- keyed by endpoint IDs so BOTH small sub-segments & long segments can be marked!
         segMarks: [],
-        // triangleMarks: { id, p1Id, p2Id, p3Id, color }
         triangleMarks: [],
 
         history: [],
         unnamedInters: [],
-        hoverObj: null,
 
-        // Draw / Circle drafts
         drawDraft: null,
         circleDraft: null,
         connectStartId: null,
         hoverGridPt: null,
 
-        // Suy luan (Craft) states
         craftHoverPointId: null,
-        craftHoverSubSeg: null,     // { p1Id, p2Id, lineP1, lineP2, chainPts }
+        craftHoverSubSeg: null,
         craftHoverAngle: null,
         angleSweep: null,
-        segSweep: null,             // dragging across 2+ collinear sub-segments to select long segment
-        triSweep: null,             // dragging across 3 points to select triangle
+        segSweep: null,
+        triSweep: null,
         activeAnglePopover: null,
-        activeTriPopover: null,     // { p1Id, p2Id, p3Id }
-        lastSelectedSubSeg: null,   // { p1Id, p2Id }
+        activeTriPopover: null,
 
         namingQueue: [],
-
         problemText: SAMPLES.cau6,
         extractedLetters: [],
         clauses: [],
+        autoSwitchedToCraft: false,
 
         activeNodeId: "ROOT",
         solvedNodes: new Set(),
@@ -1253,7 +1003,11 @@
       const SVG_NS = "http://www.w3.org/2000/svg";
       const paperViewport = document.getElementById("paperViewport");
       const paperStage = document.getElementById("paperStage");
-      const layerMarginList = document.getElementById("layerMarginList");
+      const paperProblemOverlay = document.getElementById("paperProblemOverlay");
+      const paperClauses = document.getElementById("paperClauses");
+      const paperClauseStat = document.getElementById("paperClauseStat");
+      const problemDividerLine = document.getElementById("problemDividerLine");
+
       const layerTriangles = document.getElementById("layerTriangles");
       const layerAngleHover = document.getElementById("layerAngleHover");
       const layerMarks = document.getElementById("layerMarks");
@@ -1266,20 +1020,20 @@
       const layerLivePreview = document.getElementById("layerLivePreview");
       const layerGridCursor = document.getElementById("layerGridCursor");
 
-      const problemTextarea = document.getElementById("problemTextarea");
-      const drawnObjList = document.getElementById("drawnObjList");
-      const drawnObjCount = document.getElementById("drawnObjCount");
-      const pointPoolLetters = document.getElementById("pointPoolLetters");
-      const pointPoolCount = document.getElementById("pointPoolCount");
-      const liveClauseBox = document.getElementById("liveClauseBox");
-      const clauseProgressBadge = document.getElementById("clauseProgressBadge");
-      const clauseProgressBar = document.getElementById("clauseProgressBar");
-      const paperMetricText = document.getElementById("paperMetricText");
-      const paperClauseMini = document.getElementById("paperClauseMini");
-      const hudToolPill = document.getElementById("hudToolPill");
-      const hudStatusMsg = document.getElementById("hudStatusMsg");
-      const zoomLabel = document.getElementById("zoomLabel");
-      const toastEl = document.getElementById("toastEl");
+      const stepPill = document.getElementById("stepPill");
+      const stepBadge = document.getElementById("stepBadge");
+      const stepLabel = document.getElementById("stepLabel");
+      const stepDropdown = document.getElementById("stepDropdown");
+      const stepListBox = document.getElementById("stepListBox");
+      const stepProofBox = document.getElementById("stepProofBox");
+
+      const craftDock = document.getElementById("craftDock");
+      const craftSlot0 = document.getElementById("craftSlot0");
+      const craftSlot1 = document.getElementById("craftSlot1");
+      const invStrip = document.getElementById("invStrip");
+      const craftPopup = document.getElementById("craftPopup");
+      const craftPopupTitle = document.getElementById("craftPopupTitle");
+      const craftOptionsBox = document.getElementById("craftOptionsBox");
 
       const namePopover = document.getElementById("namePopover");
       const popTitle = document.getElementById("popTitle");
@@ -1291,19 +1045,14 @@
 
       const angleMarkPopover = document.getElementById("angleMarkPopover");
       const anglePopTitle = document.getElementById("anglePopTitle");
-
       const triMarkPopover = document.getElementById("triMarkPopover");
       const triPopTitle = document.getElementById("triPopTitle");
+      const ctxMenu = document.getElementById("ctxMenu");
 
-      const craftDock = document.getElementById("craftDock");
-      const craftSlot0 = document.getElementById("craftSlot0");
-      const craftSlot1 = document.getElementById("craftSlot1");
-      const segMarkStrip = document.getElementById("segMarkStrip");
-      const segMarkLabel = document.getElementById("segMarkLabel");
-      const craftFeedbackLine = document.getElementById("craftFeedbackLine");
-      const craftPopup = document.getElementById("craftPopup");
-      const craftPopupTitle = document.getElementById("craftPopupTitle");
-      const craftOptionsBox = document.getElementById("craftOptionsBox");
+      const problemModal = document.getElementById("problemModal");
+      const modalProblemTextarea = document.getElementById("modalProblemTextarea");
+      const zoomLabel = document.getElementById("zoomLabel");
+      const toastEl = document.getElementById("toastEl");
 
       function createSvgEl(tag, attrs) {
         const el = document.createElementNS(SVG_NS, tag);
@@ -1316,56 +1065,48 @@
         toastEl.textContent = msg;
         toastEl.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2500);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
       }
 
       function saveHistory() {
         state.history.push(JSON.stringify({
-          points: state.points,
-          segments: state.segments,
-          circles: state.circles,
-          angleMarks: state.angleMarks,
-          segMarks: state.segMarks,
-          triangleMarks: state.triangleMarks
+          points: state.points, segments: state.segments, circles: state.circles,
+          angleMarks: state.angleMarks, segMarks: state.segMarks, triangleMarks: state.triangleMarks
         }));
         if (state.history.length > 40) state.history.shift();
       }
 
       function undoLast() {
-        if (state.history.length === 0) { showToast("Không còn bước nào để hoàn tác."); return; }
+        if (state.history.length === 0) { showToast("Không còn bước để hoàn tác."); return; }
         const snap = JSON.parse(state.history.pop());
-        state.points = snap.points;
-        state.segments = snap.segments;
-        state.circles = snap.circles;
-        state.angleMarks = snap.angleMarks || [];
-        state.segMarks = snap.segMarks || [];
-        state.triangleMarks = snap.triangleMarks || [];
+        state.points = snap.points; state.segments = snap.segments; state.circles = snap.circles;
+        state.angleMarks = snap.angleMarks || []; state.segMarks = snap.segMarks || []; state.triangleMarks = snap.triangleMarks || [];
+        closeAllPopovers();
+        state.connectStartId = null;
+        renderAll();
+        showToast("Đã hoàn tác.");
+      }
+
+      function closeAllPopovers() {
         state.namingQueue = [];
         state.activeAnglePopover = null;
         state.activeTriPopover = null;
-        state.connectStartId = null;
-        state.hoverObj = null;
-        renderAll();
-        renderNamingPopover();
-        renderAnglePopover();
-        renderTriPopover();
-        showToast("Đã hoàn tác 1 bước.");
+        namePopover.classList.remove("visible");
+        angleMarkPopover.classList.remove("visible");
+        triMarkPopover.classList.remove("visible");
+        ctxMenu.classList.remove("visible");
       }
 
       /* =========================================================
-         4. GEOMETRY LOOKUPS, COLLINEAR & TANGENT MATH
+         4. GEOMETRY HELPERS & COLLINEAR CHAINS
       ========================================================= */
       function getPoint(id) { return state.points.find(p => p.id === id) || null; }
       function getPointByName(name) { return state.points.find(p => p.name === name) || null; }
       function getCircle(id) { return state.circles.find(c => c.id === id) || null; }
       function getSegment(id) { return state.segments.find(s => s.id === id) || null; }
       function getCircleByCenterName(name) {
-        return state.circles.find(c => {
-          const cp = getPoint(c.centerId);
-          return cp && cp.name === name;
-        }) || null;
+        return state.circles.find(c => { const cp = getPoint(c.centerId); return cp && cp.name === name; }) || null;
       }
-
       function pairDisplayLabel(p1Id, p2Id) {
         const p1 = getPoint(p1Id), p2 = getPoint(p2Id);
         return ((p1 && p1.name) ? p1.name : "·") + ((p2 && p2.name) ? p2.name : "·");
@@ -1375,15 +1116,8 @@
         if (!p1 || !p2 || !p1.name || !p2.name) return "";
         return [p1.name, p2.name].sort().join("");
       }
-      function getSegmentDisplayLabel(seg) { return pairDisplayLabel(seg.p1Id, seg.p2Id); }
-      function getCircleDisplayLabel(circ) {
-        const cp = getPoint(circ.centerId);
-        const cname = (cp && cp.name) ? cp.name : "?";
-        const rCells = (circ.r / GRID).toFixed(1).replace(/\.0$/, "");
-        return `(${cname}; ${rCells} ô)`;
-      }
-      function getAngleDisplayLabel(vertexId, p1Id, p2Id) {
-        const v = getPoint(vertexId), a = getPoint(p1Id), b = getPoint(p2Id);
+      function getAngleDisplayLabel(vId, p1Id, p2Id) {
+        const v = getPoint(vId), a = getPoint(p1Id), b = getPoint(p2Id);
         return `∠${(a && a.name) || "?"}${(v && v.name) || "?"}${(b && b.name) || "?"}`;
       }
       function getTriDisplayLabel(p1Id, p2Id, p3Id) {
@@ -1391,23 +1125,10 @@
         return `Δ${(a && a.name) || "?"}${(b && b.name) || "?"}${(c && c.name) || "?"}`;
       }
 
-      // Check if two named points are connected by a single segment OR collinear chain of segments
-      function hasNamedSegment(n1, n2) {
-        const p1 = getPointByName(n1), p2 = getPointByName(n2);
-        if (!p1 || !p2) return false;
-        // Direct segment
-        if (state.segments.some(s => (s.p1Id === p1.id && s.p2Id === p2.id) || (s.p1Id === p2.id && s.p2Id === p1.id))) return true;
-        // Collinear chain (e.g. B-O and O-D form BD)
-        const chains = buildCollinearChains();
-        return chains.some(ch => ch.pts.some(p => p.id === p1.id) && ch.pts.some(p => p.id === p2.id));
-      }
-
       function distToSegment(px, py, x1, y1, x2, y2) {
-        const dx = x2 - x1, dy = y2 - y1;
-        const len2 = dx * dx + dy * dy;
+        const dx = x2 - x1, dy = y2 - y1, len2 = dx * dx + dy * dy;
         if (len2 < 1e-6) return Math.hypot(px - x1, py - y1);
-        let t = ((px - x1) * dx + (py - y1) * dy) / len2;
-        t = Math.max(0, Math.min(1, t));
+        const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / len2));
         return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
       }
 
@@ -1417,12 +1138,18 @@
         return Math.abs(dy * px - dx * py + x2 * y1 - y2 * x1) / len;
       }
 
-      // Build maximal collinear chains of segments & all points lying on them!
-      // Each chain: { origin, ux, uy, pts: [ordered Point objects along line], subSegs: [{ p1Id, p2Id, t1, t2 }] }
+      function pointInTriangle(px, py, a, b, c) {
+        const sign = (p1, p2, p3) => (p1.x - p3.x) * (p2.y - p3.y) - (p2.x - p3.x) * (p1.y - p3.y);
+        const p = { x: px, y: py };
+        const d1 = sign(p, a, b), d2 = sign(p, b, c), d3 = sign(p, c, a);
+        const hasNeg = (d1 < 0) || (d2 < 0) || (d3 < 0);
+        const hasPos = (d1 > 0) || (d2 > 0) || (d3 > 0);
+        return !(hasNeg && hasPos);
+      }
+
       function buildCollinearChains() {
         const visitedSegs = new Set();
         const chains = [];
-
         for (let i = 0; i < state.segments.length; i++) {
           const s0 = state.segments[i];
           if (visitedSegs.has(s0.id)) continue;
@@ -1432,7 +1159,6 @@
           if (len0 < 2) continue;
           const ux = (b0.x - a0.x) / len0, uy = (b0.y - a0.y) / len0;
 
-          // Gather all segments collinear with s0 that form a connected component
           const groupSegs = [s0];
           visitedSegs.add(s0.id);
           let expanded = true;
@@ -1444,143 +1170,86 @@
               if (!p1 || !p2) continue;
               if (distPointToLine(p1.x, p1.y, a0.x, a0.y, b0.x, b0.y) < 3.5 &&
                   distPointToLine(p2.x, p2.y, a0.x, a0.y, b0.x, b0.y) < 3.5) {
-                // Check overlap or shared endpoint with any segment in groupSegs
-                const touches = groupSegs.some(gs =>
-                  gs.p1Id === s.p1Id || gs.p1Id === s.p2Id || gs.p2Id === s.p1Id || gs.p2Id === s.p2Id
-                );
-                if (touches) {
-                  groupSegs.push(s);
-                  visitedSegs.add(s.id);
-                  expanded = true;
-                }
+                const touches = groupSegs.some(gs => gs.p1Id === s.p1Id || gs.p1Id === s.p2Id || gs.p2Id === s.p1Id || gs.p2Id === s.p2Id);
+                if (touches) { groupSegs.push(s); visitedSegs.add(s.id); expanded = true; }
               }
             }
           }
 
-          // Compute scalar range [minT, maxT] covered by groupSegs
           const proj = (p) => (p.x - a0.x) * ux + (p.y - a0.y) * uy;
           let minT = Infinity, maxT = -Infinity;
           groupSegs.forEach(gs => {
-            const p1 = getPoint(gs.p1Id), p2 = getPoint(gs.p2Id);
-            const t1 = proj(p1), t2 = proj(p2);
-            if (t1 < minT) minT = t1; if (t1 > maxT) maxT = t1;
-            if (t2 < minT) minT = t2; if (t2 > maxT) maxT = t2;
+            const t1 = proj(getPoint(gs.p1Id)), t2 = proj(getPoint(gs.p2Id));
+            minT = Math.min(minT, t1, t2); maxT = Math.max(maxT, t1, t2);
           });
 
-          // Find all points in state.points lying on this chain within [minT - 2, maxT + 2]
           const onLine = [];
           state.points.forEach(p => {
-            const d = distPointToLine(p.x, p.y, a0.x, a0.y, b0.x, b0.y);
-            if (d <= 4.0) {
+            if (distPointToLine(p.x, p.y, a0.x, a0.y, b0.x, b0.y) <= 4.0) {
               const t = proj(p);
-              if (t >= minT - 2 && t <= maxT + 2) {
-                onLine.push({ pt: p, t });
-              }
+              if (t >= minT - 2 && t <= maxT + 2) onLine.push({ pt: p, t });
             }
           });
           onLine.sort((x, y) => x.t - y.t);
-
-          // Deduplicate very close points
           const ordered = [];
-          onLine.forEach(item => {
-            if (ordered.length === 0 || Math.abs(item.t - ordered[ordered.length - 1].t) > 4) {
-              ordered.push(item);
-            }
-          });
+          onLine.forEach(item => { if (ordered.length === 0 || Math.abs(item.t - ordered[ordered.length - 1].t) > 4) ordered.push(item); });
 
           const subSegs = [];
           for (let k = 0; k < ordered.length - 1; k++) {
-            subSegs.push({
-              p1Id: ordered[k].pt.id,
-              p2Id: ordered[k + 1].pt.id,
-              t1: ordered[k].t,
-              t2: ordered[k + 1].t,
-              idx: k
-            });
+            subSegs.push({ p1Id: ordered[k].pt.id, p2Id: ordered[k + 1].pt.id, t1: ordered[k].t, t2: ordered[k + 1].t, idx: k });
           }
-          if (subSegs.length > 0) {
-            chains.push({
-              origin: a0, ux, uy,
-              pts: ordered.map(x => x.pt),
-              ts: ordered.map(x => x.t),
-              subSegs
-            });
-          }
+          if (subSegs.length > 0) chains.push({ origin: a0, ux, uy, pts: ordered.map(x => x.pt), segs: groupSegs, subSegs });
         }
         return chains;
       }
 
-      // Collinear snap when dragging a new segment outward from an existing point P1
+      function hasNamedSegment(n1, n2) {
+        const p1 = getPointByName(n1), p2 = getPointByName(n2);
+        if (!p1 || !p2) return false;
+        if (state.segments.some(s => (s.p1Id === p1.id && s.p2Id === p2.id) || (s.p1Id === p2.id && s.p2Id === p1.id))) return true;
+        return buildCollinearChains().some(ch => ch.pts.some(p => p.id === p1.id) && ch.pts.some(p => p.id === p2.id));
+      }
+
       function findCollinearSnap(startPtId, startX, startY, rawX, rawY, altKey) {
         if (altKey || !startPtId) return null;
         const dx = rawX - startX, dy = rawY - startY;
-        const dragLen = Math.hypot(dx, dy);
-        if (dragLen < 18) return null;
-
-        // Collect all neighbor points connected to startPtId (or collinearly on a segment through startPtId)
-        const refPts = [];
-        const seen = new Set();
+        if (Math.hypot(dx, dy) < 18) return null;
+        const refPts = [], seen = new Set();
         state.segments.forEach(s => {
-          let otherId = null;
-          if (s.p1Id === startPtId) otherId = s.p2Id;
-          else if (s.p2Id === startPtId) otherId = s.p1Id;
+          const otherId = s.p1Id === startPtId ? s.p2Id : (s.p2Id === startPtId ? s.p1Id : null);
           if (otherId && !seen.has(otherId)) {
             const op = getPoint(otherId);
-            if (op && Math.hypot(op.x - startX, op.y - startY) > 6) {
-              seen.add(otherId);
-              refPts.push(op);
-            }
+            if (op && Math.hypot(op.x - startX, op.y - startY) > 6) { seen.add(otherId); refPts.push(op); }
           }
         });
-        if (refPts.length === 0) return null;
-
         let best = null, bestPerp = COLLINEAR_PERP_PX;
         for (const q of refPts) {
-          const lx = startX - q.x, ly = startY - q.y;
-          const llen = Math.hypot(lx, ly);
+          const lx = startX - q.x, ly = startY - q.y, llen = Math.hypot(lx, ly);
           if (llen < 4) continue;
-          const ux = lx / llen, uy = ly / llen; // unit vector Q -> P1
-          const proj = dx * ux + dy * uy;
-          const perp = Math.abs(dx * (-uy) + dy * ux);
-          const angDiff = Math.atan2(perp, Math.abs(proj));
-          if (perp <= bestPerp && angDiff <= COLLINEAR_ANGLE_RAD) {
+          const ux = lx / llen, uy = ly / llen;
+          const proj = dx * ux + dy * uy, perp = Math.abs(dx * (-uy) + dy * ux);
+          if (perp <= bestPerp && Math.atan2(perp, Math.abs(proj)) <= COLLINEAR_ANGLE_RAD) {
             bestPerp = perp;
-            let px = startX + proj * ux;
-            let py = startY + proj * uy;
-            let hitCircle = false;
-
-            // If this collinear ray intersects any circle near the cursor, snap right onto the circle!
+            let px = startX + proj * ux, py = startY + proj * uy, hitCircle = false;
             for (const circ of state.circles) {
               const cp = getPoint(circ.centerId);
               if (!cp) continue;
               const endFar = { x: startX + (proj >= 0 ? 1 : -1) * 900 * ux, y: startY + (proj >= 0 ? 1 : -1) * 900 * uy };
-              const hits = intersectCircleSeg(cp.x, cp.y, circ.r, { x: startX, y: startY }, endFar);
-              for (const h of hits) {
-                if (Math.hypot(h.x - px, h.y - py) <= 18 && Math.hypot(h.x - startX, h.y - startY) > 10) {
-                  px = h.x; py = h.y; hitCircle = true; break;
-                }
+              for (const h of intersectCircleSeg(cp.x, cp.y, circ.r, { x: startX, y: startY }, endFar)) {
+                if (Math.hypot(h.x - px, h.y - py) <= 18 && Math.hypot(h.x - startX, h.y - startY) > 10) { px = h.x; py = h.y; hitCircle = true; break; }
               }
               if (hitCircle) break;
             }
-
-            best = {
-              x: px, y: py,
-              refPt: q,
-              hitCircle,
-              label: `Thẳng hàng với ${q.name || "?"}-${(getPoint(startPtId) && getPoint(startPtId).name) || "?"}`
-            };
+            best = { x: px, y: py, refPt: q, hitCircle, label: `Thẳng hàng ${q.name || "?"}-${(getPoint(startPtId) && getPoint(startPtId).name) || "?"}` };
           }
         }
         return best;
       }
 
-      // Compute exact tangent points from external point (ax, ay) to circle (cx, cy, r)
       function computeTangentPoints(ax, ay, cx, cy, r) {
-        const dx = ax - cx, dy = ay - cy;
-        const d = Math.hypot(dx, dy);
+        const dx = ax - cx, dy = ay - cy, d = Math.hypot(dx, dy);
         if (d <= r + 4) return [];
-        const alpha = Math.atan2(dy, dx);
-        const theta = Math.acos(Math.min(0.999, r / d));
+        const alpha = Math.atan2(dy, dx), theta = Math.acos(Math.min(0.999, r / d));
         return [
           { x: cx + r * Math.cos(alpha + theta), y: cy + r * Math.sin(alpha + theta), side: 1 },
           { x: cx + r * Math.cos(alpha - theta), y: cy + r * Math.sin(alpha - theta), side: -1 }
@@ -1593,13 +1262,9 @@
         for (const circ of state.circles) {
           const cp = getPoint(circ.centerId);
           if (!cp) continue;
-          const tps = computeTangentPoints(startX, startY, cp.x, cp.y, circ.r);
-          for (const tp of tps) {
+          for (const tp of computeTangentPoints(startX, startY, cp.x, cp.y, circ.r)) {
             const dist = Math.hypot(rawX - tp.x, rawY - tp.y);
-            if (dist < bestD) {
-              bestD = dist;
-              best = { x: tp.x, y: tp.y, circleId: circ.id, circleName: cp.name || "?", side: tp.side };
-            }
+            if (dist < bestD) { bestD = dist; best = { x: tp.x, y: tp.y, circleId: circ.id, circleName: cp.name || "?", side: tp.side }; }
           }
         }
         return best;
@@ -1609,8 +1274,7 @@
         const seg = getSegment(segId);
         if (!seg || !seg.isTangent) return;
         saveHistory();
-        seg.isTangent = false;
-        seg.tangentCircleId = null;
+        seg.isTangent = false; seg.tangentCircleId = null;
         [seg.p1Id, seg.p2Id].forEach(pid => {
           const p = getPoint(pid);
           if (p && p.kind === "tangent") { p.kind = "free"; delete p.tangentRef; }
@@ -1624,18 +1288,14 @@
         for (const c of state.circles) {
           if (excludeCircleId && c.id === excludeCircleId) continue;
           const cp = getPoint(c.centerId);
-          if (!cp) continue;
-          if (Math.hypot(cp.x - cx, cp.y - cy) <= DUP_TOL && Math.abs(c.r - r) <= DUP_TOL) return c;
+          if (cp && Math.hypot(cp.x - cx, cp.y - cy) <= DUP_TOL && Math.abs(c.r - r) <= DUP_TOL) return c;
         }
         return null;
       }
 
       function addSegmentUnique(p1Id, p2Id, extra) {
         if (!p1Id || !p2Id || p1Id === p2Id) return null;
-        const exists = state.segments.some(s =>
-          (s.p1Id === p1Id && s.p2Id === p2Id) || (s.p1Id === p2Id && s.p2Id === p1Id)
-        );
-        if (exists) return null;
+        if (state.segments.some(s => (s.p1Id === p1Id && s.p2Id === p2Id) || (s.p1Id === p2Id && s.p2Id === p1Id))) return null;
         const seg = Object.assign({ id: genId("seg"), p1Id, p2Id, isTangent: false, tangentCircleId: null }, extra || {});
         state.segments.push(seg);
         return seg;
@@ -1643,13 +1303,7 @@
 
       function deleteObjectByType(type, id) {
         saveHistory();
-        if (type === "triangle") {
-          state.triangleMarks = state.triangleMarks.filter(t => t.id !== id);
-          state.hoverObj = null;
-          renderAll();
-          showToast("Đã xóa tô màu tam giác.");
-          return;
-        }
+        if (type === "triangle") { state.triangleMarks = state.triangleMarks.filter(t => t.id !== id); renderAll(); showToast("Đã bỏ tô màu tam giác."); return; }
         const delPts = new Set(), delSegs = new Set(), delCirs = new Set();
         if (type === "point") delPts.add(id);
         else if (type === "segment") delSegs.add(id);
@@ -1665,9 +1319,7 @@
             if (p.kind === "inter" && p.interRef) {
               const ref = p.interRef;
               if ((ref.type === "cs" && (delCirs.has(ref.aId) || delSegs.has(ref.bId))) ||
-                  (ref.type === "ss" && (delSegs.has(ref.aId) || delSegs.has(ref.bId)))) {
-                delPts.add(p.id); changed = true;
-              }
+                  (ref.type === "ss" && (delSegs.has(ref.aId) || delSegs.has(ref.bId)))) { delPts.add(p.id); changed = true; }
             } else if (p.kind === "tangent" && p.tangentRef) {
               if (delCirs.has(p.tangentRef.circleId) || delPts.has(p.tangentRef.fromPtId)) { p.kind = "free"; delete p.tangentRef; }
             }
@@ -1680,16 +1332,10 @@
         state.angleMarks = state.angleMarks.filter(m => !delPts.has(m.vertexId) && !delPts.has(m.p1Id) && !delPts.has(m.p2Id));
         state.segMarks = state.segMarks.filter(m => !delPts.has(m.p1Id) && !delPts.has(m.p2Id));
         state.triangleMarks = state.triangleMarks.filter(t => !delPts.has(t.p1Id) && !delPts.has(t.p2Id) && !delPts.has(t.p3Id));
-
         if (state.connectStartId && delPts.has(state.connectStartId)) state.connectStartId = null;
-        state.lastSelectedSubSeg = null;
-        state.namingQueue = state.namingQueue.filter(it => !(it.kind === "point" && delPts.has(it.pointId)));
-        state.activeAnglePopover = null;
-        state.activeTriPopover = null;
-        state.hoverObj = null;
-
-        renderAll(); renderNamingPopover(); renderAnglePopover(); renderTriPopover();
-        showToast("Đã xóa " + (type === "circle" ? "đường tròn" : type === "segment" ? "đoạn thẳng" : "điểm") + ".");
+        closeAllPopovers();
+        renderAll();
+        showToast("Đã xóa.");
       }
 
       /* =========================================================
@@ -1700,30 +1346,22 @@
         if (Math.abs(d) < 1e-6) return null;
         const t = ((p1.x - p3.x) * (p3.y - p4.y) - (p1.y - p3.y) * (p3.x - p4.x)) / d;
         const u = -((p1.x - p2.x) * (p1.y - p3.y) - (p1.y - p2.y) * (p1.x - p3.x)) / d;
-        if (t > 0.02 && t < 0.98 && u > 0.02 && u < 0.98) {
-          return { x: p1.x + t * (p2.x - p1.x), y: p1.y + t * (p2.y - p1.y) };
-        }
-        return null;
+        return (t > 0.02 && t < 0.98 && u > 0.02 && u < 0.98) ? { x: p1.x + t * (p2.x - p1.x), y: p1.y + t * (p2.y - p1.y) } : null;
       }
 
       function intersectCircleSeg(cx, cy, r, p1, p2) {
-        const dx = p2.x - p1.x, dy = p2.y - p1.y;
-        const fx = p1.x - cx, fy = p1.y - cy;
+        const dx = p2.x - p1.x, dy = p2.y - p1.y, fx = p1.x - cx, fy = p1.y - cy;
         const a = dx * dx + dy * dy;
         if (a < 1e-6) return [];
-        const b = 2 * (fx * dx + fy * dy);
-        const c = fx * fx + fy * fy - r * r;
-        const disc = b * b - 4 * a * c;
-        const pts = [];
-        const distLine = Math.abs(dx * fy - dy * fx) / Math.sqrt(a);
+        const b = 2 * (fx * dx + fy * dy), c = fx * fx + fy * fy - r * r, disc = b * b - 4 * a * c;
+        const pts = [], distLine = Math.abs(dx * fy - dy * fx) / Math.sqrt(a);
         if (disc < 0 && Math.abs(distLine - r) <= 3.5) {
           const t = -b / (2 * a);
           if (t >= -0.02 && t <= 1.02) { const tt = Math.max(0, Math.min(1, t)); pts.push({ x: p1.x + tt * dx, y: p1.y + tt * dy }); }
           return pts;
         }
         if (disc < 0) return [];
-        const sqrtD = Math.sqrt(disc);
-        const t1 = (-b - sqrtD) / (2 * a), t2 = (-b + sqrtD) / (2 * a);
+        const sqrtD = Math.sqrt(disc), t1 = (-b - sqrtD) / (2 * a), t2 = (-b + sqrtD) / (2 * a);
         if (t1 >= -0.01 && t1 <= 1.01) { const tt = Math.max(0, Math.min(1, t1)); pts.push({ x: p1.x + tt * dx, y: p1.y + tt * dy }); }
         if (t2 >= -0.01 && t2 <= 1.01 && Math.abs(t2 - t1) > 0.03) { const tt = Math.max(0, Math.min(1, t2)); pts.push({ x: p1.x + tt * dx, y: p1.y + tt * dy }); }
         return pts;
@@ -1796,7 +1434,7 @@
       }
 
       /* =========================================================
-         6. SUY LUAN HIT-TEST: POINT > ANGLE > ATOMIC SUB-SEGMENT
+         6. HIT-TESTING & RIGHT-CLICK CONTEXT MENU
       ========================================================= */
       function normAngle(a) { let r = a % (2 * Math.PI); return r < 0 ? r + 2 * Math.PI : r; }
 
@@ -1805,9 +1443,7 @@
         if (!v) return [];
         const rays = [], seen = new Set();
         state.segments.forEach(seg => {
-          let otherId = null;
-          if (seg.p1Id === vertexId) otherId = seg.p2Id;
-          else if (seg.p2Id === vertexId) otherId = seg.p1Id;
+          const otherId = seg.p1Id === vertexId ? seg.p2Id : (seg.p2Id === vertexId ? seg.p1Id : null);
           if (otherId && !seen.has(otherId)) {
             const op = getPoint(otherId);
             if (op && Math.hypot(op.x - v.x, op.y - v.y) > 4) { seen.add(otherId); rays.push({ ptId: otherId, angle: normAngle(Math.atan2(op.y - v.y, op.x - v.x)) }); }
@@ -1829,8 +1465,7 @@
         const n = rays.length;
         if (n < 2) return null;
         for (let i = 0; i < n; i++) {
-          const r1 = rays[i], r2 = rays[(i + 1) % n];
-          const span = normAngle(r2.angle - r1.angle);
+          const r1 = rays[i], r2 = rays[(i + 1) % n], span = normAngle(r2.angle - r1.angle);
           if (normAngle(phi - r1.angle) <= span + 1e-6) {
             if (span >= Math.PI - 0.03) return null;
             return { idx1: i, idx2: (i + 1) % n, p1Id: r1.ptId, p2Id: r2.ptId, a1: r1.angle, span };
@@ -1839,7 +1474,6 @@
         return null;
       }
 
-      // Hit-test atomic sub-segment (small piece first!)
       function findSubSegmentAt(rawX, rawY) {
         const chains = buildCollinearChains();
         let best = null, bestD = 11;
@@ -1848,29 +1482,13 @@
             const p1 = getPoint(sub.p1Id), p2 = getPoint(sub.p2Id);
             if (!p1 || !p2) continue;
             const d = distToSegment(rawX, rawY, p1.x, p1.y, p2.x, p2.y);
-            if (d <= bestD) {
-              bestD = d;
-              best = { p1Id: sub.p1Id, p2Id: sub.p2Id, subIdx: sub.idx, chain: ch };
-            }
+            if (d <= bestD) { bestD = d; best = { p1Id: sub.p1Id, p2Id: sub.p2Id, subIdx: sub.idx, chain: ch }; }
           }
         }
         return best;
       }
 
-      function updateCraftHover(rawX, rawY) {
-        state.craftHoverPointId = null;
-        state.craftHoverAngle = null;
-        state.craftHoverSubSeg = null;
-
-        // 1. Point (<= 15px) strictly beats Angle
-        let nearPt = null, bestPtD = PT_SELECT_RADIUS;
-        state.points.forEach(p => {
-          const d = Math.hypot(rawX - p.x, rawY - p.y);
-          if (d <= bestPtD) { bestPtD = d; nearPt = p; }
-        });
-        if (nearPt) { state.craftHoverPointId = nearPt.id; return; }
-
-        // 2. Angle (15px < d <= 54px)
+      function findAngleAt(rawX, rawY) {
         let bestAng = null, bestVertD = ANG_SELECT_RADIUS;
         state.points.forEach(v => {
           const d = Math.hypot(rawX - v.x, rawY - v.y);
@@ -1878,30 +1496,158 @@
             const rays = getIncidentRays(v.id);
             if (rays.length >= 2) {
               const sec = findSectorAtAngle(rays, normAngle(Math.atan2(rawY - v.y, rawX - v.x)));
-              if (sec) {
-                bestVertD = d;
-                bestAng = { vertexId: v.id, p1Id: sec.p1Id, p2Id: sec.p2Id, a1: sec.a1, span: sec.span, rays, startIdx1: sec.idx1, startIdx2: sec.idx2 };
-              }
+              if (sec) { bestVertD = d; bestAng = { vertexId: v.id, p1Id: sec.p1Id, p2Id: sec.p2Id, a1: sec.a1, span: sec.span, rays, startIdx1: sec.idx1, startIdx2: sec.idx2 }; }
             }
           }
         });
-        if (bestAng) { state.craftHoverAngle = bestAng; return; }
+        return bestAng;
+      }
 
-        // 3. Atomic Sub-Segment (small segment first!)
+      function updateCraftHover(rawX, rawY) {
+        state.craftHoverPointId = null; state.craftHoverAngle = null; state.craftHoverSubSeg = null;
+        let nearPt = null, bestPtD = PT_SELECT_RADIUS;
+        state.points.forEach(p => { const d = Math.hypot(rawX - p.x, rawY - p.y); if (d <= bestPtD) { bestPtD = d; nearPt = p; } });
+        if (nearPt) { state.craftHoverPointId = nearPt.id; return; }
+        const ang = findAngleAt(rawX, rawY);
+        if (ang) { state.craftHoverAngle = ang; return; }
         const sub = findSubSegmentAt(rawX, rawY);
         if (sub) state.craftHoverSubSeg = sub;
       }
 
+      function showContextMenu(clientX, clientY, header, items) {
+        ctxMenu.innerHTML = "";
+        if (header) {
+          const h = document.createElement("div");
+          h.className = "ctx-header"; h.textContent = header;
+          ctxMenu.appendChild(h);
+        }
+        items.forEach(it => {
+          if (it === "-") {
+            const sep = document.createElement("div"); sep.className = "ctx-sep"; ctxMenu.appendChild(sep);
+            return;
+          }
+          const btn = document.createElement("button");
+          btn.className = "ctx-item" + (it.danger ? " danger" : "");
+          btn.textContent = it.label;
+          btn.onclick = () => { ctxMenu.classList.remove("visible"); it.action(); };
+          ctxMenu.appendChild(btn);
+        });
+        ctxMenu.classList.add("visible");
+        const mw = ctxMenu.offsetWidth || 200, mh = ctxMenu.offsetHeight || 180;
+        ctxMenu.style.left = Math.min(window.innerWidth - mw - 10, Math.max(8, clientX)) + "px";
+        ctxMenu.style.top = Math.min(window.innerHeight - mh - 10, Math.max(8, clientY)) + "px";
+      }
+
+      paperViewport.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+        closeAllPopovers();
+        const raw = clientToPaper(e.clientX, e.clientY);
+
+        // 1. Point hit
+        let hitPt = null, bestPtD = PT_SELECT_RADIUS;
+        state.points.forEach(p => { const d = Math.hypot(raw.x - p.x, raw.y - p.y); if (d <= bestPtD) { bestPtD = d; hitPt = p; } });
+        if (hitPt) {
+          showContextMenu(e.clientX, e.clientY, hitPt.name ? ("Điểm " + hitPt.name) : "Điểm chưa đặt tên", [
+            { label: "Đặt / Đổi tên điểm...", action: () => enqueueNaming([{ kind: "point", pointId: hitPt.id, title: "Đổi tên điểm" }]) },
+            { label: "Không đặt tên (ẩn nhãn)", action: () => { saveHistory(); hitPt.name = ""; hitPt.noName = true; renderAll(); } },
+            "-",
+            { label: "Xóa điểm này", danger: true, action: () => deleteObjectByType("point", hitPt.id) }
+          ]);
+          return;
+        }
+
+        // 2. Unnamed Intersection hit
+        const hitInter = state.unnamedInters.find(it => Math.hypot(raw.x - it.x, raw.y - it.y) <= 15);
+        if (hitInter) {
+          showContextMenu(e.clientX, e.clientY, hitInter.title, [
+            { label: "Đặt tên giao điểm...", action: () => enqueueNaming([{ kind: "inter", interKey: hitInter.interKey, x: hitInter.x, y: hitInter.y, interRef: hitInter.interRef, title: hitInter.title }]) },
+            { label: "Không đặt tên (ẩn dấu ?)", action: () => { saveHistory(); state.points.push({ id: genId("pt"), x: hitInter.x, y: hitInter.y, name: "", noName: true, kind: "inter", interRef: hitInter.interRef }); renderAll(); } }
+          ]);
+          return;
+        }
+
+        // 3. Segment hit (sub-segment or raw segment)
+        const hitSub = findSubSegmentAt(raw.x, raw.y);
+        if (hitSub) {
+          const rawSeg = state.segments.find(s => (s.p1Id === hitSub.p1Id && s.p2Id === hitSub.p2Id) || (s.p1Id === hitSub.p2Id && s.p2Id === hitSub.p1Id)) || hitSub.chain.segs[0];
+          const lbl = pairDisplayLabel(hitSub.p1Id, hitSub.p2Id);
+          const items = [
+            { label: "Đánh dấu = (1 gạch)", action: () => setSubSegmentMark(hitSub.p1Id, hitSub.p2Id, "tick1") },
+            { label: "Đánh dấu = (2 gạch)", action: () => setSubSegmentMark(hitSub.p1Id, hitSub.p2Id, "tick2") },
+            { label: "Đánh dấu = (3 gạch)", action: () => setSubSegmentMark(hitSub.p1Id, hitSub.p2Id, "tick3") },
+            { label: "Đánh dấu song song //", action: () => setSubSegmentMark(hitSub.p1Id, hitSub.p2Id, "par1") },
+            { label: "Bỏ ký hiệu đoạn", action: () => setSubSegmentMark(hitSub.p1Id, hitSub.p2Id, "clear") }
+          ];
+          if (rawSeg && rawSeg.isTangent) {
+            items.push("-", { label: "Không phải tiếp tuyến", action: () => removeTangentProperty(rawSeg.id) });
+          }
+          if (rawSeg) {
+            items.push("-", { label: "Xóa đoạn thẳng", danger: true, action: () => deleteObjectByType("segment", rawSeg.id) });
+          }
+          showContextMenu(e.clientX, e.clientY, "Đoạn " + lbl, items);
+          return;
+        }
+
+        // 4. Angle sector hit
+        const hitAng = findAngleAt(raw.x, raw.y);
+        if (hitAng) {
+          const albl = getAngleDisplayLabel(hitAng.vertexId, hitAng.p1Id, hitAng.p2Id);
+          showContextMenu(e.clientX, e.clientY, "Góc " + albl, [
+            { label: "Đánh dấu góc vuông (90°)", action: () => setAngleMark(hitAng.vertexId, hitAng.p1Id, hitAng.p2Id, "right") },
+            { label: "Góc bằng nhau - Nhóm 1", action: () => setAngleMark(hitAng.vertexId, hitAng.p1Id, hitAng.p2Id, "eq1") },
+            { label: "Góc bằng nhau - Nhóm 2", action: () => setAngleMark(hitAng.vertexId, hitAng.p1Id, hitAng.p2Id, "eq2") },
+            { label: "Góc bằng nhau - Nhóm 3", action: () => setAngleMark(hitAng.vertexId, hitAng.p1Id, hitAng.p2Id, "eq3") },
+            "-",
+            { label: "Xóa ký hiệu góc", danger: true, action: () => setAngleMark(hitAng.vertexId, hitAng.p1Id, hitAng.p2Id, "clear") }
+          ]);
+          return;
+        }
+
+        // 5. Circle rim hit
+        const hitCirc = state.circles.find(c => {
+          const cp = getPoint(c.centerId);
+          return cp && Math.abs(Math.hypot(raw.x - cp.x, raw.y - cp.y) - c.r) <= 10;
+        });
+        if (hitCirc) {
+          const cp = getPoint(hitCirc.centerId);
+          showContextMenu(e.clientX, e.clientY, "Đường tròn (" + ((cp && cp.name) || "?") + ")", [
+            { label: "Đổi tên tâm...", action: () => enqueueNaming([{ kind: "point", pointId: hitCirc.centerId, title: "Đổi tên tâm", preferCenter: true }]) },
+            "-",
+            { label: "Xóa đường tròn", danger: true, action: () => deleteObjectByType("circle", hitCirc.id) }
+          ]);
+          return;
+        }
+
+        // 6. Shaded Triangle hit
+        const hitTri = state.triangleMarks.find(tm => {
+          const a = getPoint(tm.p1Id), b = getPoint(tm.p2Id), c = getPoint(tm.p3Id);
+          return a && b && c && pointInTriangle(raw.x, raw.y, a, b, c);
+        });
+        if (hitTri) {
+          showContextMenu(e.clientX, e.clientY, getTriDisplayLabel(hitTri.p1Id, hitTri.p2Id, hitTri.p3Id), [
+            { label: "Đổi màu nhạt...", action: () => { state.activeTriPopover = { p1Id: hitTri.p1Id, p2Id: hitTri.p2Id, p3Id: hitTri.p3Id }; renderTriPopover(); } },
+            { label: "Bỏ tô màu tam giác", danger: true, action: () => deleteObjectByType("triangle", hitTri.id) }
+          ]);
+          return;
+        }
+
+        // 7. Empty paper menu
+        showContextMenu(e.clientX, e.clientY, "Trang giấy", [
+          { label: state.gridSnap ? "Tắt Snap ô ly" : "Bật Snap ô ly", action: () => { state.gridSnap = !state.gridSnap; showToast(state.gridSnap ? "Snap ô ly: Bật" : "Snap ô ly: Tắt"); } },
+          { label: "Hoàn tác (Ctrl+Z)", action: undoLast },
+          { label: "Căn vừa màn hình", action: fitPaperToViewport },
+          "-",
+          { label: "Xóa trắng trang giấy", danger: true, action: clearPaper }
+        ]);
+      });
+
       /* =========================================================
-         7. MANUAL MARKS (ANGLE, SUB-SEGMENT, TRIANGLE) & FACTS
+         7. MANUAL MARKS, AUTO-ADVANCING STEPS & PROBLEM PARSER
       ========================================================= */
       function setAngleMark(vertexId, p1Id, p2Id, kind) {
         saveHistory();
         state.angleMarks = state.angleMarks.filter(m => !(m.vertexId === vertexId && ((m.p1Id === p1Id && m.p2Id === p2Id) || (m.p1Id === p2Id && m.p2Id === p1Id))));
-        if (kind !== "clear") {
-          state.angleMarks.push({ id: genId("am"), vertexId, p1Id, p2Id, kind });
-          showToast("Đã đánh dấu " + getAngleDisplayLabel(vertexId, p1Id, p2Id));
-        } else showToast("Đã xóa ký hiệu góc.");
+        if (kind !== "clear") state.angleMarks.push({ id: genId("am"), vertexId, p1Id, p2Id, kind });
         state.activeAnglePopover = null;
         renderAnglePopover();
         renderAll();
@@ -1911,10 +1657,7 @@
         if (!p1Id || !p2Id) return;
         saveHistory();
         state.segMarks = state.segMarks.filter(m => !((m.p1Id === p1Id && m.p2Id === p2Id) || (m.p1Id === p2Id && m.p2Id === p1Id)));
-        if (kind !== "clear") {
-          state.segMarks.push({ id: genId("sm"), p1Id, p2Id, kind });
-          showToast("Đã đánh dấu đoạn " + pairDisplayLabel(p1Id, p2Id));
-        } else showToast("Đã bỏ ký hiệu đoạn thẳng.");
+        if (kind !== "clear") state.segMarks.push({ id: genId("sm"), p1Id, p2Id, kind });
         renderAll();
       }
 
@@ -1922,10 +1665,7 @@
         saveHistory();
         const keySet = [p1Id, p2Id, p3Id].sort().join("|");
         state.triangleMarks = state.triangleMarks.filter(t => [t.p1Id, t.p2Id, t.p3Id].sort().join("|") !== keySet);
-        if (colorKey !== "clear" && TRI_COLORS[colorKey]) {
-          state.triangleMarks.push({ id: genId("tri"), p1Id, p2Id, p3Id, color: colorKey });
-          showToast("Đã tô màu " + getTriDisplayLabel(p1Id, p2Id, p3Id));
-        } else showToast("Đã bỏ tô màu tam giác.");
+        if (colorKey !== "clear" && TRI_COLORS[colorKey]) state.triangleMarks.push({ id: genId("tri"), p1Id, p2Id, p3Id, color: colorKey });
         state.activeTriPopover = null;
         renderTriPopover();
         renderAll();
@@ -1933,9 +1673,7 @@
 
       function getManualMarkFacts() {
         const out = [];
-        state.angleMarks.filter(m => m.kind === "right").forEach(m => {
-          out.push({ id: "mfact:ang_" + m.id, label: getAngleDisplayLabel(m.vertexId, m.p1Id, m.p2Id) + " = 90°" });
-        });
+        state.angleMarks.filter(m => m.kind === "right").forEach(m => out.push({ id: "mfact:ang_" + m.id, label: getAngleDisplayLabel(m.vertexId, m.p1Id, m.p2Id) + " = 90°" }));
         ["eq1", "eq2", "eq3"].forEach(grp => {
           const list = state.angleMarks.filter(m => m.kind === grp);
           if (list.length >= 2) out.push({ id: "mfact:grp_" + grp, label: list.map(m => getAngleDisplayLabel(m.vertexId, m.p1Id, m.p2Id)).join(" = ") });
@@ -1948,18 +1686,12 @@
           const list = state.segMarks.filter(m => m.kind === pk);
           if (list.length >= 2) out.push({ id: "mfact:par_" + pk, label: list.map(m => pairDisplayLabel(m.p1Id, m.p2Id)).join(" // ") });
         });
-        state.segments.filter(s => s.isTangent).forEach(s => {
-          const circ = getCircle(s.tangentCircleId), cp = circ ? getPoint(circ.centerId) : null;
-          out.push({ id: "mfact:tan_" + s.id, label: getSegmentDisplayLabel(s) + " tiếp tuyến (" + (cp && cp.name ? cp.name : "?") + ")" });
-        });
         return out;
       }
 
-      /* =========================================================
-         8. PROBLEM PARSER & POPOVERS
-      ========================================================= */
       function parseProblemText(text) {
         state.problemText = text;
+        state.autoSwitchedToCraft = false;
         const letters = [];
         const addL = (ch) => { if (/^[A-Z]$/.test(ch) && !letters.includes(ch)) letters.push(ch); };
         const cleanedForR = text.replace(/\(O\s*;\s*R\)/g, "(O)").replace(/theo\s+R\b/gi, "").replace(/\b\d*R(\/\d+)?\b/g, "");
@@ -1982,7 +1714,8 @@
             const ch = m[1].toUpperCase();
             if (!reqPts.includes(ch)) reqPts.push(ch);
           }
-          return { id: "cl_" + idx, text: ctext, reqCircles, reqPts, reqSegs, br: ctext.endsWith(".") || idx === rawClauses.length - 1 };
+          const isIntro = !/^[a-d]\)/i.test(ctext) && !/chứng\s*minh|tính\s*độ\s*dài/i.test(ctext);
+          return { id: "cl_" + idx, text: ctext, reqCircles, reqPts, reqSegs, isIntro, br: ctext.endsWith(".") || idx === rawClauses.length - 1 };
         });
         renderAll();
       }
@@ -1996,6 +1729,34 @@
         return { done: met === total, partial: met > 0 && met < total };
       }
 
+      // Auto-advance step when base geometry finishes or current node solves!
+      function checkAutoAdvance() {
+        // 1. If all intro clauses are complete and we haven't auto-switched yet -> nudge/switch to Suy luan!
+        const introClauses = state.clauses.filter(c => c.isIntro);
+        if (introClauses.length > 0 && !state.autoSwitchedToCraft && introClauses.every(c => evaluateClause(c).done)) {
+          state.autoSwitchedToCraft = true;
+          if (state.tool === "draw" || state.tool === "circle") {
+            setTool("craft");
+            showToast("Đã vẽ đủ hình gốc! Tự chuyển sang chế độ Suy luận (C).");
+          }
+        }
+        // 2. If active reasoning node is solved -> automatically advance to next unsolved step!
+        const curNode = NODES[state.activeNodeId];
+        if (curNode && state.solvedNodes.has(curNode.id)) {
+          const curIdx = STEP_ORDER.indexOf(curNode.id);
+          if (curIdx >= 0 && curIdx < STEP_ORDER.length - 1) {
+            const nextId = STEP_ORDER[curIdx + 1];
+            state.activeNodeId = nextId;
+            state.craftSlots = [];
+            state.matchedRecipeId = null;
+            showToast("Tự chuyển sang: " + NODES[nextId].title);
+          }
+        }
+      }
+
+      /* =========================================================
+         8. POPOVER POSITIONING & NAMING
+      ========================================================= */
       function paperToViewportPx(px, py) {
         return { x: state.view.tx + px * state.view.scale, y: state.view.ty + py * state.view.scale };
       }
@@ -2014,25 +1775,21 @@
           const p = getPoint(item.pointId);
           if (!p) { state.namingQueue.shift(); renderNamingPopover(); return; }
           x = p.x; y = p.y; btnPopDelete.style.display = "inline-block";
-        } else {
-          x = item.x; y = item.y; btnPopDelete.style.display = "none";
-        }
+        } else { x = item.x; y = item.y; btnPopDelete.style.display = "none"; }
 
         const tanSeg = item.tangentSegId ? getSegment(item.tangentSegId) : null;
         if (tanSeg && tanSeg.isTangent) {
           const circ = getCircle(tanSeg.tangentCircleId), cp = circ ? getPoint(circ.centerId) : null;
-          popTangentLabel.textContent = `Snap: Tiếp tuyến (${cp && cp.name ? cp.name : "?"})`;
+          popTangentLabel.textContent = `Tiếp tuyến (${(cp && cp.name) || "?"})`;
           popTangentBanner.classList.add("visible");
         } else popTangentBanner.classList.remove("visible");
 
         const vp = paperToViewportPx(x, y);
-        const rect = paperViewport.getBoundingClientRect();
-        namePopover.style.left = Math.max(10, Math.min(rect.width - 290, vp.x + 16)) + "px";
-        namePopover.style.top = Math.max(54, Math.min(rect.height - 185, vp.y - 24)) + "px";
+        namePopover.style.left = Math.max(10, Math.min(window.innerWidth - 295, vp.x + 16)) + "px";
+        namePopover.style.top = Math.max(64, Math.min(window.innerHeight - 185, vp.y - 24)) + "px";
         namePopover.classList.add("visible");
 
-        const remText = state.namingQueue.length > 1 ? ` (còn ${state.namingQueue.length})` : "";
-        popTitle.textContent = item.title + remText;
+        popTitle.textContent = item.title + (state.namingQueue.length > 1 ? ` (${state.namingQueue.length})` : "");
         popCustomInput.value = "";
 
         const usedNames = new Set(state.points.map(p => p.name).filter(Boolean));
@@ -2054,29 +1811,19 @@
         if (!clean || state.namingQueue.length === 0) return;
         const item = state.namingQueue.shift();
         saveHistory();
-        if (item.kind === "point") {
-          const p = getPoint(item.pointId);
-          if (p) { p.name = clean; p.noName = false; }
-        } else if (item.kind === "inter") {
-          state.points.push({ id: genId("pt"), x: item.x, y: item.y, name: clean, noName: false, kind: "inter", interRef: item.interRef });
-        }
-        showToast("Đã đặt tên điểm " + clean);
+        if (item.kind === "point") { const p = getPoint(item.pointId); if (p) { p.name = clean; p.noName = false; } }
+        else if (item.kind === "inter") state.points.push({ id: genId("pt"), x: item.x, y: item.y, name: clean, noName: false, kind: "inter", interRef: item.interRef });
         renderAll();
+        checkAutoAdvance();
         renderNamingPopover();
       }
 
-      // "Không đặt tên" action: keeps point cleanly without "?" label or pulsing ring
       function markCurrentPopoverNoName() {
         if (state.namingQueue.length === 0) return;
         const item = state.namingQueue.shift();
         saveHistory();
-        if (item.kind === "point") {
-          const p = getPoint(item.pointId);
-          if (p) { p.name = ""; p.noName = true; }
-        } else if (item.kind === "inter") {
-          state.points.push({ id: genId("pt"), x: item.x, y: item.y, name: "", noName: true, kind: "inter", interRef: item.interRef });
-        }
-        showToast("Đã giữ điểm không đặt tên.");
+        if (item.kind === "point") { const p = getPoint(item.pointId); if (p) { p.name = ""; p.noName = true; } }
+        else if (item.kind === "inter") state.points.push({ id: genId("pt"), x: item.x, y: item.y, name: "", noName: true, kind: "inter", interRef: item.interRef });
         renderAll();
         renderNamingPopover();
       }
@@ -2087,10 +1834,9 @@
         const v = getPoint(ap.vertexId);
         if (!v) { state.activeAnglePopover = null; angleMarkPopover.classList.remove("visible"); return; }
         const vp = paperToViewportPx(v.x, v.y);
-        const rect = paperViewport.getBoundingClientRect();
-        angleMarkPopover.style.left = Math.max(10, Math.min(rect.width - 265, vp.x + 22)) + "px";
-        angleMarkPopover.style.top = Math.max(54, Math.min(rect.height - 165, vp.y - 30)) + "px";
-        anglePopTitle.textContent = "Đánh dấu góc " + getAngleDisplayLabel(ap.vertexId, ap.p1Id, ap.p2Id);
+        angleMarkPopover.style.left = Math.max(10, Math.min(window.innerWidth - 265, vp.x + 22)) + "px";
+        angleMarkPopover.style.top = Math.max(64, Math.min(window.innerHeight - 165, vp.y - 30)) + "px";
+        anglePopTitle.textContent = "Góc " + getAngleDisplayLabel(ap.vertexId, ap.p1Id, ap.p2Id);
         angleMarkPopover.classList.add("visible");
       }
 
@@ -2099,11 +1845,9 @@
         if (!tp) { triMarkPopover.classList.remove("visible"); return; }
         const a = getPoint(tp.p1Id), b = getPoint(tp.p2Id), c = getPoint(tp.p3Id);
         if (!a || !b || !c) { state.activeTriPopover = null; triMarkPopover.classList.remove("visible"); return; }
-        const cx = (a.x + b.x + c.x) / 3, cy = (a.y + b.y + c.y) / 3;
-        const vp = paperToViewportPx(cx, cy);
-        const rect = paperViewport.getBoundingClientRect();
-        triMarkPopover.style.left = Math.max(10, Math.min(rect.width - 285, vp.x + 12)) + "px";
-        triMarkPopover.style.top = Math.max(54, Math.min(rect.height - 160, vp.y - 24)) + "px";
+        const vp = paperToViewportPx((a.x + b.x + c.x) / 3, (a.y + b.y + c.y) / 3);
+        triMarkPopover.style.left = Math.max(10, Math.min(window.innerWidth - 285, vp.x + 12)) + "px";
+        triMarkPopover.style.top = Math.max(64, Math.min(window.innerHeight - 155, vp.y - 24)) + "px";
         triPopTitle.textContent = "Tô màu " + getTriDisplayLabel(tp.p1Id, tp.p2Id, tp.p3Id);
         triMarkPopover.classList.add("visible");
       }
@@ -2117,7 +1861,7 @@
         if (!state.gridSnap) return { x: cx, y: cy };
         return {
           x: Math.max(140, Math.min(728, Math.round(cx / GRID) * GRID)),
-          y: Math.max(112, Math.min(1008, Math.round(cy / GRID) * GRID))
+          y: Math.max(112, Math.min(1036, Math.round(cy / GRID) * GRID))
         };
       }
 
@@ -2161,42 +1905,34 @@
       }
 
       function fitPaperToViewport() {
-        const rect = paperViewport.getBoundingClientRect();
-        if (rect.width < 50 || rect.height < 50) return;
-        const s = Math.min((rect.width - 36) / PAPER.w, (rect.height - 96) / PAPER.h, 1.05);
-        state.view.scale = Math.max(0.4, Math.min(2.2, s));
-        state.view.tx = (rect.width - PAPER.w * state.view.scale) / 2;
-        state.view.ty = Math.max(50, (rect.height - PAPER.h * state.view.scale) / 2 + 6);
+        const w = window.innerWidth, h = window.innerHeight;
+        const s = Math.min((w - 48) / PAPER.w, (h - 96) / PAPER.h, 1.05);
+        state.view.scale = Math.max(0.45, Math.min(2.2, s));
+        state.view.tx = (w - PAPER.w * state.view.scale) / 2;
+        state.view.ty = Math.max(62, (h - PAPER.h * state.view.scale) / 2 + 16);
         applyViewTransform();
       }
 
       function setZoomAtPoint(newScale, clientX, clientY) {
         const clamped = Math.max(0.4, Math.min(2.6, newScale));
-        const rect = paperViewport.getBoundingClientRect();
-        const vx = clientX - rect.left, vy = clientY - rect.top;
-        const wx = (vx - state.view.tx) / state.view.scale, wy = (vy - state.view.ty) / state.view.scale;
+        const wx = (clientX - state.view.tx) / state.view.scale, wy = (clientY - state.view.ty) / state.view.scale;
         state.view.scale = clamped;
-        state.view.tx = vx - wx * clamped;
-        state.view.ty = vy - wy * clamped;
+        state.view.tx = clientX - wx * clamped;
+        state.view.ty = clientY - wy * clamped;
         applyViewTransform();
       }
 
       function clientToPaper(clientX, clientY) {
-        const rect = paperViewport.getBoundingClientRect();
-        return {
-          x: (clientX - rect.left - state.view.tx) / state.view.scale,
-          y: (clientY - rect.top - state.view.ty) / state.view.scale
-        };
+        return { x: (clientX - state.view.tx) / state.view.scale, y: (clientY - state.view.ty) / state.view.scale };
       }
 
       paperViewport.addEventListener("wheel", function (e) {
         e.preventDefault();
-        const factor = e.deltaY < 0 ? 1.1 : 1 / 1.1;
-        setZoomAtPoint(state.view.scale * factor, e.clientX, e.clientY);
+        setZoomAtPoint(state.view.scale * (e.deltaY < 0 ? 1.1 : 1 / 1.1), e.clientX, e.clientY);
       }, { passive: false });
 
       /* =========================================================
-         10. POINTER INTERACTION (SUB-SEG SWEEP, 3-PT TRIANGLE, COLLINEAR SNAP)
+         10. POINTER INTERACTION
       ========================================================= */
       let spaceHeld = false;
       window.addEventListener("keydown", e => {
@@ -2205,9 +1941,8 @@
         if (e.code === "Space") { spaceHeld = true; paperViewport.classList.add("pan-mode"); }
         if (e.key === "Escape") {
           state.drawDraft = null; state.circleDraft = null; state.connectStartId = null;
-          state.namingQueue = []; state.activeAnglePopover = null; state.activeTriPopover = null;
           state.angleSweep = null; state.segSweep = null; state.triSweep = null;
-          renderAll(); renderNamingPopover(); renderAnglePopover(); renderTriPopover();
+          closeAllPopovers(); renderAll();
         }
         if (e.key === "p" || e.key === "P" || e.key === "l" || e.key === "L") setTool("draw");
         if (e.key === "o" || e.key === "O") setTool("circle");
@@ -2218,19 +1953,16 @@
         if (e.code === "Space") { spaceHeld = false; paperViewport.classList.remove("pan-mode"); }
       });
 
+      document.addEventListener("pointerdown", e => {
+        if (!e.target.closest(".ctx-menu")) ctxMenu.classList.remove("visible");
+        if (!e.target.closest(".step-pill-wrap")) stepDropdown.classList.remove("open");
+      });
+
       paperViewport.addEventListener("pointerdown", function (e) {
-        if (e.target.closest && (e.target.closest(".float-popover") || e.target.closest(".craft-dock") || e.target.closest(".zoom-hud") || e.target.closest(".layout-hud"))) return;
+        if (e.button === 2) return; // handled by contextmenu
+        if (e.target.closest && e.target.closest(".paper-problem-overlay")) return;
 
-        // Margin delete button
-        const delBtn = e.target.closest ? e.target.closest("[data-del-id]") : null;
-        if (delBtn) {
-          e.stopPropagation();
-          deleteObjectByType(delBtn.getAttribute("data-del-type"), delBtn.getAttribute("data-del-id"));
-          return;
-        }
-
-        // Pan
-        if (e.button === 1 || spaceHeld || state.tool === "pan") {
+        if (e.button === 1 || spaceHeld) {
           state.drag = { type: "pan", startX: e.clientX, startY: e.clientY, origTx: state.view.tx, origTy: state.view.ty };
           paperViewport.classList.add("panning");
           paperViewport.setPointerCapture(e.pointerId);
@@ -2243,8 +1975,7 @@
         // Clicking an unnamed intersection "?"
         const interEl = e.target.closest ? e.target.closest("[data-inter-key]") : null;
         if (interEl && state.tool !== "move") {
-          const ik = interEl.getAttribute("data-inter-key");
-          const found = state.unnamedInters.find(x => x.interKey === ik);
+          const found = state.unnamedInters.find(x => x.interKey === interEl.getAttribute("data-inter-key"));
           if (found) {
             state.namingQueue = [{ kind: "inter", interKey: found.interKey, x: found.x, y: found.y, interRef: found.interRef, title: found.title }];
             renderNamingPopover();
@@ -2252,13 +1983,11 @@
           }
         }
 
-        // 1. SUY LUAN MODE: Point / 3-Point Triangle Sweep / Angle Sweep / Sub-Segment & Long-Segment Sweep
+        // 1. SUY LUAN MODE
         if (state.tool === "craft") {
-          state.activeAnglePopover = null; state.activeTriPopover = null;
-          renderAnglePopover(); renderTriPopover();
+          closeAllPopovers();
           updateCraftHover(raw.x, raw.y);
 
-          // Priority 1: Point -> start potential 3-point triangle drag-sweep (single click if not dragged!)
           if (state.craftHoverPointId) {
             state.triSweep = { ptIds: [state.craftHoverPointId], curX: raw.x, curY: raw.y, moved: false };
             state.drag = { type: "triSweep", startX: raw.x, startY: raw.y };
@@ -2266,15 +1995,11 @@
             renderAngleHoverLayer();
             return;
           }
-
-          // Priority 2: Angle hover -> angle sweep
           if (state.craftHoverAngle) {
             const ang = state.craftHoverAngle, v = getPoint(ang.vertexId);
             state.angleSweep = {
-              vertexId: ang.vertexId, rays: ang.rays,
-              baseIdx1: ang.startIdx1, baseIdx2: ang.startIdx2,
-              curP1Id: ang.p1Id, curP2Id: ang.p2Id,
-              curA1: ang.a1, curSpan: ang.span,
+              vertexId: ang.vertexId, rays: ang.rays, baseIdx1: ang.startIdx1, baseIdx2: ang.startIdx2,
+              curP1Id: ang.p1Id, curP2Id: ang.p2Id, curA1: ang.a1, curSpan: ang.span,
               lastPhi: Math.atan2(raw.y - v.y, raw.x - v.x), cumDelta: 0
             };
             state.drag = { type: "angleSweep" };
@@ -2282,17 +2007,9 @@
             renderAngleHoverLayer();
             return;
           }
-
-          // Priority 3: Atomic Sub-Segment -> click = small segment, drag across 2+ sub-segments = long segment!
           if (state.craftHoverSubSeg) {
             const sub = state.craftHoverSubSeg;
-            state.segSweep = {
-              chain: sub.chain,
-              minSubIdx: sub.subIdx,
-              maxSubIdx: sub.subIdx,
-              p1Id: sub.p1Id,
-              p2Id: sub.p2Id
-            };
+            state.segSweep = { chain: sub.chain, minSubIdx: sub.subIdx, maxSubIdx: sub.subIdx, p1Id: sub.p1Id, p2Id: sub.p2Id };
             state.drag = { type: "segSweep" };
             paperViewport.setPointerCapture(e.pointerId);
             renderAngleHoverLayer();
@@ -2328,7 +2045,7 @@
 
         // 3. CIRCLE TOOL
         if (state.tool === "circle") {
-          state.namingQueue = []; renderNamingPopover();
+          closeAllPopovers();
           const sp = snapPointOrGrid(raw.x, raw.y);
           saveHistory();
           let centerId = sp.pointId || null, createdCenter = false;
@@ -2346,15 +2063,12 @@
 
         // 4. DRAW TOOL
         if (state.tool === "draw") {
-          state.namingQueue = []; renderNamingPopover();
+          closeAllPopovers();
           const sp = snapPointOrGrid(raw.x, raw.y);
           state.drawDraft = {
-            startX: sp.x, startY: sp.y,
-            startPtId: sp.pointId || null, startInter: sp.inter || null,
-            curX: sp.x, curY: sp.y,
-            endPtId: null, endInter: null,
-            tangentSnap: null, collinearSnap: null,
-            moved: false
+            startX: sp.x, startY: sp.y, startPtId: sp.pointId || null, startInter: sp.inter || null,
+            curX: sp.x, curY: sp.y, endPtId: null, endInter: null,
+            tangentSnap: null, collinearSnap: null, moved: false
           };
           state.drag = { type: "drawDrag" };
           paperViewport.setPointerCapture(e.pointerId);
@@ -2372,30 +2086,21 @@
           return;
         }
 
-        // 3-Point Triangle Sweep in Suy luan mode
         if (state.drag && state.drag.type === "triSweep" && state.triSweep) {
           const ts = state.triSweep;
           ts.curX = raw.x; ts.curY = raw.y;
           if (Math.hypot(raw.x - state.drag.startX, raw.y - state.drag.startY) > 14) ts.moved = true;
           if (ts.moved && ts.ptIds.length < 3) {
             const near = findNearestExistingPoint(raw.x, raw.y, 22);
-            if (near && !ts.ptIds.includes(near.id)) {
-              ts.ptIds.push(near.id);
-              if (ts.ptIds.length === 3) {
-                showToast("Đã quét đủ 3 điểm " + getTriDisplayLabel(ts.ptIds[0], ts.ptIds[1], ts.ptIds[2]) + " - buông chuột để chọn màu!");
-              }
-            }
+            if (near && !ts.ptIds.includes(near.id)) ts.ptIds.push(near.id);
           }
           renderAngleHoverLayer();
           return;
         }
 
-        // Collinear Sub-Segment Sweep (drag across 2+ small segments -> long segment)
         if (state.drag && state.drag.type === "segSweep" && state.segSweep) {
           const ss = state.segSweep, ch = ss.chain;
-          // Project cursor onto chain line
-          const dLine = distPointToLine(raw.x, raw.y, ch.origin.x, ch.origin.y, ch.origin.x + ch.ux * 100, ch.origin.y + ch.uy * 100);
-          if (dLine <= 26) {
+          if (distPointToLine(raw.x, raw.y, ch.origin.x, ch.origin.y, ch.origin.x + ch.ux * 100, ch.origin.y + ch.uy * 100) <= 26) {
             const tCur = (raw.x - ch.origin.x) * ch.ux + (raw.y - ch.origin.y) * ch.uy;
             for (const sub of ch.subSegs) {
               if (tCur >= sub.t1 - 6 && tCur <= sub.t2 + 6) {
@@ -2411,7 +2116,6 @@
           return;
         }
 
-        // Angle Sweep-to-Merge
         if (state.drag && state.drag.type === "angleSweep" && state.angleSweep) {
           const sw = state.angleSweep, v = getPoint(sw.vertexId);
           if (!v) return;
@@ -2423,15 +2127,13 @@
 
           const rays = sw.rays, n = rays.length;
           const baseStartAngle = rays[sw.baseIdx1].angle, baseEndAngle = rays[sw.baseIdx2].angle;
-          const baseSpan = normAngle(baseEndAngle - baseStartAngle);
-          const curAngleNorm = normAngle(phi);
+          const baseSpan = normAngle(baseEndAngle - baseStartAngle), curAngleNorm = normAngle(phi);
 
           let finalIdx1 = sw.baseIdx1, finalIdx2 = sw.baseIdx2, finalSpan = baseSpan;
           if (sw.cumDelta > 0.08) {
             let bestIdx2 = sw.baseIdx2, curSpan = baseSpan;
             for (let step = 1; step < n; step++) {
-              const candIdx = (sw.baseIdx2 + step) % n;
-              const candSpan = normAngle(rays[candIdx].angle - baseStartAngle);
+              const candIdx = (sw.baseIdx2 + step) % n, candSpan = normAngle(rays[candIdx].angle - baseStartAngle);
               if (candSpan >= Math.PI - 0.03) break;
               const curRel = normAngle(curAngleNorm - baseStartAngle);
               if (curRel > curSpan && curRel < Math.PI) { bestIdx2 = candIdx; curSpan = candSpan; } else break;
@@ -2440,8 +2142,7 @@
           } else if (sw.cumDelta < -0.08) {
             let bestIdx1 = sw.baseIdx1, curSpan = baseSpan;
             for (let step = 1; step < n; step++) {
-              const candIdx = (sw.baseIdx1 - step + n) % n;
-              const candSpan = normAngle(baseEndAngle - rays[candIdx].angle);
+              const candIdx = (sw.baseIdx1 - step + n) % n, candSpan = normAngle(baseEndAngle - rays[candIdx].angle);
               if (candSpan >= Math.PI - 0.03) break;
               const curRelBack = normAngle(baseEndAngle - curAngleNorm);
               if (curRelBack > curSpan && curRelBack < Math.PI) { bestIdx1 = candIdx; curSpan = candSpan; } else break;
@@ -2480,26 +2181,18 @@
 
         if (state.drag && state.drag.type === "drawDrag" && state.drawDraft) {
           const dd = state.drawDraft;
-          // Priority: Tangent snap -> Collinear snap -> Existing point / Grid snap
           const tanSnap = findTangentSnap(dd.startX, dd.startY, raw.x, raw.y, e.altKey);
           if (tanSnap) {
-            dd.curX = tanSnap.x; dd.curY = tanSnap.y;
-            dd.tangentSnap = tanSnap; dd.collinearSnap = null;
-            dd.endPtId = null; dd.endInter = null;
+            dd.curX = tanSnap.x; dd.curY = tanSnap.y; dd.tangentSnap = tanSnap; dd.collinearSnap = null; dd.endPtId = null; dd.endInter = null;
           } else {
             const colSnap = findCollinearSnap(dd.startPtId, dd.startX, dd.startY, raw.x, raw.y, e.altKey);
             if (colSnap) {
-              dd.curX = colSnap.x; dd.curY = colSnap.y;
-              dd.collinearSnap = colSnap; dd.tangentSnap = null;
+              dd.curX = colSnap.x; dd.curY = colSnap.y; dd.collinearSnap = colSnap; dd.tangentSnap = null;
               const exEnd = findNearestExistingPoint(colSnap.x, colSnap.y, 14);
-              dd.endPtId = exEnd ? exEnd.id : null;
-              dd.endInter = null;
+              dd.endPtId = exEnd ? exEnd.id : null; dd.endInter = null;
             } else {
               const sp = snapPointOrGrid(raw.x, raw.y);
-              dd.curX = sp.x; dd.curY = sp.y;
-              dd.tangentSnap = null; dd.collinearSnap = null;
-              dd.endPtId = sp.pointId || null;
-              dd.endInter = sp.inter || null;
+              dd.curX = sp.x; dd.curY = sp.y; dd.tangentSnap = null; dd.collinearSnap = null; dd.endPtId = sp.pointId || null; dd.endInter = sp.inter || null;
             }
           }
           if (Math.hypot(dd.curX - dd.startX, dd.curY - dd.startY) > 14) dd.moved = true;
@@ -2525,22 +2218,13 @@
         state.drag = null;
         paperViewport.classList.remove("panning");
 
-        // Finalize 3-Point Triangle Sweep OR Single Point Click
         if (d.type === "triSweep" && state.triSweep) {
-          const ts = state.triSweep;
-          state.triSweep = null;
+          const ts = state.triSweep; state.triSweep = null;
           if (ts.ptIds.length === 3) {
-            // Check non-collinear
             const a = getPoint(ts.ptIds[0]), b = getPoint(ts.ptIds[1]), c = getPoint(ts.ptIds[2]);
-            const area2 = Math.abs((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
-            if (area2 < 80) {
-              showToast("3 điểm này thẳng hàng, không tạo thành tam giác!");
-            } else {
-              state.activeTriPopover = { p1Id: ts.ptIds[0], p2Id: ts.ptIds[1], p3Id: ts.ptIds[2] };
-              renderTriPopover();
-            }
+            if (Math.abs((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)) < 80) showToast("3 điểm thẳng hàng!");
+            else { state.activeTriPopover = { p1Id: ts.ptIds[0], p2Id: ts.ptIds[1], p3Id: ts.ptIds[2] }; renderTriPopover(); }
           } else if (!ts.moved) {
-            // Normal single point click
             const p = getPoint(ts.ptIds[0]);
             if (p && p.name) toggleCraftToken("pt:" + p.name);
             else if (p) enqueueNaming([{ kind: "point", pointId: p.id, title: "Đặt tên điểm" }]);
@@ -2549,25 +2233,16 @@
           return;
         }
 
-        // Finalize Sub-Segment / Long-Segment Sweep
         if (d.type === "segSweep" && state.segSweep) {
-          const ss = state.segSweep;
-          state.segSweep = null;
-          state.lastSelectedSubSeg = { p1Id: ss.p1Id, p2Id: ss.p2Id };
+          const ss = state.segSweep; state.segSweep = null;
           const cname = pairCanonicalName(ss.p1Id, ss.p2Id);
-          const spanCount = ss.maxSubIdx - ss.minSubIdx + 1;
-          if (spanCount > 1) {
-            showToast("Đã chọn đoạn dài " + pairDisplayLabel(ss.p1Id, ss.p2Id) + " (gộp " + spanCount + " đoạn nhỏ).");
-          }
           if (cname) toggleCraftToken("seg:" + cname);
-          else renderAll();
+          renderAngleHoverLayer();
           return;
         }
 
-        // Finalize Angle Sweep
         if (d.type === "angleSweep" && state.angleSweep) {
-          const sw = state.angleSweep;
-          state.angleSweep = null;
+          const sw = state.angleSweep; state.angleSweep = null;
           state.activeAnglePopover = { vertexId: sw.vertexId, p1Id: sw.curP1Id, p2Id: sw.curP2Id };
           renderAngleHoverLayer();
           renderAnglePopover();
@@ -2578,95 +2253,70 @@
           const circ = getCircle(d.circleId);
           if (circ) {
             const cp = getPoint(circ.centerId);
-            if (cp && findDuplicateCircle(cp.x, cp.y, circ.r, circ.id)) {
-              circ.r = d.origR; state.history.pop();
-              showToast("Trùng tâm và bán kính với đường tròn khác!");
-              renderAll();
-            }
+            if (cp && findDuplicateCircle(cp.x, cp.y, circ.r, circ.id)) { circ.r = d.origR; state.history.pop(); showToast("Trùng đường tròn khác!"); renderAll(); }
           }
           return;
         }
 
         if (d.type === "movePt") {
           const p = getPoint(d.pointId);
-          if (p) {
-            const hasDup = state.circles.filter(c => c.centerId === p.id).some(c => findDuplicateCircle(p.x, p.y, c.r, c.id));
-            if (hasDup) {
-              p.x = d.origX; p.y = d.origY; state.history.pop();
-              showToast("Trùng tâm và bán kính với đường tròn khác!");
-              renderAll();
-            }
+          if (p && state.circles.filter(c => c.centerId === p.id).some(c => findDuplicateCircle(p.x, p.y, c.r, c.id))) {
+            p.x = d.origX; p.y = d.origY; state.history.pop(); showToast("Trùng đường tròn khác!"); renderAll();
           }
           return;
         }
 
         if (d.type === "circleDrag" && state.circleDraft) {
-          const cd = state.circleDraft;
-          state.circleDraft = null;
+          const cd = state.circleDraft; state.circleDraft = null;
           const finalR = Math.max(GRID, cd.r);
-          const dup = findDuplicateCircle(cd.cx, cd.cy, finalR, null);
-          if (dup) {
+          if (findDuplicateCircle(cd.cx, cd.cy, finalR, null)) {
             if (cd.createdCenter) state.points = state.points.filter(p => p.id !== cd.centerId);
-            state.history.pop(); renderAll();
-            showToast("Đường tròn trùng tâm và bán kính với " + getCircleDisplayLabel(dup) + "! Đã hủy.");
-            return;
+            state.history.pop(); renderAll(); showToast("Trùng tâm và bán kính đường tròn đã có!"); return;
           }
           const prevInterKeys = new Set(state.unnamedInters.map(i => i.interKey));
           state.circles.push({ id: genId("cir"), centerId: cd.centerId, r: finalR });
           renderAll();
           const queue = [];
           const centerPt = getPoint(cd.centerId);
-          if (centerPt && !centerPt.name && !centerPt.noName) queue.push({ kind: "point", pointId: centerPt.id, title: "Đặt tên tâm đường tròn", preferCenter: true });
+          if (centerPt && !centerPt.name && !centerPt.noName) queue.push({ kind: "point", pointId: centerPt.id, title: "Đặt tên tâm", preferCenter: true });
           state.unnamedInters.forEach(it => {
-            if (!prevInterKeys.has(it.interKey) && it.interRef.type === "cs") {
-              queue.push({ kind: "inter", interKey: it.interKey, x: it.x, y: it.y, interRef: it.interRef, title: "Đặt tên giao điểm cắt đoạn thẳng" });
-            }
+            if (!prevInterKeys.has(it.interKey) && it.interRef.type === "cs") queue.push({ kind: "inter", interKey: it.interKey, x: it.x, y: it.y, interRef: it.interRef, title: "Đặt tên giao điểm" });
           });
           enqueueNaming(queue);
+          checkAutoAdvance();
           return;
         }
 
         if (d.type === "drawDrag" && state.drawDraft) {
-          const dd = state.drawDraft;
-          state.drawDraft = null;
+          const dd = state.drawDraft; state.drawDraft = null;
           const prevInterKeys = new Set(state.unnamedInters.map(i => i.interKey));
 
           if (!dd.moved) {
             if (dd.startPtId) {
               const pt = getPoint(dd.startPtId);
-              if (!pt.name) {
-                enqueueNaming([{ kind: "point", pointId: pt.id, title: "Đặt tên điểm" }]);
-                renderAll(); return;
-              }
-              if (!state.connectStartId) {
-                state.connectStartId = pt.id;
-                showToast("Đã chọn điểm " + pt.name + ". Click 1 điểm đã đặt tên khác để nối.");
-              } else if (state.connectStartId === pt.id) {
-                state.connectStartId = null;
-              } else {
+              if (!pt.name) { enqueueNaming([{ kind: "point", pointId: pt.id, title: "Đặt tên điểm" }]); renderAll(); return; }
+              if (!state.connectStartId) state.connectStartId = pt.id;
+              else if (state.connectStartId === pt.id) state.connectStartId = null;
+              else {
                 saveHistory();
-                const other = getPoint(state.connectStartId);
                 const added = addSegmentUnique(state.connectStartId, pt.id);
                 state.connectStartId = null;
                 renderAll();
-                if (!added) { state.history.pop(); showToast("Đoạn " + other.name + pt.name + " đã tồn tại!"); return; }
-                showToast("Đã nối đoạn " + other.name + pt.name);
+                if (!added) { state.history.pop(); showToast("Đoạn thẳng đã tồn tại!"); return; }
                 const newInters = state.unnamedInters.filter(it => !prevInterKeys.has(it.interKey));
                 if (newInters.length > 0) enqueueNaming(newInters.map(it => ({ kind: "inter", interKey: it.interKey, x: it.x, y: it.y, interRef: it.interRef, title: it.title })));
+                checkAutoAdvance();
               }
               renderAll();
               return;
             }
-            state.connectStartId = null;
-            saveHistory();
+            state.connectStartId = null; saveHistory();
             const np = { id: genId("pt"), x: dd.startX, y: dd.startY, name: "", noName: false, kind: "free" };
-            state.points.push(np);
-            renderAll();
-            enqueueNaming([{ kind: "point", pointId: np.id, title: "Đặt tên điểm vừa chấm" }]);
+            state.points.push(np); renderAll();
+            enqueueNaming([{ kind: "point", pointId: np.id, title: "Đặt tên điểm" }]);
             return;
           } else {
-            state.connectStartId = null;
-            saveHistory();
+            state.connectStartId = null; saveHistory();
             let p1Id = dd.startPtId;
             if (!p1Id) {
               const p1 = dd.startInter
@@ -2674,9 +2324,7 @@
                 : { id: genId("pt"), x: dd.startX, y: dd.startY, name: "", noName: false, kind: "free" };
               state.points.push(p1); p1Id = p1.id;
             }
-
-            let p2Id = dd.endPtId;
-            let isTan = false, tanCircleId = null;
+            let p2Id = dd.endPtId, isTan = false, tanCircleId = null;
             if (dd.tangentSnap) {
               isTan = true; tanCircleId = dd.tangentSnap.circleId;
               const p2 = { id: genId("pt"), x: dd.tangentSnap.x, y: dd.tangentSnap.y, name: "", noName: false, kind: "tangent", tangentRef: { fromPtId: p1Id, circleId: tanCircleId, side: dd.tangentSnap.side } };
@@ -2687,23 +2335,19 @@
                 : { id: genId("pt"), x: dd.curX, y: dd.curY, name: "", noName: false, kind: "free" };
               state.points.push(p2); p2Id = p2.id;
             }
-
             const addedSeg = addSegmentUnique(p1Id, p2Id, { isTangent: isTan, tangentCircleId: tanCircleId });
-            if (!addedSeg) { state.history.pop(); showToast("Đoạn thẳng này đã tồn tại!"); renderAll(); return; }
+            if (!addedSeg) { state.history.pop(); showToast("Đoạn thẳng đã tồn tại!"); renderAll(); return; }
             renderAll();
 
             const queue = [];
             const pt1 = getPoint(p1Id), pt2 = getPoint(p2Id);
-            if (pt1 && !pt1.name && !pt1.noName) queue.push({ kind: "point", pointId: pt1.id, title: "Đặt tên đầu đoạn thẳng (1)" });
-            if (pt2 && !pt2.name && !pt2.noName) {
-              queue.push({ kind: "point", pointId: pt2.id, title: isTan ? "Đặt tên tiếp điểm" : "Đặt tên đầu đoạn thẳng (2)", tangentSegId: isTan ? addedSeg.id : null });
-            }
+            if (pt1 && !pt1.name && !pt1.noName) queue.push({ kind: "point", pointId: pt1.id, title: "Đặt tên đầu (1)" });
+            if (pt2 && !pt2.name && !pt2.noName) queue.push({ kind: "point", pointId: pt2.id, title: isTan ? "Đặt tên tiếp điểm" : "Đặt tên đầu (2)", tangentSegId: isTan ? addedSeg.id : null });
             state.unnamedInters.forEach(it => {
               if (!prevInterKeys.has(it.interKey)) queue.push({ kind: "inter", interKey: it.interKey, x: it.x, y: it.y, interRef: it.interRef, title: it.title });
             });
             enqueueNaming(queue);
-            if (isTan) showToast("Đã tự snap tiếp tuyến!");
-            else if (dd.collinearSnap) showToast("Đã nối thẳng hàng (" + dd.collinearSnap.label + ")!");
+            checkAutoAdvance();
             return;
           }
         }
@@ -2739,10 +2383,9 @@
       }
 
       function toggleCraftToken(tok) {
-        if (state.tool !== "craft") setTool("craft");
         const normTok = normalizeSegToken(tok);
         const idx = state.craftSlots.indexOf(normTok);
-        if (idx >= 0) { state.craftSlots.splice(idx, 1); state.matchedRecipeId = null; renderAll(); return; }
+        if (idx >= 0) { state.craftSlots.splice(idx, 1); state.matchedRecipeId = null; renderCraftDock(); renderPaper(); return; }
         if (state.craftSlots.length >= 2) { state.craftSlots = [normTok]; state.matchedRecipeId = null; }
         else state.craftSlots.push(normTok);
 
@@ -2757,17 +2400,11 @@
             const i0 = normalizeSegToken(r.inputs[0]), i1 = normalizeSegToken(r.inputs[1]);
             if ((i0 === a && i1 === b) || (i0 === b && i1 === a)) { found = r; break; }
           }
-          if (found) {
-            state.matchedRecipeId = found.id;
-            craftFeedbackLine.textContent = "Đã khớp định lý! Chọn kết luận đúng:";
-            craftFeedbackLine.style.color = "#059669";
-          } else {
-            craftDock.classList.remove("shake"); void craftDock.offsetWidth; craftDock.classList.add("shake");
-            craftFeedbackLine.textContent = "Chưa có định lý liên kết cặp này ở bước hiện tại.";
-            craftFeedbackLine.style.color = "#dc2626";
-          }
+          if (found) state.matchedRecipeId = found.id;
+          else { craftDock.classList.remove("shake"); void craftDock.offsetWidth; craftDock.classList.add("shake"); }
         }
-        renderAll();
+        renderCraftDock();
+        renderPaper();
       }
 
       function applyRecipeOption(recipe, opt, btnEl) {
@@ -2779,13 +2416,13 @@
         const node = NODES[state.activeNodeId];
         if (node && node.recipeIds.every(rid => isRecipeDone(rid))) {
           state.solvedNodes.add(node.id);
-          showToast("Hoàn thành " + node.shortTitle + "!");
         }
+        checkAutoAdvance();
         renderAll();
       }
 
       /* =========================================================
-         12. SVG RENDERING
+         12. SVG & MINIMAL UI RENDERING
       ========================================================= */
       function buildSectorPath(vx, vy, a1, span, radius) {
         const x1 = vx + radius * Math.cos(a1), y1 = vy + radius * Math.sin(a1);
@@ -2800,37 +2437,24 @@
       function drawRightAngle(v, p1, p2, size, color) {
         const u1x = p1.x - v.x, u1y = p1.y - v.y, l1 = Math.hypot(u1x, u1y) || 1;
         const u2x = p2.x - v.x, u2y = p2.y - v.y, l2 = Math.hypot(u2x, u2y) || 1;
-        const v1 = { x: (u1x / l1) * size, y: (u1y / l1) * size };
-        const v2 = { x: (u2x / l2) * size, y: (u2y / l2) * size };
-        return createSvgEl("path", {
-          d: `M ${v.x + v1.x} ${v.y + v1.y} L ${v.x + v1.x + v2.x} ${v.y + v1.y + v2.y} L ${v.x + v2.x} ${v.y + v2.y}`,
-          fill: "rgba(220,38,38,0.08)", stroke: color || "#dc2626", "stroke-width": "1.7"
-        });
+        const v1 = { x: (u1x / l1) * size, y: (u1y / l1) * size }, v2 = { x: (u2x / l2) * size, y: (u2y / l2) * size };
+        return createSvgEl("path", { d: `M ${v.x + v1.x} ${v.y + v1.y} L ${v.x + v1.x + v2.x} ${v.y + v1.y + v2.y} L ${v.x + v2.x} ${v.y + v2.y}`, fill: "rgba(220,38,38,0.08)", stroke: color || "#dc2626", "stroke-width": "1.7" });
       }
       function drawTicks(p1, p2, count, color) {
-        const g = createSvgEl("g");
-        const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
-        const dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy) || 1;
-        const ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+        const g = createSvgEl("g"), mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+        const dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
         for (let i = 0; i < count; i++) {
-          const off = (i - (count - 1) / 2) * 5;
-          const cx = mx + ux * off, cy = my + uy * off;
+          const off = (i - (count - 1) / 2) * 5, cx = mx + ux * off, cy = my + uy * off;
           g.appendChild(createSvgEl("line", { x1: cx - nx * 6, y1: cy - ny * 6, x2: cx + nx * 6, y2: cy + ny * 6, stroke: color, "stroke-width": "1.9", "stroke-linecap": "round" }));
         }
         return g;
       }
       function drawParallelMarks(p1, p2, count, color) {
-        const g = createSvgEl("g");
-        const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
-        const dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy) || 1;
-        const ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+        const g = createSvgEl("g"), mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+        const dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
         for (let i = 0; i < count; i++) {
-          const off = (i - (count - 1) / 2) * 7;
-          const cx = mx + ux * off, cy = my + uy * off;
-          g.appendChild(createSvgEl("path", {
-            d: `M ${cx - ux * 5 + nx * 5} ${cy - uy * 5 + ny * 5} L ${cx + ux * 4} ${cy + uy * 4} L ${cx - ux * 5 - nx * 5} ${cy - uy * 5 - ny * 5}`,
-            fill: "none", stroke: color, "stroke-width": "2", "stroke-linecap": "round"
-          }));
+          const off = (i - (count - 1) / 2) * 7, cx = mx + ux * off, cy = my + uy * off;
+          g.appendChild(createSvgEl("path", { d: `M ${cx - ux * 5 + nx * 5} ${cy - uy * 5 + ny * 5} L ${cx + ux * 4} ${cy + uy * 4} L ${cx - ux * 5 - nx * 5} ${cy - uy * 5 - ny * 5}`, fill: "none", stroke: color, "stroke-width": "2", "stroke-linecap": "round" }));
         }
         return g;
       }
@@ -2839,61 +2463,35 @@
         layerAngleHover.innerHTML = "";
         if (state.tool !== "craft") return;
 
-        // 1. Active 3-Point Triangle Sweep Preview
         if (state.triSweep && state.triSweep.moved) {
-          const ts = state.triSweep;
-          const pts = ts.ptIds.map(getPoint).filter(Boolean);
+          const ts = state.triSweep, pts = ts.ptIds.map(getPoint).filter(Boolean);
           if (pts.length === 3) {
-            layerAngleHover.appendChild(createSvgEl("polygon", {
-              points: pts.map(p => `${p.x},${p.y}`).join(" "),
-              fill: "rgba(16, 185, 129, 0.22)", stroke: "#059669", "stroke-width": "2.4", "stroke-dasharray": "5 3"
-            }));
+            layerAngleHover.appendChild(createSvgEl("polygon", { points: pts.map(p => `${p.x},${p.y}`).join(" "), fill: "rgba(16,185,129,0.22)", stroke: "#059669", "stroke-width": "2.4", "stroke-dasharray": "5 3" }));
           } else if (pts.length >= 1) {
-            const pathPts = pts.map(p => `${p.x},${p.y}`).concat([`${ts.curX},${ts.curY}`]).join(" ");
-            layerAngleHover.appendChild(createSvgEl("polyline", {
-              points: pathPts, fill: "none", stroke: "#059669", "stroke-width": "2.4", "stroke-dasharray": "5 4"
-            }));
+            layerAngleHover.appendChild(createSvgEl("polyline", { points: pts.map(p => `${p.x},${p.y}`).concat([`${ts.curX},${ts.curY}`]).join(" "), fill: "none", stroke: "#059669", "stroke-width": "2.4", "stroke-dasharray": "5 4" }));
           }
-          pts.forEach(p => {
-            layerAngleHover.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: 10, fill: "rgba(16,185,129,0.28)", stroke: "#059669", "stroke-width": "2.2" }));
-          });
+          pts.forEach(p => layerAngleHover.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: 10, fill: "rgba(16,185,129,0.28)", stroke: "#059669", "stroke-width": "2.2" })));
           return;
         }
 
-        // 2. Active Sub-Segment / Long-Segment Sweep Preview
         if (state.segSweep) {
-          const ss = state.segSweep;
-          const p1 = getPoint(ss.p1Id), p2 = getPoint(ss.p2Id);
+          const ss = state.segSweep, p1 = getPoint(ss.p1Id), p2 = getPoint(ss.p2Id);
           if (p1 && p2) {
             const isMerged = (ss.maxSubIdx - ss.minSubIdx) >= 1;
-            layerAngleHover.appendChild(createSvgEl("line", {
-              x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
-              stroke: isMerged ? "#d97706" : "#4f46e5",
-              "stroke-width": "10", "stroke-linecap": "round", opacity: "0.42"
-            }));
-            const lbl = createSvgEl("text", {
-              x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 - 12,
-              "font-size": "12", "font-weight": "800",
-              fill: isMerged ? "#b45309" : "#3730a3", "text-anchor": "middle"
-            });
-            lbl.textContent = (isMerged ? "Đoạn dài " : "Đoạn nhỏ ") + pairDisplayLabel(ss.p1Id, ss.p2Id);
+            layerAngleHover.appendChild(createSvgEl("line", { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: isMerged ? "#d97706" : "#4f46e5", "stroke-width": "10", "stroke-linecap": "round", opacity: "0.42" }));
+            const lbl = createSvgEl("text", { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 - 12, "font-size": "12", "font-weight": "800", fill: isMerged ? "#b45309" : "#3730a3", "text-anchor": "middle" });
+            lbl.textContent = pairDisplayLabel(ss.p1Id, ss.p2Id);
             layerAngleHover.appendChild(lbl);
           }
           return;
         }
 
-        // 3. Hover Point (priority <= 15px)
         if (state.craftHoverPointId && !state.angleSweep) {
           const p = getPoint(state.craftHoverPointId);
-          if (p) {
-            layerAngleHover.appendChild(createSvgEl("circle", {
-              cx: p.x, cy: p.y, r: 12, fill: "rgba(79,70,229,0.22)", stroke: "#4f46e5", "stroke-width": "2.4"
-            }));
-          }
+          if (p) layerAngleHover.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: 12, fill: "rgba(79,70,229,0.22)", stroke: "#4f46e5", "stroke-width": "2.4" }));
           return;
         }
 
-        // 4. Hover / Sweep Angle
         const angObj = state.angleSweep
           ? { vertexId: state.angleSweep.vertexId, p1Id: state.angleSweep.curP1Id, p2Id: state.angleSweep.curP2Id, a1: state.angleSweep.curA1, span: state.angleSweep.curSpan, sweeping: true }
           : (state.craftHoverAngle ? Object.assign({ sweeping: false }, state.craftHoverAngle) : null);
@@ -2911,16 +2509,9 @@
           return;
         }
 
-        // 5. Hover Atomic Sub-Segment
         if (state.craftHoverSubSeg) {
-          const sub = state.craftHoverSubSeg;
-          const p1 = getPoint(sub.p1Id), p2 = getPoint(sub.p2Id);
-          if (p1 && p2) {
-            layerAngleHover.appendChild(createSvgEl("line", {
-              x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
-              stroke: "#4f46e5", "stroke-width": "9", "stroke-linecap": "round", opacity: "0.32"
-            }));
-          }
+          const p1 = getPoint(state.craftHoverSubSeg.p1Id), p2 = getPoint(state.craftHoverSubSeg.p2Id);
+          if (p1 && p2) layerAngleHover.appendChild(createSvgEl("line", { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: "#4f46e5", "stroke-width": "9", "stroke-linecap": "round", opacity: "0.32" }));
         }
       }
 
@@ -2936,64 +2527,34 @@
         layerIntersections.innerHTML = "";
         layerPoints.innerHTML = "";
         layerLabels.innerHTML = "";
-        layerMarginList.innerHTML = "";
 
-        // 0. Shaded Triangles (manual)
         state.triangleMarks.forEach(tm => {
-          const a = getPoint(tm.p1Id), b = getPoint(tm.p2Id), c = getPoint(tm.p3Id);
-          const col = TRI_COLORS[tm.color] || TRI_COLORS.blue;
-          if (!a || !b || !c) return;
-          const isHover = state.hoverObj && state.hoverObj.type === "triangle" && state.hoverObj.id === tm.id;
-          layerTriangles.appendChild(createSvgEl("polygon", {
-            points: `${a.x},${a.y} ${b.x},${b.y} ${c.x},${c.y}`,
-            fill: col.fill,
-            stroke: isHover ? "#dc2626" : col.stroke,
-            "stroke-width": isHover ? "2.4" : "1.2",
-            "stroke-dasharray": "5 3",
-            "pointer-events": "none"
-          }));
+          const a = getPoint(tm.p1Id), b = getPoint(tm.p2Id), c = getPoint(tm.p3Id), col = TRI_COLORS[tm.color] || TRI_COLORS.blue;
+          if (a && b && c) layerTriangles.appendChild(createSvgEl("polygon", { points: `${a.x},${a.y} ${b.x},${b.y} ${c.x},${c.y}`, fill: col.fill, stroke: col.stroke, "stroke-width": "1.2", "stroke-dasharray": "5 3", "pointer-events": "none" }));
         });
 
-        // 1. Circles
         state.circles.forEach(circ => {
           const cp = getPoint(circ.centerId);
           if (!cp) return;
-          const isHover = state.hoverObj && state.hoverObj.type === "circle" && state.hoverObj.id === circ.id;
-          if (isHover) layerHighlights.appendChild(createSvgEl("circle", { cx: cp.x, cy: cp.y, r: circ.r, fill: "none", stroke: "#ef4444", "stroke-width": "7", opacity: "0.35" }));
-          layerCircles.appendChild(createSvgEl("circle", { cx: cp.x, cy: cp.y, r: circ.r, fill: "none", stroke: isHover ? "#dc2626" : "#1e3a8a", "stroke-width": isHover ? "2.8" : "2" }));
-          if (state.tool === "move") {
-            layerCircles.appendChild(createSvgEl("circle", { cx: cp.x, cy: cp.y, r: circ.r, fill: "none", stroke: "transparent", "stroke-width": "14", class: "move-rim", "data-move-rim": circ.id }));
-          }
+          layerCircles.appendChild(createSvgEl("circle", { cx: cp.x, cy: cp.y, r: circ.r, fill: "none", stroke: "#1e3a8a", "stroke-width": "2" }));
+          if (state.tool === "move") layerCircles.appendChild(createSvgEl("circle", { cx: cp.x, cy: cp.y, r: circ.r, fill: "none", stroke: "transparent", "stroke-width": "14", class: "move-rim", "data-move-rim": circ.id }));
         });
 
-        // 2. Segments
         state.segments.forEach(seg => {
           const p1 = getPoint(seg.p1Id), p2 = getPoint(seg.p2Id);
           if (!p1 || !p2) return;
-          const isHover = state.hoverObj && state.hoverObj.type === "segment" && state.hoverObj.id === seg.id;
-          if (isHover) {
-            layerHighlights.appendChild(createSvgEl("line", { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: "#ef4444", "stroke-width": "9", "stroke-linecap": "round", opacity: "0.45" }));
-          }
-          layerSegments.appendChild(createSvgEl("line", {
-            x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
-            stroke: isHover ? "#dc2626" : (seg.isTangent ? "#047857" : "#1e3a8a"),
-            "stroke-width": isHover ? "3.2" : "2", "stroke-linecap": "round", "pointer-events": "none"
-          }));
+          layerSegments.appendChild(createSvgEl("line", { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: seg.isTangent ? "#047857" : "#1e3a8a", "stroke-width": "2", "stroke-linecap": "round", "pointer-events": "none" }));
         });
 
-        // Highlight currently selected sub-segment(s) in Craft slots
         state.craftSlots.forEach(tok => {
           if (!tok.startsWith("seg:")) return;
           const nm = tok.slice(4);
           if (nm.length === 2) {
             const p1 = getPointByName(nm[0]), p2 = getPointByName(nm[1]);
-            if (p1 && p2) {
-              layerHighlights.appendChild(createSvgEl("line", { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: "#f59e0b", "stroke-width": "8", "stroke-linecap": "round", opacity: "0.48" }));
-            }
+            if (p1 && p2) layerHighlights.appendChild(createSvgEl("line", { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: "#f59e0b", "stroke-width": "8", "stroke-linecap": "round", opacity: "0.48" }));
           }
         });
 
-        // 3. MANUAL Angle Marks
         state.angleMarks.forEach(m => {
           const v = getPoint(m.vertexId), p1 = getPoint(m.p1Id), p2 = getPoint(m.p2Id);
           if (!v || !p1 || !p2) return;
@@ -3014,7 +2575,6 @@
           }
         });
 
-        // 4. MANUAL Sub-Segment Marks
         state.segMarks.forEach(m => {
           const p1 = getPoint(m.p1Id), p2 = getPoint(m.p2Id);
           if (!p1 || !p2) return;
@@ -3025,7 +2585,6 @@
           else if (m.kind === "par2") layerMarks.appendChild(drawParallelMarks(p1, p2, 2, "#d97706"));
         });
 
-        // 5. Unnamed Intersections ("?" pulsing markers)
         state.unnamedInters.forEach(it => {
           const g = createSvgEl("g", { class: "clickable-inter", "data-inter-key": it.interKey });
           g.appendChild(createSvgEl("circle", { cx: it.x, cy: it.y, r: 9, fill: "rgba(245,158,11,0.16)", stroke: "#d97706", "stroke-width": "1.6", class: "inter-pulse" }));
@@ -3035,53 +2594,20 @@
           layerIntersections.appendChild(g);
         });
 
-        // 6. Points & Labels (respects noName = true!)
         state.points.forEach(p => {
           const isConnectStart = state.connectStartId === p.id;
           const tok = p.name ? ("pt:" + p.name) : "";
           const isSelCraft = tok && state.craftSlots.includes(tok);
-          const isHover = state.hoverObj && state.hoverObj.type === "point" && state.hoverObj.id === p.id;
-          const fill = isHover ? "#dc2626" : ((isSelCraft || isConnectStart) ? "#d97706" : (p.kind === "tangent" ? "#047857" : (p.noName ? "#64748b" : (!p.name ? "#6366f1" : "#0f172a"))));
-
-          if (isConnectStart || isSelCraft || isHover) {
-            layerHighlights.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: 13, fill: isHover ? "rgba(220,38,38,0.22)" : "rgba(245,158,11,0.22)", stroke: isHover ? "#dc2626" : "#d97706", "stroke-width": "2" }));
-          }
-          if (state.tool === "move" && p.kind === "free") {
-            layerPoints.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: 15, fill: "transparent", class: "move-pt", "data-move-pt": p.id }));
-          }
-
+          const fill = (isSelCraft || isConnectStart) ? "#d97706" : (p.kind === "tangent" ? "#047857" : (p.noName ? "#64748b" : (!p.name ? "#6366f1" : "#0f172a")));
+          if (isConnectStart || isSelCraft) layerHighlights.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: 13, fill: "rgba(245,158,11,0.22)", stroke: "#d97706", "stroke-width": "2" }));
+          if (state.tool === "move" && p.kind === "free") layerPoints.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: 15, fill: "transparent", class: "move-pt", "data-move-pt": p.id }));
           layerPoints.appendChild(createSvgEl("circle", { cx: p.x, cy: p.y, r: p.noName ? 3.5 : 4.5, fill, stroke: "#fff", "stroke-width": "1.2", "pointer-events": "none" }));
-
           if (!p.noName) {
             const lbl = createSvgEl("text", { x: p.x + 9, y: p.y - 8, "font-size": "16", "font-style": "italic", "font-weight": "700", "font-family": "Georgia, serif", fill, "pointer-events": "none" });
-            lbl.textContent = p.name || "?";
-            layerLabels.appendChild(lbl);
+            lbl.textContent = p.name || "?"; layerLabels.appendChild(lbl);
           }
         });
 
-        // 7. Margin List with Delete X
-        const marginItems = [];
-        state.circles.forEach(c => marginItems.push({ type: "circle", id: c.id, label: "○ " + getCircleDisplayLabel(c) }));
-        state.segments.forEach(s => marginItems.push({ type: "segment", id: s.id, label: (s.isTangent ? "T " : "/ ") + getSegmentDisplayLabel(s) }));
-        state.triangleMarks.forEach(tm => marginItems.push({ type: "triangle", id: tm.id, label: getTriDisplayLabel(tm.p1Id, tm.p2Id, tm.p3Id) }));
-        state.points.forEach(p => marginItems.push({ type: "point", id: p.id, label: "• " + (p.name ? "Điểm " + p.name : (p.noName ? "(Không tên)" : "Điểm ?")) }));
-
-        marginItems.slice(0, 30).forEach((item, idx) => {
-          const y = 104 + idx * 27;
-          const g = createSvgEl("g");
-          g.appendChild(createSvgEl("rect", { x: 6, y: y - 12, width: 124, height: 22, rx: 5, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": "0.9" }));
-          const t = createSvgEl("text", { x: 11, y: y + 2.5, "font-size": "10", "font-weight": "600", fill: "#1e293b" });
-          t.textContent = item.label.length > 14 ? item.label.slice(0, 13) + ".." : item.label;
-          g.appendChild(t);
-          const delG = createSvgEl("g", { class: "svg-del-btn", "data-del-type": item.type, "data-del-id": item.id });
-          delG.appendChild(createSvgEl("rect", { x: 109, y: y - 9, width: 18, height: 16, rx: 4, fill: "#fee2e2", stroke: "#fca5a5", "stroke-width": "0.8" }));
-          const xt = createSvgEl("text", { x: 118, y: y + 3, "font-size": "11.5", "font-weight": "800", fill: "#dc2626", "text-anchor": "middle" });
-          xt.textContent = "×"; delG.appendChild(xt);
-          g.appendChild(delG);
-          layerMarginList.appendChild(g);
-        });
-
-        paperMetricText.textContent = `${state.points.length} điểm | ${state.segments.length} đoạn | ${state.circles.length} đường tròn`;
         renderAngleHoverLayer();
         renderLivePreview();
       }
@@ -3094,44 +2620,22 @@
           const cd = state.circleDraft, finalR = Math.max(GRID, cd.r);
           const isDup = Boolean(findDuplicateCircle(cd.cx, cd.cy, finalR, null));
           const col = isDup ? "#dc2626" : "#4f46e5";
-          layerLivePreview.appendChild(createSvgEl("circle", { cx: cd.cx, cy: cd.cy, r: cd.r, fill: isDup ? "rgba(220,38,38,0.08)" : "rgba(79,70,229,0.06)", stroke: col, "stroke-width": isDup ? "2.4" : "2", "stroke-dasharray": "6 4" }));
+          layerLivePreview.appendChild(createSvgEl("circle", { cx: cd.cx, cy: cd.cy, r: cd.r, fill: isDup ? "rgba(220,38,38,0.08)" : "rgba(79,70,229,0.06)", stroke: col, "stroke-width": "2", "stroke-dasharray": "6 4" }));
           layerLivePreview.appendChild(createSvgEl("line", { x1: cd.cx, y1: cd.cy, x2: cd.snapX, y2: cd.snapY, stroke: col, "stroke-width": "1.5", "stroke-dasharray": "4 3" }));
-          const rCells = (cd.r / GRID).toFixed(1).replace(/\.0$/, "");
           const t = createSvgEl("text", { x: (cd.cx + cd.snapX) / 2, y: (cd.cy + cd.snapY) / 2 - 10, "font-size": "12", "font-weight": "700", fill: col, "text-anchor": "middle" });
-          t.textContent = isDup ? "Trùng đường tròn đã có!" : `R = ${rCells} ô (buông để chốt)`;
+          t.textContent = isDup ? "Trùng đường tròn!" : `R = ${(cd.r / GRID).toFixed(1).replace(/\.0$/, "")} ô`;
           layerLivePreview.appendChild(t);
         }
 
         if (state.drawDraft && state.drawDraft.moved) {
-          const dd = state.drawDraft;
-          const isTan = Boolean(dd.tangentSnap);
-          const isCol = Boolean(dd.collinearSnap);
+          const dd = state.drawDraft, isTan = Boolean(dd.tangentSnap), isCol = Boolean(dd.collinearSnap);
           const col = isTan ? "#059669" : (isCol ? "#0284c7" : "#4f46e5");
-
-          // Collinear guide extension line from reference point through start point
-          if (isCol) {
-            const rq = dd.collinearSnap.refPt;
-            layerLivePreview.appendChild(createSvgEl("line", {
-              x1: rq.x, y1: rq.y, x2: dd.curX, y2: dd.curY,
-              stroke: "#38bdf8", "stroke-width": "5", opacity: "0.3", "stroke-linecap": "round"
-            }));
-          }
-
-          layerLivePreview.appendChild(createSvgEl("line", {
-            x1: dd.startX, y1: dd.startY, x2: dd.curX, y2: dd.curY,
-            stroke: col, "stroke-width": (isTan || isCol) ? "2.6" : "2.2",
-            "stroke-dasharray": (isTan || isCol) ? "none" : "6 4"
-          }));
-          layerLivePreview.appendChild(createSvgEl("circle", { cx: dd.startX, cy: dd.startY, r: 5, fill: "#4f46e5" }));
-          layerLivePreview.appendChild(createSvgEl("circle", { cx: dd.curX, cy: dd.curY, r: (isTan || isCol) ? 7 : 5, fill: col }));
-
-          if (isTan) {
-            const t = createSvgEl("text", { x: dd.curX, y: dd.curY - 14, "font-size": "11.5", "font-weight": "800", fill: "#047857", "text-anchor": "middle" });
-            t.textContent = `Snap: Tiếp tuyến (${dd.tangentSnap.circleName})`;
-            layerLivePreview.appendChild(t);
-          } else if (isCol) {
-            const t = createSvgEl("text", { x: dd.curX, y: dd.curY - 14, "font-size": "11.5", "font-weight": "800", fill: "#0369a1", "text-anchor": "middle" });
-            t.textContent = dd.collinearSnap.label + (dd.collinearSnap.hitCircle ? " (cắt đường tròn)" : "");
+          if (isCol) layerLivePreview.appendChild(createSvgEl("line", { x1: dd.collinearSnap.refPt.x, y1: dd.collinearSnap.refPt.y, x2: dd.curX, y2: dd.curY, stroke: "#38bdf8", "stroke-width": "5", opacity: "0.3", "stroke-linecap": "round" }));
+          layerLivePreview.appendChild(createSvgEl("line", { x1: dd.startX, y1: dd.startY, x2: dd.curX, y2: dd.curY, stroke: col, "stroke-width": (isTan || isCol) ? "2.6" : "2.2", "stroke-dasharray": (isTan || isCol) ? "none" : "6 4" }));
+          layerLivePreview.appendChild(createSvgEl("circle", { cx: dd.curX, cy: dd.curY, r: (isTan || isCol) ? 6.5 : 4.5, fill: col }));
+          if (isTan || isCol) {
+            const t = createSvgEl("text", { x: dd.curX, y: dd.curY - 14, "font-size": "11.5", "font-weight": "800", fill: col, "text-anchor": "middle" });
+            t.textContent = isTan ? `Tiếp tuyến (${dd.tangentSnap.circleName})` : dd.collinearSnap.label;
             layerLivePreview.appendChild(t);
           }
         }
@@ -3140,247 +2644,169 @@
           const hp = state.hoverGridPt;
           if (hp.x >= PAPER.safe.left - 8 && hp.x <= PAPER.safe.right + 8 && hp.y >= PAPER.safe.top - 8 && hp.y <= PAPER.safe.bottom + 8) {
             layerGridCursor.appendChild(createSvgEl("circle", {
-              cx: hp.x, cy: hp.y, r: hp.snappedType === "point" ? 9 : 5.5,
-              fill: hp.snappedType === "point" ? "rgba(5,150,105,0.22)" : "rgba(79,70,229,0.18)",
-              stroke: hp.snappedType === "point" ? "#059669" : "#4f46e5", "stroke-width": "1.6", "pointer-events": "none"
+              cx: hp.x, cy: hp.y, r: hp.snappedType === "point" ? 9 : 5,
+              fill: hp.snappedType === "point" ? "rgba(5,150,105,0.2)" : "rgba(79,70,229,0.16)",
+              stroke: hp.snappedType === "point" ? "#059669" : "#4f46e5", "stroke-width": "1.5", "pointer-events": "none"
             }));
           }
         }
       }
 
-      function renderLeftPanel() {
-        const totalObjs = state.circles.length + state.segments.length + state.points.length + state.triangleMarks.length;
-        drawnObjCount.textContent = totalObjs + " đối tượng";
-        drawnObjList.innerHTML = "";
-        if (totalObjs === 0) {
-          drawnObjList.innerHTML = `<span style="font-size:11.5px; color:var(--text-light);">Chưa có đối tượng nào trên giấy.</span>`;
-        } else {
-          const addObjRow = (type, id, tagCls, tagTxt, label, extraBtn) => {
-            const row = document.createElement("div");
-            row.className = "obj-row";
-            row.onmouseenter = () => { state.hoverObj = { type, id }; renderPaper(); };
-            row.onmouseleave = () => { state.hoverObj = null; renderPaper(); };
-            const left = document.createElement("div");
-            left.className = "obj-row-left";
-            left.innerHTML = `<span class="obj-tag ${tagCls}">${tagTxt}</span><span class="obj-label">${label}</span>`;
-            const acts = document.createElement("div");
-            acts.className = "obj-row-actions";
-            if (extraBtn) acts.appendChild(extraBtn);
-            const del = document.createElement("button");
-            del.className = "obj-del-btn"; del.title = "Xóa " + label; del.textContent = "×";
-            del.onclick = (e) => { e.stopPropagation(); deleteObjectByType(type, id); };
-            acts.appendChild(del);
-            row.appendChild(left); row.appendChild(acts);
-            drawnObjList.appendChild(row);
-          };
-
-          state.circles.forEach(c => addObjRow("circle", c.id, "cir", "Tròn", "Đường tròn " + getCircleDisplayLabel(c), null));
-          state.segments.forEach(s => {
-            let untanBtn = null;
-            if (s.isTangent) {
-              untanBtn = document.createElement("button");
-              untanBtn.className = "mini-btn"; untanBtn.style.padding = "1px 5px"; untanBtn.style.fontSize = "10px";
-              untanBtn.textContent = "Bỏ TT"; untanBtn.title = "Bỏ thuộc tính tiếp tuyến";
-              untanBtn.onclick = (e) => { e.stopPropagation(); removeTangentProperty(s.id); };
-            }
-            addObjRow("segment", s.id, s.isTangent ? "tan" : "seg", s.isTangent ? "TT" : "Đoạn", "Đoạn " + getSegmentDisplayLabel(s), untanBtn);
-          });
-          state.triangleMarks.forEach(tm => addObjRow("triangle", tm.id, "tri", "Δ", getTriDisplayLabel(tm.p1Id, tm.p2Id, tm.p3Id) + " (" + (TRI_COLORS[tm.color] ? TRI_COLORS[tm.color].label : "") + ")", null));
-          state.points.forEach(p => addObjRow("point", p.id, "pt", "Điểm", p.name ? ("Điểm " + p.name) : (p.noName ? "Điểm (không tên)" : "Điểm ?"), null));
+      function renderPaperProblem() {
+        paperClauses.innerHTML = "";
+        if (state.clauses.length === 0) {
+          paperClauses.innerHTML = `<span style="color:#94a3b8; font-style:italic;">Trang giấy trắng (Tự do vẽ hình, bấm "Sửa đề" để dán đề bài).</span>`;
+          paperClauseStat.textContent = "Tự do";
+          problemDividerLine.setAttribute("y1", "112");
+          problemDividerLine.setAttribute("y2", "112");
+          return;
         }
-
-        const used = new Set(state.points.map(p => p.name).filter(Boolean));
-        pointPoolCount.textContent = `${used.size}/${state.extractedLetters.length} đã đặt`;
-        pointPoolLetters.innerHTML = "";
-        state.extractedLetters.forEach(ch => {
-          const sp = document.createElement("span");
-          sp.className = "letter-pill" + (used.has(ch) ? " used" : "");
-          sp.textContent = ch; pointPoolLetters.appendChild(sp);
-        });
-
-        liveClauseBox.innerHTML = "";
         let doneCount = 0;
         state.clauses.forEach(cl => {
           const ev = evaluateClause(cl);
           if (ev.done) doneCount++;
           const sp = document.createElement("span");
           sp.className = "clause-span" + (ev.done ? " done" : ev.partial ? " partial" : "");
-          sp.textContent = (ev.done ? "✓ " : "") + cl.text;
-          liveClauseBox.appendChild(sp);
-          if (cl.br) { const br = document.createElement("span"); br.className = "clause-break"; liveClauseBox.appendChild(br); }
+          sp.textContent = cl.text + " ";
+          paperClauses.appendChild(sp);
+          if (cl.br) { const br = document.createElement("span"); br.className = "clause-br"; paperClauses.appendChild(br); }
         });
-        const total = state.clauses.length || 1;
-        clauseProgressBadge.textContent = `${doneCount}/${state.clauses.length}`;
-        clauseProgressBadge.className = "hud-pill " + (doneCount > 0 && doneCount === state.clauses.length ? "ok" : "info");
-        clauseProgressBar.style.width = state.clauses.length ? Math.round((doneCount / total) * 100) + "%" : "0%";
-        paperClauseMini.textContent = `Đề bài: ${doneCount}/${state.clauses.length} câu xanh`;
+        paperClauseStat.textContent = `${doneCount}/${state.clauses.length}`;
+
+        // Align subtle divider line cleanly to nearest 28px grid line below problem text
+        requestAnimationFrame(() => {
+          const h = paperProblemOverlay.offsetHeight;
+          const yGrid = Math.ceil((28 + h + 10) / GRID) * GRID;
+          problemDividerLine.setAttribute("y1", String(yGrid));
+          problemDividerLine.setAttribute("y2", String(yGrid));
+        });
       }
 
-      function renderRightPanel() {
-        const container = document.getElementById("skillTreeContainer");
-        container.innerHTML = "";
-        [0, 1, 2, 3].forEach(lvl => {
-          const list = Object.values(NODES).filter(n => n.level === lvl);
-          const row = document.createElement("div"); row.className = "tree-level";
-          list.forEach(n => {
-            const unlocked = n.parents.length === 0 || n.parents.every(pid => state.solvedNodes.has(pid));
-            const solved = state.solvedNodes.has(n.id), active = state.activeNodeId === n.id;
-            const btn = document.createElement("button");
-            btn.className = "tree-node" + (active ? " active" : "") + (solved ? " solved" : "") + (!unlocked ? " locked" : "");
-            btn.innerHTML = `<span class="lvl">Mức ${lvl}${solved ? " ✓" : !unlocked ? " 🔒" : ""}</span>${n.shortTitle}`;
-            btn.onclick = () => { if (!unlocked) return; state.activeNodeId = n.id; state.craftSlots = []; state.matchedRecipeId = null; renderAll(); };
-            row.appendChild(btn);
-          });
-          container.appendChild(row);
-        });
+      function renderStepPill() {
+        const curIdx = STEP_ORDER.indexOf(state.activeNodeId);
+        const curNode = NODES[state.activeNodeId];
+        const allDone = STEP_ORDER.every(id => state.solvedNodes.has(id));
+        stepBadge.textContent = allDone ? "Hoàn tất" : `Bước ${curIdx + 1}/${STEP_ORDER.length}`;
+        stepBadge.className = "step-badge" + (allDone ? " done" : "");
+        stepLabel.textContent = allDone ? "Đã giải xong toàn bài!" : curNode.title;
 
-        const node = NODES[state.activeNodeId];
-        document.getElementById("trainerNodeTitle").textContent = node.shortTitle;
-        document.getElementById("trainerQuestion").textContent = node.question;
-        const recList = document.getElementById("recipeProgressList");
-        recList.innerHTML = "";
-        const nextRec = getNextPendingRecipe(node.id);
-        node.recipeIds.forEach((rid, i) => {
-          const rec = RECIPES[rid], done = isRecipeDone(rid), isNext = nextRec && nextRec.id === rid;
+        stepListBox.innerHTML = "";
+        STEP_ORDER.forEach((id, idx) => {
+          const n = NODES[id], solved = state.solvedNodes.has(id), active = state.activeNodeId === id;
           const row = document.createElement("div");
-          row.className = "recipe-row" + (done ? " done" : isNext ? " next" : "");
-          row.innerHTML = `<span><b>Bước ${i + 1}:</b> ${done ? FACT_DEFS[rec.unlockFact].label : rec.goalText}</span><span>${done ? "✓" : isNext ? "Đang ghép" : "..."}</span>`;
-          recList.appendChild(row);
+          row.className = "step-item" + (solved ? " done" : active ? " active" : "");
+          row.innerHTML = `<span>${idx + 1}. ${n.title}</span><span>${solved ? "✓" : active ? "Đang làm" : ""}</span>`;
+          row.onclick = () => { state.activeNodeId = id; state.craftSlots = []; state.matchedRecipeId = null; stepDropdown.classList.remove("open"); renderAll(); };
+          stepListBox.appendChild(row);
         });
 
-        const proofSec = document.getElementById("trainerProofSection");
-        if (state.solvedNodes.has(node.id)) {
-          proofSec.style.display = "block";
-          document.getElementById("proofList").innerHTML = node.proof.map(p => `<li>${p}</li>`).join("");
-        } else proofSec.style.display = "none";
-
-        const invList = document.getElementById("inventoryList");
-        const manualFacts = getManualMarkFacts();
-        if (state.unlockedFacts.length === 0 && manualFacts.length === 0) {
-          invList.innerHTML = `<span style="font-size:11.5px; color:var(--text-light);">Chưa có dữ kiện nào. Hãy đánh dấu góc/đoạn trên hình hoặc ghép định lý!</span>`;
-        } else {
-          invList.innerHTML = "";
-          manualFacts.forEach(mf => {
-            const btn = document.createElement("button");
-            btn.className = "inv-chip manual-mark" + (state.craftSlots.includes(mf.id) ? " selected" : "");
-            btn.textContent = mf.label; btn.onclick = () => toggleCraftToken(mf.id);
-            invList.appendChild(btn);
-          });
-          state.unlockedFacts.forEach(fid => {
-            const btn = document.createElement("button");
-            btn.className = "inv-chip" + (state.craftSlots.includes(fid) ? " selected" : "");
-            btn.textContent = FACT_DEFS[fid].label; btn.onclick = () => toggleCraftToken(fid);
-            invList.appendChild(btn);
-          });
-        }
-
-        const showCraft = state.tool === "craft";
-        craftDock.classList.toggle("visible", showCraft);
-        if (showCraft) {
-          const s0 = state.craftSlots[0], s1 = state.craftSlots[1];
-          craftSlot0.textContent = s0 ? tokenDisplayName(s0) : "Ô 1: Click hình / dữ kiện";
-          craftSlot0.classList.toggle("filled", Boolean(s0));
-          craftSlot1.textContent = s1 ? tokenDisplayName(s1) : "Ô 2: Click yếu tố thứ 2";
-          craftSlot1.classList.toggle("filled", Boolean(s1));
-
-          if (state.lastSelectedSubSeg && getPoint(state.lastSelectedSubSeg.p1Id) && getPoint(state.lastSelectedSubSeg.p2Id)) {
-            segMarkLabel.textContent = "Đánh dấu đoạn " + pairDisplayLabel(state.lastSelectedSubSeg.p1Id, state.lastSelectedSubSeg.p2Id) + ":";
-            segMarkStrip.classList.add("visible");
-          } else segMarkStrip.classList.remove("visible");
-
-          if (state.matchedRecipeId) {
-            const rec = RECIPES[state.matchedRecipeId];
-            craftPopup.style.display = "flex";
-            craftPopupTitle.textContent = rec.prompt;
-            craftOptionsBox.innerHTML = "";
-            rec.options.forEach(opt => {
-              const b = document.createElement("button");
-              b.className = "theorem-btn"; b.textContent = opt.text;
-              b.onclick = () => applyRecipeOption(rec, opt, b);
-              craftOptionsBox.appendChild(b);
-            });
-          } else craftPopup.style.display = "none";
-        }
+        const solvedProofs = STEP_ORDER.filter(id => state.solvedNodes.has(id)).map(id => "• " + NODES[id].proof);
+        if (solvedProofs.length > 0) {
+          stepProofBox.style.display = "block";
+          stepProofBox.innerHTML = solvedProofs.join("<br/>");
+        } else stepProofBox.style.display = "none";
       }
 
-      function renderHud() {
-        const meta = {
-          draw: ["Điểm / Đoạn (P)", "info", "Click buông = chấm điểm | Kéo nối dài gần thẳng hàng tự snap thẳng hàng | Gần tiếp điểm tự snap tiếp tuyến (giữ Alt để tắt)."],
-          circle: ["Đường tròn (O)", "info", "Click tâm -> kéo bán kính -> buông để chốt (tự chặn trùng tâm & bán kính)."],
-          move: ["Di chuyển (V)", "ok", "Chế độ Move đang bật: kéo điểm tự do hoặc kéo viền đường tròn (tiếp tuyến & giao điểm tự chạy theo)."],
-          craft: ["Suy luận & Đánh dấu (C)", "warn", "Click đoạn nhỏ | Kéo qua 2 đoạn = đoạn dài | Kéo qua 3 điểm = tô màu tam giác | Quanh đỉnh = chọn/gộp góc."],
-          pan: ["Kéo trang", "info", "Kéo để dời trang vở, cuộn chuột để phóng to / thu nhỏ."]
-        }[state.tool];
-        hudToolPill.className = "hud-pill " + meta[1];
-        hudToolPill.textContent = meta[0];
-        hudStatusMsg.textContent = meta[2];
+      function renderCraftDock() {
+        const show = state.tool === "craft";
+        craftDock.classList.toggle("visible", show);
+        if (!show) return;
+
+        const s0 = state.craftSlots[0], s1 = state.craftSlots[1];
+        craftSlot0.textContent = s0 ? tokenDisplayName(s0) : "Ô 1: Click hình / dữ kiện";
+        craftSlot0.classList.toggle("filled", Boolean(s0));
+        craftSlot1.textContent = s1 ? tokenDisplayName(s1) : "Ô 2: Click yếu tố thứ 2";
+        craftSlot1.classList.toggle("filled", Boolean(s1));
+
+        invStrip.innerHTML = "";
+        getManualMarkFacts().forEach(mf => {
+          const b = document.createElement("button");
+          b.className = "inv-chip manual" + (state.craftSlots.includes(mf.id) ? " selected" : "");
+          b.textContent = mf.label; b.onclick = () => toggleCraftToken(mf.id);
+          invStrip.appendChild(b);
+        });
+        state.unlockedFacts.forEach(fid => {
+          const b = document.createElement("button");
+          b.className = "inv-chip" + (state.craftSlots.includes(fid) ? " selected" : "");
+          b.textContent = FACT_DEFS[fid].label; b.onclick = () => toggleCraftToken(fid);
+          invStrip.appendChild(b);
+        });
+
+        if (state.matchedRecipeId) {
+          const rec = RECIPES[state.matchedRecipeId];
+          craftPopup.style.display = "flex";
+          craftPopupTitle.textContent = rec.prompt;
+          craftOptionsBox.innerHTML = "";
+          rec.options.forEach(opt => {
+            const b = document.createElement("button");
+            b.className = "theorem-btn"; b.textContent = opt.text;
+            b.onclick = () => applyRecipeOption(rec, opt, b);
+            craftOptionsBox.appendChild(b);
+          });
+        } else craftPopup.style.display = "none";
       }
 
       function renderAll() {
         renderPaper();
-        renderLeftPanel();
-        renderRightPanel();
-        renderHud();
+        renderPaperProblem();
+        renderStepPill();
+        renderCraftDock();
       }
 
       /* =========================================================
-         13. TOOLBAR & POPOVER EVENTS
+         13. WIRING
       ========================================================= */
       function setTool(t) {
         state.tool = t;
         state.drawDraft = null; state.circleDraft = null; state.connectStartId = null;
         state.angleSweep = null; state.segSweep = null; state.triSweep = null;
-        state.activeAnglePopover = null; state.activeTriPopover = null;
         state.craftHoverPointId = null; state.craftHoverAngle = null; state.craftHoverSubSeg = null;
-        renderAnglePopover(); renderTriPopover();
-
+        closeAllPopovers();
         document.getElementById("btnToolDraw").classList.toggle("active", t === "draw");
         document.getElementById("btnToolCircle").classList.toggle("active", t === "circle");
         document.getElementById("btnToolMove").classList.toggle("move-on", t === "move");
         document.getElementById("btnToolCraft").classList.toggle("craft-on", t === "craft");
-        document.getElementById("btnToolPan").classList.toggle("active", t === "pan");
-        paperViewport.classList.toggle("pan-mode", t === "pan");
         paperViewport.classList.toggle("crosshair", t === "draw" || t === "circle");
         renderAll();
+      }
+
+      function clearPaper() {
+        saveHistory();
+        state.points = []; state.segments = []; state.circles = [];
+        state.angleMarks = []; state.segMarks = []; state.triangleMarks = [];
+        state.solvedNodes = new Set(); state.completedRecipes = new Set(); state.unlockedFacts = [];
+        state.craftSlots = []; state.matchedRecipeId = null; state.activeNodeId = "ROOT";
+        state.autoSwitchedToCraft = false;
+        closeAllPopovers();
+        renderAll();
+        showToast("Đã xóa trắng giấy.");
       }
 
       document.getElementById("btnToolDraw").onclick = () => setTool("draw");
       document.getElementById("btnToolCircle").onclick = () => setTool("circle");
       document.getElementById("btnToolMove").onclick = () => setTool("move");
       document.getElementById("btnToolCraft").onclick = () => setTool("craft");
-      document.getElementById("btnToolPan").onclick = () => setTool("pan");
-
-      document.getElementById("btnToggleGridSnap").onclick = function () {
-        state.gridSnap = !state.gridSnap;
-        this.classList.toggle("snap-on", state.gridSnap);
-        this.textContent = state.gridSnap ? "Snap ô ly: Bật" : "Snap ô ly: Tắt";
-      };
       document.getElementById("btnUndo").onclick = undoLast;
-      document.getElementById("btnToggleLeft").onclick = () => { document.getElementById("leftPanel").classList.toggle("collapsed"); setTimeout(fitPaperToViewport, 200); };
-      document.getElementById("btnCloseLeft").onclick = () => { document.getElementById("leftPanel").classList.add("collapsed"); setTimeout(fitPaperToViewport, 200); };
-      document.getElementById("btnToggleRight").onclick = () => { document.getElementById("rightPanel").classList.toggle("collapsed"); setTimeout(fitPaperToViewport, 200); };
+      document.getElementById("zoomChip").onclick = fitPaperToViewport;
 
-      document.getElementById("btnZoomIn").onclick = () => { const r = paperViewport.getBoundingClientRect(); setZoomAtPoint(state.view.scale * 1.15, r.left + r.width / 2, r.top + r.height / 2); };
-      document.getElementById("btnZoomOut").onclick = () => { const r = paperViewport.getBoundingClientRect(); setZoomAtPoint(state.view.scale / 1.15, r.left + r.width / 2, r.top + r.height / 2); };
-      document.getElementById("btnZoomFit").onclick = fitPaperToViewport;
-      document.getElementById("btnZoom100").onclick = () => { const r = paperViewport.getBoundingClientRect(); setZoomAtPoint(1.0, r.left + r.width / 2, r.top + r.height / 2); };
-
-      document.querySelectorAll("[data-sample]").forEach(btn => {
-        btn.onclick = () => { const k = btn.getAttribute("data-sample"); problemTextarea.value = SAMPLES[k]; parseProblemText(SAMPLES[k]); };
-      });
-
-      document.getElementById("btnApplyProblem").onclick = () => parseProblemText(problemTextarea.value);
-      document.getElementById("btnClearCanvas").onclick = () => {
-        saveHistory();
-        state.points = []; state.segments = []; state.circles = [];
-        state.angleMarks = []; state.segMarks = []; state.triangleMarks = [];
-        state.namingQueue = []; state.activeAnglePopover = null; state.activeTriPopover = null;
-        state.connectStartId = null; state.lastSelectedSubSeg = null;
-        renderAll(); renderNamingPopover(); renderAnglePopover(); renderTriPopover();
-        showToast("Đã xóa trắng trang vở.");
+      stepPill.onclick = () => stepDropdown.classList.toggle("open");
+      document.getElementById("btnHintStep").onclick = () => {
+        const rec = getNextPendingRecipe(state.activeNodeId);
+        if (!rec) { showToast("Bước này đã hoàn thành!"); return; }
+        showToast("Gợi ý ghép: [" + tokenDisplayName(rec.inputs[0]) + "] + [" + tokenDisplayName(rec.inputs[1]) + "]");
       };
 
-      // Naming Popover actions
+      // Problem Modal
+      function openProblemModal() { modalProblemTextarea.value = state.problemText; problemModal.classList.add("open"); }
+      document.getElementById("btnOpenModal").onclick = openProblemModal;
+      document.getElementById("btnPaperEditProblem").onclick = openProblemModal;
+      document.getElementById("btnCloseModal").onclick = () => problemModal.classList.remove("open");
+      problemModal.onclick = (e) => { if (e.target === problemModal) problemModal.classList.remove("open"); };
+      document.querySelectorAll("[data-sample]").forEach(b => { b.onclick = () => { modalProblemTextarea.value = SAMPLES[b.getAttribute("data-sample")]; }; });
+      document.getElementById("btnModalApply").onclick = () => { parseProblemText(modalProblemTextarea.value); problemModal.classList.remove("open"); };
+      document.getElementById("btnModalClearCanvas").onclick = () => { clearPaper(); problemModal.classList.remove("open"); };
+
+      // Popovers
       document.getElementById("btnPopNoName").onclick = markCurrentPopoverNoName;
       document.getElementById("btnPopSkip").onclick = () => { state.namingQueue.shift(); renderNamingPopover(); };
       document.getElementById("btnPopCustomOk").onclick = () => { const v = popCustomInput.value.trim(); if (v) assignNameToCurrentPopover(v); };
@@ -3399,54 +2825,23 @@
         }
       };
 
-      // Angle Mark Popover
       document.getElementById("btnAnglePopClose").onclick = () => { state.activeAnglePopover = null; renderAnglePopover(); };
-      document.querySelectorAll("[data-ang-mark]").forEach(btn => {
-        btn.onclick = () => {
-          if (!state.activeAnglePopover) return;
-          const ap = state.activeAnglePopover;
-          setAngleMark(ap.vertexId, ap.p1Id, ap.p2Id, btn.getAttribute("data-ang-mark"));
-        };
+      document.querySelectorAll("[data-ang-mark]").forEach(b => {
+        b.onclick = () => { if (state.activeAnglePopover) setAngleMark(state.activeAnglePopover.vertexId, state.activeAnglePopover.p1Id, state.activeAnglePopover.p2Id, b.getAttribute("data-ang-mark")); };
       });
 
-      // Triangle Mark Popover
       document.getElementById("btnTriPopClose").onclick = () => { state.activeTriPopover = null; renderTriPopover(); };
-      document.querySelectorAll("[data-tri-color]").forEach(btn => {
-        btn.onclick = () => {
-          if (!state.activeTriPopover) return;
-          const tp = state.activeTriPopover;
-          setTriangleMark(tp.p1Id, tp.p2Id, tp.p3Id, btn.getAttribute("data-tri-color"));
-        };
+      document.querySelectorAll("[data-tri-color]").forEach(b => {
+        b.onclick = () => { if (state.activeTriPopover) setTriangleMark(state.activeTriPopover.p1Id, state.activeTriPopover.p2Id, state.activeTriPopover.p3Id, b.getAttribute("data-tri-color")); };
       });
 
-      // Sub-Segment Mark Strip
-      document.querySelectorAll("[data-seg-mark]").forEach(btn => {
-        btn.onclick = () => {
-          if (state.lastSelectedSubSeg) {
-            setSubSegmentMark(state.lastSelectedSubSeg.p1Id, state.lastSelectedSubSeg.p2Id, btn.getAttribute("data-seg-mark"));
-          }
-        };
-      });
-
-      // Craft dock
-      document.getElementById("btnClearCraft").onclick = () => { state.craftSlots = []; state.matchedRecipeId = null; state.lastSelectedSubSeg = null; renderAll(); };
-      craftSlot0.onclick = () => { if (state.craftSlots[0]) { state.craftSlots.splice(0, 1); state.matchedRecipeId = null; renderAll(); } };
-      craftSlot1.onclick = () => { if (state.craftSlots[1]) { state.craftSlots.splice(1, 1); state.matchedRecipeId = null; renderAll(); } };
-      document.getElementById("btnResetCraft").onclick = () => {
-        state.solvedNodes = new Set(); state.completedRecipes = new Set(); state.unlockedFacts = [];
-        state.craftSlots = []; state.matchedRecipeId = null; state.activeNodeId = "ROOT";
-        renderAll();
-      };
-      document.getElementById("btnHintPair").onclick = () => {
-        const rec = getNextPendingRecipe(state.activeNodeId);
-        if (!rec) { showToast("Ý này đã hoàn thành!"); return; }
-        showToast("Gợi ý ghép: [" + tokenDisplayName(rec.inputs[0]) + "] + [" + tokenDisplayName(rec.inputs[1]) + "]");
-      };
+      document.getElementById("btnClearCraft").onclick = () => { state.craftSlots = []; state.matchedRecipeId = null; renderCraftDock(); renderPaper(); };
+      craftSlot0.onclick = () => { if (state.craftSlots[0]) { state.craftSlots.splice(0, 1); state.matchedRecipeId = null; renderCraftDock(); renderPaper(); } };
+      craftSlot1.onclick = () => { if (state.craftSlots[1]) { state.craftSlots.splice(1, 1); state.matchedRecipeId = null; renderCraftDock(); renderPaper(); } };
 
       window.addEventListener("resize", fitPaperToViewport);
 
       // INIT
-      problemTextarea.value = SAMPLES.cau6;
       parseProblemText(SAMPLES.cau6);
       requestAnimationFrame(fitPaperToViewport);
     })();
